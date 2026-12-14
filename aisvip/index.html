@@ -1,0 +1,1658 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AISVIP website concept v5</title>
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #fbfaf6;
+        --paper: #ffffff;
+        --ink: #14231a;
+        --mut: #56645b;
+        --forest: #0f3b24;
+        --forest2: #174c30;
+        --leaf: #5b920c;
+        --gold: #e2b84b;
+        --line: #e3e4dc;
+        --line2: rgba(255, 255, 255, 0.16);
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.6 Inter,
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: Lexend, Inter, system-ui, sans-serif;
+        font-weight: 500;
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(36px, 5.4vw, 64px);
+      }
+      h2 {
+        font-size: clamp(28px, 3.4vw, 42px);
+      }
+      h3 {
+        font-size: 20px;
+        line-height: 1.25;
+      }
+      p {
+        margin: 0;
+        text-wrap: pretty;
+      }
+      h1,
+      h2,
+      h3 {
+        text-wrap: balance;
+      }
+      ::selection {
+        background: #e6efd6;
+      }
+      body {
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: inherit;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      html {
+        scroll-padding-top: 84px;
+        scroll-behavior: smooth;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+      .w {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 2px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 48px;
+        padding: 0 24px;
+        border-radius: 6px;
+        border: 0;
+        background: var(--leaf);
+        color: #fff;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .btn.gold {
+        background: var(--gold);
+        color: var(--forest);
+      }
+      .lnk {
+        color: inherit;
+        font-weight: 600;
+        text-underline-offset: 4px;
+      }
+
+      .note {
+        background: var(--forest);
+        color: #d8e6dc;
+        font-size: 13px;
+        text-align: center;
+        padding: 7px 16px;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+      }
+      header .w {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        min-height: 76px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        margin-right: auto;
+      }
+      .brand img {
+        width: 54px;
+        height: auto;
+      }
+      .brand b {
+        display: block;
+        font:
+          600 19px Lexend,
+          sans-serif;
+        color: var(--leaf);
+        letter-spacing: 0.02em;
+      }
+      .brand small {
+        display: block;
+        font-size: 12px;
+        color: var(--mut);
+        line-height: 1.3;
+        max-width: 15em;
+      }
+      nav {
+        display: flex;
+        gap: 24px;
+        font-size: 15px;
+      }
+      nav a {
+        text-decoration: none;
+        color: var(--ink);
+      }
+      nav a:hover {
+        color: var(--leaf);
+      }
+      @media (max-width: 960px) {
+        nav {
+          display: none;
+        }
+        .brand small {
+          display: none;
+        }
+      }
+
+      .hero {
+        position: relative;
+        color: #fff;
+        background: var(--forest);
+      }
+      .hero > img {
+        position: absolute;
+        z-index: 0;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 60% 40%;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        z-index: 1;
+        inset: 0;
+        background:
+          linear-gradient(
+            90deg,
+            rgba(10, 40, 24, 0.92) 0%,
+            rgba(10, 40, 24, 0.72) 42%,
+            rgba(10, 40, 24, 0.15) 80%
+          ),
+          linear-gradient(0deg, rgba(10, 40, 24, 0.85), transparent 40%);
+      }
+      .hero .w {
+        position: relative;
+        z-index: 2;
+        padding-top: clamp(96px, 13vw, 180px);
+        padding-bottom: clamp(96px, 13vw, 180px);
+      }
+      .hero h1 {
+        max-width: 11em;
+      }
+      .hero p.lead {
+        font-size: clamp(17px, 1.6vw, 20px);
+        color: #e4efe7;
+        max-width: 30em;
+        margin: 20px 0 32px;
+      }
+      .acts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        align-items: center;
+      }
+
+      section {
+        padding: clamp(64px, 8vw, 104px) 0;
+      }
+
+      .about .w {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: clamp(32px, 5vw, 72px);
+        align-items: center;
+      }
+      .about img {
+        width: 100%;
+        aspect-ratio: 4/3;
+        object-fit: cover;
+        border-radius: 20px;
+      }
+      .about p {
+        color: var(--mut);
+        font-size: 17px;
+        margin-top: 18px;
+        max-width: 32em;
+      }
+      .partners {
+        margin-top: 28px;
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+        font-size: 14px;
+        color: var(--mut);
+      }
+      .partners b {
+        display: block;
+        color: var(--ink);
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      @media (max-width: 820px) {
+        .about .w {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .work {
+        background: var(--paper);
+        border-block: 1px solid var(--line);
+      }
+      .head {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 40px;
+      }
+      .head p {
+        color: var(--mut);
+        max-width: 30em;
+      }
+      .progs {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 32px;
+      }
+      .progs img {
+        width: 100%;
+        aspect-ratio: 4/3;
+        object-fit: cover;
+        border-radius: 16px;
+        margin-bottom: 18px;
+        transition: opacity 0.3s;
+      }
+      .progs article:hover img {
+        opacity: 0.92;
+      }
+      .progs small {
+        display: block;
+        color: var(--mut);
+        font-size: 14px;
+        margin: 6px 0 12px;
+      }
+      @media (max-width: 860px) {
+        .progs {
+          grid-template-columns: 1fr;
+        }
+      }
+      .more {
+        margin-top: 48px;
+        border-top: 1px solid var(--line);
+      }
+      .more div {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 16px;
+        align-items: center;
+        padding: 18px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .more span {
+        color: var(--mut);
+        font-size: 14px;
+        display: block;
+      }
+      .sect {
+        margin-top: 28px;
+        color: var(--mut);
+        font-size: 15px;
+      }
+
+      .give {
+        background: var(--forest);
+        color: #fff;
+      }
+      .give .w {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(32px, 6vw, 88px);
+        align-items: start;
+      }
+      .give > .w > div > p {
+        color: #cfe0d4;
+        margin-top: 16px;
+        max-width: 28em;
+      }
+      .needs {
+        margin-top: 36px;
+        border-top: 1px solid var(--line2);
+      }
+      .need {
+        display: block;
+        width: 100%;
+        text-align: left;
+        background: none;
+        border: 0;
+        border-bottom: 1px solid var(--line2);
+        padding: 18px 0;
+        cursor: pointer;
+        color: #fff;
+      }
+      .need .t {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-weight: 600;
+      }
+      .need .t em {
+        font-style: normal;
+        font-weight: 400;
+        color: #cfe0d4;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .need .bar {
+        height: 4px;
+        border-radius: 2px;
+        background: rgba(255, 255, 255, 0.14);
+        margin: 12px 0 8px;
+      }
+      .need .bar i {
+        display: block;
+        height: 100%;
+        border-radius: 2px;
+        background: var(--gold);
+      }
+      .need small {
+        color: #b9cdbf;
+        font-size: 13px;
+      }
+      .need[aria-pressed="true"] .t span {
+        color: var(--gold);
+      }
+      .need:hover .t span {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .fine {
+        font-size: 13px;
+        color: #a9c0b0;
+        margin-top: 14px;
+      }
+
+      form {
+        background: var(--paper);
+        color: var(--ink);
+        border-radius: 24px;
+        padding: clamp(24px, 3vw, 36px);
+      }
+      .sw {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 28px;
+      }
+      .sw button {
+        min-height: 48px;
+        border: 0;
+        border-bottom: 2px solid transparent;
+        margin-bottom: -1px;
+        background: none;
+        font:
+          500 17px Lexend,
+          sans-serif;
+        color: var(--mut);
+        cursor: pointer;
+      }
+      .sw button[aria-pressed="true"] {
+        color: var(--ink);
+        border-bottom-color: var(--leaf);
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 10px;
+      }
+      label,
+      .lab {
+        font-weight: 600;
+        font-size: 14px;
+      }
+      .cur {
+        width: auto;
+        min-height: 36px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 0 10px;
+        background: var(--paper);
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .amt {
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+        border-bottom: 2px solid var(--ink);
+        padding-bottom: 6px;
+      }
+      .amt span {
+        font:
+          500 32px Lexend,
+          sans-serif;
+        color: var(--mut);
+      }
+      .amt input {
+        border: 0;
+        outline: 0;
+        background: none;
+        font:
+          500 clamp(36px, 4vw, 48px) Lexend,
+          sans-serif;
+        letter-spacing: -0.02em;
+        width: 100%;
+        padding: 0;
+      }
+      .amt:focus-within {
+        border-color: var(--leaf);
+      }
+      .quick {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 18px;
+        margin: 12px 0 28px;
+      }
+      .quick button {
+        background: none;
+        border: 0;
+        padding: 8px 0;
+        min-height: 40px;
+        color: var(--mut);
+        font-weight: 500;
+        cursor: pointer;
+        text-decoration: underline transparent 2px;
+        text-underline-offset: 6px;
+      }
+      .quick button[aria-pressed="true"] {
+        color: var(--ink);
+        text-decoration-color: var(--leaf);
+      }
+      select.f,
+      input.f {
+        width: 100%;
+        min-height: 48px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 0 14px;
+        background: var(--paper);
+        font-size: 16px;
+        margin: 8px 0 20px;
+      }
+      dl {
+        margin: 4px 0 22px;
+        border-top: 1px solid var(--line);
+      }
+      dl div {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 15px;
+      }
+      dt {
+        color: var(--mut);
+      }
+      dd {
+        margin: 0;
+        text-align: right;
+        font-weight: 500;
+      }
+      dl div:last-child dd {
+        font:
+          600 22px Lexend,
+          sans-serif;
+      }
+      form .btn {
+        width: 100%;
+      }
+      .secure {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        align-items: center;
+        font-size: 13px;
+        color: var(--mut);
+        margin-top: 14px;
+      }
+      .ok {
+        display: none;
+        margin-top: 16px;
+        padding: 14px 16px;
+        border-radius: 12px;
+        background: #f1f6e8;
+        color: var(--forest);
+        font-size: 14px;
+      }
+      @media (max-width: 860px) {
+        .give .w {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .dash {
+        background: var(--bg);
+      }
+      .app {
+        display: grid;
+        grid-template-columns: 220px minmax(0, 1fr);
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 30px 60px -30px rgba(15, 59, 36, 0.25);
+      }
+      .side {
+        background: #f5f6f1;
+        border-right: 1px solid var(--line);
+        padding: 22px 14px;
+        font-size: 14px;
+      }
+      .side .me {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        padding: 0 8px 20px;
+        font-weight: 600;
+      }
+      .side .me img {
+        width: 34px;
+      }
+      .side a {
+        display: block;
+        padding: 9px 10px;
+        border-radius: 10px;
+        text-decoration: none;
+        color: var(--mut);
+      }
+      .side a.on {
+        background: var(--paper);
+        color: var(--ink);
+        font-weight: 600;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+      }
+      .main {
+        padding: clamp(20px, 3vw, 36px);
+      }
+      .mhead {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .mhead h3 {
+        font-size: 24px;
+      }
+      .ghost {
+        min-height: 40px;
+        padding: 0 16px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: var(--paper);
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+      }
+      .kpi {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin: 28px 0 36px;
+        border-block: 1px solid var(--line);
+      }
+      .kpi div {
+        padding: 18px 18px 18px 0;
+      }
+      .kpi div + div {
+        padding-left: 18px;
+        border-left: 1px solid var(--line);
+      }
+      .kpi b {
+        display: block;
+        font:
+          500 clamp(26px, 3vw, 34px) Lexend,
+          sans-serif;
+        letter-spacing: -0.02em;
+      }
+      .kpi span {
+        font-size: 13px;
+        color: var(--mut);
+      }
+      .kpi .chg {
+        display: block;
+        color: var(--leaf);
+        font-weight: 600;
+        font-size: 13px;
+      }
+      .two {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+        gap: 40px;
+      }
+      .lab2 {
+        font-weight: 600;
+        margin-bottom: 14px;
+      }
+      .bars div {
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 14px;
+      }
+      .bars p {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .bars i {
+        display: block;
+        height: 6px;
+        border-radius: 3px;
+        background: var(--leaf);
+        margin-top: 8px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      th {
+        text-align: left;
+        font-weight: 500;
+        color: var(--mut);
+        padding: 0 8px 10px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      td {
+        padding: 12px 8px 12px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      td:last-child,
+      th:last-child {
+        text-align: right;
+        padding-right: 0;
+      }
+      .cap {
+        font-size: 13px;
+        color: var(--mut);
+        margin-top: 18px;
+      }
+      .gal {
+        background: var(--bg);
+      }
+      .mosaic {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        grid-template-rows:
+          clamp(150px, 17vw, 230px) clamp(150px, 17vw, 230px)
+          clamp(200px, 24vw, 320px);
+        grid-template-areas: "a a a a b b" "a a a a c c" "d d d e e e";
+        gap: clamp(14px, 1.8vw, 24px);
+      }
+      .mosaic figure {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        min-height: 0;
+      }
+      .mosaic .ph {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow: hidden;
+        border-radius: 14px;
+        background: #e9ebe3;
+      }
+      .mosaic img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+      }
+      .mosaic figure:hover img {
+        transform: scale(1.03);
+      }
+      .mosaic figcaption {
+        font-size: 14px;
+        color: var(--mut);
+        line-height: 1.4;
+      }
+      .ga {
+        grid-area: a;
+      }
+      .gb {
+        grid-area: b;
+      }
+      .gc {
+        grid-area: c;
+      }
+      .gd {
+        grid-area: d;
+      }
+      .ge {
+        grid-area: e;
+      }
+      @media (max-width: 860px) {
+        .mosaic {
+          grid-template-columns: 1fr 1fr;
+          grid-template-rows: none;
+          grid-template-areas: "a a" "b c" "d d" "e e";
+        }
+        .mosaic .ph {
+          flex: none;
+          aspect-ratio: 4/3;
+        }
+        .ga .ph,
+        .gd .ph,
+        .ge .ph {
+          aspect-ratio: 16/10;
+        }
+      }
+      @media (max-width: 520px) {
+        .mosaic {
+          grid-template-columns: 1fr;
+          grid-template-areas: "a" "b" "c" "d" "e";
+        }
+        .mosaic .ph {
+          aspect-ratio: 4/3 !important;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .mosaic img {
+          transition: none;
+        }
+        .mosaic figure:hover img {
+          transform: none;
+        }
+      }
+      .top {
+        margin-top: 40px;
+      }
+      .top .lab2 {
+        margin: 0;
+      }
+      .sm {
+        font-size: 14px;
+      }
+      .tops {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 40px;
+        margin-top: 14px;
+        border-top: 1px solid var(--line);
+      }
+      .donor {
+        display: grid;
+        grid-template-columns: 44px minmax(0, 1fr) auto;
+        gap: 14px;
+        align-items: center;
+        padding: 16px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .ini {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: #eef3e6;
+        color: var(--forest);
+        font:
+          500 15px Lexend,
+          sans-serif;
+      }
+      .donor b {
+        font-weight: 600;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 10px;
+      }
+      .stars {
+        display: inline-flex;
+        gap: 2px;
+      }
+      .stars svg {
+        width: 14px;
+        height: 14px;
+      }
+      .donor small {
+        display: block;
+        color: var(--mut);
+        font-size: 13px;
+        margin-top: 2px;
+      }
+      .donor .amt2 {
+        text-align: right;
+        font:
+          500 18px Lexend,
+          sans-serif;
+        white-space: nowrap;
+      }
+      .donor .amt2 small {
+        font:
+          400 12px Inter,
+          sans-serif;
+      }
+      @media (max-width: 760px) {
+        .tops {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 900px) {
+        .app {
+          grid-template-columns: 1fr;
+        }
+        .side {
+          display: none;
+        }
+        .two {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 560px) {
+        .kpi {
+          grid-template-columns: 1fr;
+        }
+        .kpi div + div {
+          padding-left: 0;
+          border-left: 0;
+          border-top: 1px solid var(--line);
+        }
+        .hide {
+          display: none;
+        }
+      }
+
+      .latest {
+        background: var(--paper);
+        border-top: 1px solid var(--line);
+      }
+      .cols {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 40px;
+      }
+      .cols h3 {
+        padding-bottom: 14px;
+        border-bottom: 2px solid var(--ink);
+      }
+      .cols a {
+        display: block;
+        text-decoration: none;
+        padding: 16px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .cols a:hover b {
+        color: var(--leaf);
+      }
+      .cols b {
+        display: block;
+        font-weight: 600;
+        line-height: 1.4;
+      }
+      .cols span {
+        font-size: 13px;
+        color: var(--mut);
+      }
+      @media (max-width: 860px) {
+        .cols {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      footer {
+        background: var(--forest);
+        color: #cfe0d4;
+        padding: 64px 0 32px;
+        font-size: 15px;
+      }
+      footer .w {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr));
+        gap: 32px;
+      }
+      footer .seal {
+        width: 72px;
+        background: #fff;
+        border-radius: 50%;
+        padding: 8px;
+      }
+      footer h4 {
+        color: #fff;
+        font:
+          500 15px Lexend,
+          sans-serif;
+        margin: 0 0 12px;
+      }
+      footer p + p {
+        margin-top: 8px;
+      }
+      footer a {
+        display: block;
+        text-decoration: none;
+        padding: 3px 0;
+      }
+      footer a:hover {
+        color: #fff;
+      }
+      .motto {
+        color: var(--gold);
+        font:
+          500 16px Lexend,
+          sans-serif;
+        margin-top: 16px;
+      }
+      .base {
+        grid-column: 1/-1;
+        border-top: 1px solid var(--line2);
+        padding-top: 20px;
+        margin-top: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 13px;
+        color: #a9c0b0;
+      }
+      @media (max-width: 860px) {
+        footer .w {
+          grid-template-columns: 1fr 1fr;
+        }
+        footer .w > div:first-child {
+          grid-column: 1/-1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="note">
+      A DZND concept for AISVIP's new website. Not live. Figures in the donation
+      dashboard are samples.
+    </div>
+
+    <header>
+      <div class="w">
+        <a class="brand" href="#top"
+          ><img src="img/emblem.png" alt="AISVIP emblem" /><span
+            ><b>AISVIP</b
+            ><small
+              >Aid Initiative to Support Vulnerable &amp; Idle People</small
+            ></span
+          ></a
+        >
+        <nav aria-label="Main">
+          <a href="#about">About</a><a href="#work">Our work</a
+          ><a href="#gallery">Gallery</a><a href="#latest">News</a
+          ><a href="#latest">Vacancies</a><a href="#latest">Procurement</a>
+        </nav>
+        <a class="btn" href="#give">Donate</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" style="padding: 0">
+        <img
+          src="img/briquettes.jpg"
+          alt="AISVIP staff and partners at a briquette production site"
+        />
+        <div class="w">
+          <h1>Empowering lives, restoring dignity</h1>
+          <p class="lead">
+            Humanitarian action, skills and protection for families affected by
+            conflict and displacement in Borno and Yobe.
+          </p>
+          <div class="acts">
+            <a class="btn gold" href="#give">Give to a programme</a
+            ><a class="lnk" href="#work">See our work</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="about" id="about">
+        <div class="w">
+          <img
+            loading="lazy"
+            src="img/team.jpg"
+            alt="AISVIP team and community members at an outreach event"
+          />
+          <div>
+            <h2>
+              Working alongside communities in Northeast Nigeria since 2016
+            </h2>
+            <p>
+              AISVIP supports people affected by insurgency, poverty and
+              displacement, with programmes run from Maiduguri and Damaturu.
+            </p>
+            <p>
+              So far that has meant more than 10,000 households supported across
+              over 20 communities, and more than 300 people trained in a trade.
+            </p>
+            <div class="partners">
+              <b>Accredited by BOSCHR. Working with</b>IOM, FAO, Danish Refugee
+              Council, UN OCHA Nigeria Humanitarian Fund, MenEngage Nigeria
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="work" id="work">
+        <div class="w">
+          <div class="head">
+            <h2>Programmes you can give to</h2>
+            <p>Choose one, or give where it is needed most.</p>
+          </div>
+          <div class="progs" id="progs"></div>
+          <div class="more" id="more"></div>
+          <p class="sect">
+            Also working in WASH, mental health and psychosocial support,
+            peacebuilding, food security and agriculture.
+          </p>
+        </div>
+      </section>
+
+      <section class="give" id="give">
+        <div class="w">
+          <div>
+            <h2>Give where it is needed most</h2>
+            <p>
+              Every gift goes straight to AISVIP's own account. Pick a need
+              below or choose a programme in the form.
+            </p>
+            <div class="needs" id="needs"></div>
+            <p class="fine">Funding levels are samples.</p>
+          </div>
+          <form id="f" novalidate aria-label="Donation">
+            <div class="sw" id="freq" role="group" aria-label="How often">
+              <button type="button" data-v="once" aria-pressed="true">
+                One-time</button
+              ><button type="button" data-v="month" aria-pressed="false">
+                Monthly
+              </button>
+            </div>
+            <div class="row">
+              <span class="lab" id="amtl">Amount</span
+              ><select class="cur" id="cur" aria-label="Currency">
+                <option value="NGN">NGN ₦</option>
+                <option value="USD">USD $</option>
+                <option value="GBP">GBP £</option>
+              </select>
+            </div>
+            <div class="amt">
+              <span id="sym">₦</span
+              ><input
+                id="amt"
+                inputmode="numeric"
+                aria-labelledby="amtl"
+                value="25,000"
+              />
+            </div>
+            <div
+              class="quick"
+              id="quick"
+              role="group"
+              aria-label="Suggested amounts"
+            ></div>
+            <label for="fund">Programme</label>
+            <select class="f" id="fund"></select>
+            <label for="mail">Email for your receipt</label>
+            <input
+              class="f"
+              id="mail"
+              type="email"
+              autocomplete="email"
+              placeholder="you@example.com"
+            />
+            <dl>
+              <div>
+                <dt>Programme</dt>
+                <dd id="s1"></dd>
+              </div>
+              <div>
+                <dt>Frequency</dt>
+                <dd id="s2"></dd>
+              </div>
+              <div>
+                <dt>Total</dt>
+                <dd id="s3"></dd>
+              </div>
+            </dl>
+            <button class="btn" type="submit">Continue to payment</button>
+            <p class="secure">
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <rect x="4" y="11" width="16" height="10" rx="2" />
+                <path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg
+              >Secure checkout by Paystack. Receipt by email.
+            </p>
+            <p class="ok" id="ok" role="status"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="gal" id="gallery">
+        <div class="w">
+          <div class="head">
+            <h2>From the field</h2>
+            <p>Photos from AISVIP programmes and partner work.</p>
+          </div>
+          <div class="mosaic">
+            <figure class="ga">
+              <div class="ph">
+                <img
+                  src="img/sewing.jpg"
+                  alt="Rows of sewing machines under tents, ready to be handed over"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption>
+                Sewing machines set out for a starter kit handover
+              </figcaption>
+            </figure>
+            <figure class="gb">
+              <div class="ph">
+                <img
+                  src="img/classroom.jpg"
+                  alt="A trainer teaching a TVET class at the AISVIP training centre"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption>
+                A TVET class at the AISVIP training centre
+              </figcaption>
+            </figure>
+            <figure class="gc">
+              <div class="ph">
+                <img
+                  src="img/stoves.jpg"
+                  alt="Partners showing women how a new cookstove works"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption>A cookstove demonstration with partners</figcaption>
+            </figure>
+            <figure class="gd">
+              <div class="ph">
+                <img
+                  src="img/interview.jpg"
+                  alt="Field staff and partners speaking with a woman during a visit"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption>
+                Hearing from a participant on a field visit
+              </figcaption>
+            </figure>
+            <figure class="ge">
+              <div class="ph">
+                <img
+                  src="img/mprr.jpg"
+                  alt="Participants at an IOM Migrant Protection, Return and Reintegration session"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption>
+                At an IOM Migrant Protection, Return and Reintegration session
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="dash" id="dashboard">
+        <div class="w">
+          <div class="head">
+            <h2>Every gift in one place, for the AISVIP team</h2>
+            <p>
+              Staff see gifts by programme and currency, send receipts and
+              export reports for donors and auditors.
+            </p>
+          </div>
+          <div class="app">
+            <aside class="side" aria-label="Dashboard menu">
+              <div class="me">
+                <img src="img/emblem.png" alt="" />AISVIP admin
+              </div>
+              <a class="on" href="#dashboard">Donations</a
+              ><a href="#dashboard">Donors</a><a href="#dashboard">Programmes</a
+              ><a href="#dashboard">Pages</a><a href="#dashboard">News</a
+              ><a href="#dashboard">Vacancies</a
+              ><a href="#dashboard">Procurement</a
+              ><a href="#dashboard">Settings</a>
+            </aside>
+            <div class="main">
+              <div class="mhead">
+                <h3>Donations, December</h3>
+                <button class="ghost" type="button">Export CSV</button>
+              </div>
+              <div class="kpi" id="kpi"></div>
+              <div class="two">
+                <div>
+                  <p class="lab2">By programme</p>
+                  <div class="bars" id="bars"></div>
+                </div>
+                <div>
+                  <p class="lab2">Recent gifts</p>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Donor</th>
+                        <th class="hide">Programme</th>
+                        <th>Type</th>
+                        <th>Amount</th>
+                      </tr>
+                    </thead>
+                    <tbody id="gifts"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="top">
+                <div class="mhead">
+                  <p class="lab2">Top donors this year</p>
+                  <a class="lnk sm" href="#dashboard">All donors</a>
+                </div>
+                <div class="tops" id="tops"></div>
+              </div>
+              <p class="cap">Sample names and figures for the concept.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="latest" id="latest">
+        <div class="w">
+          <div class="cols" id="cols"></div>
+          <p class="cap">
+            News headlines are samples. Vacancy and procurement titles follow
+            AISVIP's recent notices.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="w">
+        <div>
+          <img class="seal" src="img/emblem.png" alt="AISVIP emblem" />
+          <p class="motto">Serve humanity with humility</p>
+        </div>
+        <div>
+          <h4>Offices</h4>
+          <p>Head office: Damboa/Biu Road, Mashidimami, Maiduguri, Borno</p>
+          <p>Field office: 40 Gujba Road, Damaturu, Yobe</p>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p>info@aisvip.org</p>
+          <p>+234 806 415 1258</p>
+          <p>+234 809 999 4552</p>
+        </div>
+        <div>
+          <h4>Follow</h4>
+          <a href="#top">Facebook</a><a href="#top">LinkedIn</a
+          ><a href="#top">Instagram</a><a href="#top">YouTube</a>
+        </div>
+        <div class="base">
+          <span>© 2026 AISVIP. Registered with CAC, 2018.</span
+          ><span>Concept by DZND Limited</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      {
+        const $ = (id) => document.getElementById(id);
+
+        const progs = [
+          {
+            k: "briq",
+            img: "briquettes",
+            t: "Briquette production and green livelihoods",
+            l: "Borno",
+          },
+          {
+            k: "voc",
+            img: "kits",
+            t: "Vocational skills and starter kits for displaced people",
+            l: "Maiduguri and Jere",
+          },
+          {
+            k: "tvet",
+            img: "tvet",
+            t: "TVET scheme of work and curriculum",
+            l: "Borno",
+          },
+        ];
+        const more = [
+          {
+            k: "prot",
+            t: "Community-based protection systems",
+            l: "Borno and Yobe",
+          },
+          {
+            k: "gbv",
+            t: "GBV capacity strengthening and awareness",
+            l: "Northeast Nigeria",
+          },
+          {
+            k: "mprr",
+            t: "Economic assistance for returning migrants",
+            l: "Damaturu",
+          },
+        ];
+        $("progs").innerHTML = progs
+          .map(
+            (p) =>
+              `<article><img src="img/${p.img}.jpg" alt="${p.t}" loading="lazy"><h3>${p.t}</h3><small>${p.l}</small><a class="lnk" href="#give" data-g="${p.k}">Give to this programme</a></article>`,
+          )
+          .join("");
+        $("more").innerHTML = more
+          .map(
+            (p) =>
+              `<div><p><b>${p.t}</b><span>${p.l}</span></p><a class="lnk" href="#give" data-g="${p.k}">Give</a></div>`,
+          )
+          .join("");
+
+        const funds = [
+          { k: "most", t: "Where it is needed most" },
+          ...progs,
+          ...more,
+        ];
+        $("fund").innerHTML = funds
+          .map((f) => `<option value="${f.k}">${f.t}</option>`)
+          .join("");
+
+        const needs = [
+          {
+            k: "prot",
+            t: "Dignity kits for women and girls",
+            d: "For GBV survivors in Jere and Fune",
+            p: 62,
+            r: "₦4.1M of ₦6.6M",
+          },
+          {
+            k: "voc",
+            t: "Starter kits for trained youth",
+            d: "Tools to start work after training",
+            p: 38,
+            r: "₦2.3M of ₦6.0M",
+          },
+          {
+            k: "prot",
+            t: "Child-friendly space materials",
+            d: "Play and learning kits for safe spaces",
+            p: 24,
+            r: "₦0.9M of ₦3.8M",
+          },
+        ];
+        $("needs").innerHTML = needs
+          .map(
+            (n) =>
+              `<button type="button" class="need" data-g="${n.k}" aria-pressed="false"><span class="t"><span>${n.t}</span><em>${n.r}</em></span><span class="bar"><i style="width:${n.p}%"></i></span><small>${n.d}. ${n.p}% funded so far.</small></button>`,
+          )
+          .join("");
+
+        const sets = {
+          NGN: [10000, 25000, 50000, 100000],
+          USD: [25, 50, 100, 250],
+          GBP: [20, 40, 80, 200],
+        };
+        const sym = { NGN: "₦", USD: "$", GBP: "£" };
+        const s = { freq: "once", cur: "NGN", amt: 25000, fund: "most" };
+        const fmt = (n) => sym[s.cur] + Number(n).toLocaleString("en-NG");
+        function quick() {
+          $("quick").innerHTML = sets[s.cur]
+            .map(
+              (a) =>
+                `<button type="button" data-v="${a}" aria-pressed="${a === s.amt}">${fmt(a)}</button>`,
+            )
+            .join("");
+        }
+        function sum() {
+          $("sym").textContent = sym[s.cur];
+          $("s1").textContent = funds.find((f) => f.k === s.fund).t;
+          $("s2").textContent = s.freq === "month" ? "Monthly" : "One-time";
+          $("s3").textContent =
+            (s.amt ? fmt(s.amt) : "·") + (s.freq === "month" ? " / month" : "");
+          for (const b of $("quick").children)
+            b.setAttribute("aria-pressed", +b.dataset.v === s.amt);
+        }
+        function pick(k) {
+          s.fund = k;
+          $("fund").value = k;
+          sum();
+        }
+        $("freq").addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (!b) return;
+          s.freq = b.dataset.v;
+          for (const x of $("freq").children)
+            x.setAttribute("aria-pressed", x === b);
+          sum();
+        });
+        $("cur").addEventListener("change", (e) => {
+          s.cur = e.target.value;
+          s.amt = sets[s.cur][1];
+          $("amt").value = s.amt.toLocaleString("en-NG");
+          quick();
+          sum();
+        });
+        $("quick").addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (!b) return;
+          s.amt = +b.dataset.v;
+          $("amt").value = s.amt.toLocaleString("en-NG");
+          sum();
+        });
+        $("amt").addEventListener("input", (e) => {
+          s.amt = parseInt(e.target.value.replace(/\D/g, "")) || 0;
+          sum();
+        });
+        $("amt").addEventListener("blur", (e) => {
+          if (s.amt) e.target.value = s.amt.toLocaleString("en-NG");
+        });
+        $("fund").addEventListener("change", (e) => pick(e.target.value));
+        $("needs").addEventListener("click", (e) => {
+          const b = e.target.closest(".need");
+          if (!b) return;
+          for (const x of $("needs").children)
+            x.setAttribute("aria-pressed", x === b);
+          pick(b.dataset.g);
+        });
+        document.addEventListener("click", (e) => {
+          const a = e.target.closest("a[data-g]");
+          if (a) pick(a.dataset.g);
+        });
+        $("f").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const ok = $("ok");
+          ok.style.display = "block";
+          ok.textContent = s.amt
+            ? `Concept only, so no payment is taken. On the live site this opens Paystack on AISVIP's own merchant account for ${fmt(s.amt)}${s.freq === "month" ? " a month" : ""}.`
+            : "Enter an amount first.";
+        });
+        quick();
+        sum();
+
+        $("kpi").innerHTML = [
+          ["₦4,215,000", "Raised this month", "Up 18% on November"],
+          ["318", "Gifts", "From 12 countries"],
+          ["46", "Monthly donors", "9 new this month"],
+        ]
+          .map(
+            (k) =>
+              `<div><b>${k[0]}</b><span>${k[1]}</span><span class="chg">${k[2]}</span></div>`,
+          )
+          .join("");
+        const by = [
+          ["Where it is needed most", 1610000],
+          ["Vocational skills and starter kits", 1010000],
+          ["Community-based protection", 720000],
+          ["Briquettes and green livelihoods", 505000],
+          ["TVET curriculum", 370000],
+        ];
+        const max = by[0][1];
+        $("bars").innerHTML = by
+          .map(
+            (b) =>
+              `<div><p><span>${b[0]}</span><span>₦${(b[1] / 1e6).toFixed(2)}M</span></p><i style="width:${(b[1] / max) * 100}%"></i></div>`,
+          )
+          .join("");
+        const gifts = [
+          ["Amina B.", "Needed most", "Monthly", "₦25,000", 1],
+          ["Chukwudi O.", "Starter kits", "One-time", "₦100,000", 0],
+          ["Sarah L.", "Protection", "One-time", "£40", 0],
+          ["Musa K.", "Needed most", "Monthly", "₦10,000", 1],
+          ["Grace T.", "Briquettes", "One-time", "$100", 0],
+        ];
+        $("gifts").innerHTML = gifts
+          .map(
+            (g) =>
+              `<tr><td>${g[0]}</td><td class="hide">${g[1]}</td><td>${g[2]}</td><td>${g[3]}</td></tr>`,
+          )
+          .join("");
+
+        const star = (on) =>
+          `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="${on ? "#e2b84b" : "#e3e4dc"}"/></svg>`;
+        const tops = [
+          ["Hauwa Ibrahim", 5, "₦1,250,000", "Monthly since March, 12 gifts"],
+          ["Northfield Trust", 5, "£2,400", "Grant partner, London"],
+          ["Emeka Nwosu", 4, "₦820,000", "6 gifts to starter kits"],
+          ["The Bello family", 4, "₦540,000", "Monthly since July"],
+          ["Ruth Adeyemi", 3, "$1,100", "4 gifts to protection"],
+          ["Yusuf Kachalla", 3, "₦310,000", "Gave where needed most"],
+        ];
+        $("tops").innerHTML = tops
+          .map(
+            (t) =>
+              `<div class="donor"><span class="ini" aria-hidden="true">${t[0]
+                .replace(/^The /, "")
+                .split(" ")
+                .map((w) => w[0])
+                .join("")
+                .slice(
+                  0,
+                  2,
+                )}</span><div><b>${t[0]}<span class="stars" role="img" aria-label="${t[1]} of 5 stars">${[1, 2, 3, 4, 5].map((i) => star(i <= t[1])).join("")}</span></b><small>${t[3]}</small></div><div class="amt2">${t[2]}<small>this year</small></div></div>`,
+          )
+          .join("");
+        const cols = [
+          [
+            "News",
+            [
+              [
+                "Briquette production site visit with partners",
+                "Green livelihoods",
+              ],
+              ["Scheme of work validated for TVET centres", "Borno"],
+              [
+                "Returnees receive business support in Damaturu",
+                "MPRR project",
+              ],
+            ],
+          ],
+          [
+            "Vacancies",
+            [
+              ["Child Protection Assistant", "NHF Protection Project"],
+              ["Office Security Guard", "Maiduguri"],
+              ["MEAL Assistant", "Borno and Yobe"],
+            ],
+          ],
+          [
+            "Procurement",
+            [
+              [
+                "Prequalification of vendors for supply of goods",
+                "Five lots, Jere and Fune",
+              ],
+              [
+                "Evaluation consultant, community-based protection",
+                "Borno and Yobe",
+              ],
+              [
+                "Website design, development and donation platform",
+                "Expression of interest",
+              ],
+            ],
+          ],
+        ];
+        $("cols").innerHTML = cols
+          .map(
+            (c) =>
+              `<div><h3>${c[0]}</h3>${c[1].map((i) => `<a href="#latest"><b>${i[0]}</b><span>${i[1]}</span></a>`).join("")}</div>`,
+          )
+          .join("");
+      }
+    </script>
+  </body>
+</html>
