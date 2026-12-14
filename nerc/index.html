@@ -1,0 +1,2469 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>NERC Library, concept</title>
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f6f8f9;
+        --paper: #fff;
+        --ink: #11232b;
+        --mut: #56676f;
+        --teal: #0f6e8c;
+        --deep: #0a4a5e;
+        --yel: #f9e04b;
+        --line: #dde4e7;
+        --soft: #eaf3f6;
+        --hh: 72px;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        scroll-padding-top: calc(var(--hh) + 16px);
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          15px/1.55 Inter,
+          system-ui,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: clip;
+      }
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        line-height: 1.15;
+        text-wrap: balance;
+      }
+      p {
+        margin: 0;
+        text-wrap: pretty;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      :focus-visible {
+        outline: 3px solid var(--teal);
+        outline-offset: 2px;
+      }
+      .sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+      .w {
+        max-width: 1520px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      .note {
+        background: var(--deep);
+        color: #d6e9ef;
+        font-size: 13px;
+        text-align: center;
+        padding: 7px 16px;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+      }
+      header .w {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        min-height: 72px;
+        padding-block: 10px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: inherit;
+        flex: none;
+      }
+      .brand img {
+        width: 42px;
+        height: 42px;
+      }
+      .brand b {
+        display: block;
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        color: var(--deep);
+      }
+      .brand small {
+        display: block;
+        font-size: 12px;
+        color: var(--mut);
+        line-height: 1.3;
+      }
+      .search {
+        flex: 1 1 auto;
+        max-width: 560px;
+        margin-left: auto;
+      }
+      .search input {
+        width: 100%;
+        min-height: 42px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--bg);
+        padding: 0 14px;
+      }
+      .search input:focus {
+        background: var(--paper);
+        border-color: var(--teal);
+      }
+      .who {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex: none;
+      }
+      .who label {
+        font-size: 13px;
+        color: var(--mut);
+      }
+      .who select {
+        min-height: 42px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--paper);
+        padding: 0 34px 0 12px;
+        font-weight: 500;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2356676f' stroke-width='1.5'/%3E%3C/svg%3E");
+        background-position: right 12px center;
+        background-size: 10px 6px;
+        background-repeat: no-repeat;
+      }
+      @media (max-width: 1000px) {
+        .brand small {
+          display: none;
+        }
+      }
+      @media (max-width: 860px) {
+        header .w {
+          flex-wrap: wrap;
+          gap: 10px 16px;
+        }
+        .search {
+          order: 3;
+          flex-basis: 100%;
+          max-width: none;
+        }
+        .who {
+          margin-left: auto;
+        }
+        .who label {
+          display: none;
+        }
+      }
+      @media (max-width: 480px) {
+        .who select {
+          max-width: 190px;
+        }
+      }
+
+      .intro {
+        padding: 52px 0 40px;
+      }
+      .intro .w {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: 24px 64px;
+        align-items: end;
+      }
+      .intro h1 {
+        font-size: clamp(28px, 3.2vw, 42px);
+        max-width: 17em;
+      }
+      .intro p {
+        color: var(--mut);
+        max-width: 34em;
+      }
+      @media (max-width: 860px) {
+        .intro .w {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .app {
+        display: grid;
+        grid-template-columns: 248px minmax(0, 1fr) 420px;
+        grid-template-areas: "tree main panel";
+        background: var(--paper);
+        border-block: 1px solid var(--line);
+      }
+      .tree {
+        grid-area: tree;
+        border-right: 1px solid var(--line);
+        padding: 20px 12px;
+      }
+      .main {
+        grid-area: main;
+        padding: 20px 28px 36px;
+      }
+      .panel {
+        grid-area: panel;
+        border-left: 1px solid var(--line);
+        padding: 24px 28px 36px;
+        background: #fbfcfc;
+      }
+      .stick {
+        position: sticky;
+        top: calc(var(--hh) + 16px);
+        max-height: calc(100vh - var(--hh) - 32px);
+        overflow: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+      }
+      @media (max-width: 1280px) {
+        .app {
+          grid-template-columns: 232px minmax(0, 1fr);
+          grid-template-areas: "tree main" "tree panel";
+        }
+        .panel {
+          border-left: 0;
+          border-top: 1px solid var(--line);
+        }
+        .panel .stick {
+          position: static;
+          max-height: none;
+          overflow: visible;
+        }
+      }
+      @media (max-width: 860px) {
+        .app {
+          grid-template-columns: 1fr;
+          grid-template-areas: "main" "panel";
+        }
+        .tree {
+          display: none;
+        }
+        .main,
+        .panel {
+          padding-inline: 20px;
+        }
+      }
+
+      .tree h2 {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--mut);
+        padding: 0 10px 10px;
+      }
+      .tree ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .tree ul ul {
+        margin: 2px 0 6px 12px;
+        border-left: 1px solid var(--line);
+      }
+      .tree button {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        width: 100%;
+        text-align: left;
+        background: none;
+        border: 0;
+        border-radius: 4px;
+        padding: 8px 10px;
+        cursor: pointer;
+        line-height: 1.35;
+      }
+      .tree button:hover {
+        background: var(--bg);
+      }
+      .tree button[aria-current="true"] {
+        background: var(--soft);
+        color: var(--deep);
+        font-weight: 600;
+        box-shadow: inset 3px 0 0 var(--teal);
+      }
+      .tree ul ul button {
+        font-size: 14px;
+        color: var(--mut);
+        padding-block: 6px;
+      }
+      .tree ul ul button[aria-current="true"] {
+        color: var(--deep);
+      }
+      .tree em {
+        font-style: normal;
+        display: block;
+        font-size: 12px;
+        color: var(--mut);
+        font-weight: 400;
+      }
+      .tree .n {
+        font-size: 13px;
+        color: var(--mut);
+        font-weight: 400;
+        font-variant-numeric: tabular-nums;
+      }
+      .colsel {
+        display: none;
+        margin-bottom: 14px;
+      }
+      @media (max-width: 860px) {
+        .colsel {
+          display: block;
+        }
+      }
+
+      .mh {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 6px 16px;
+        margin-bottom: 16px;
+      }
+      .mh {
+        align-items: center;
+        margin-bottom: 18px;
+      }
+      .mh h2 {
+        font-size: 24px;
+      }
+      .mh p {
+        color: var(--mut);
+        font-size: 14px;
+        margin-top: 4px;
+      }
+      .filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 14px;
+        align-items: end;
+        padding-bottom: 16px;
+        border-bottom: 1px solid var(--line);
+      }
+      .filters label {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        font-size: 12px;
+        color: var(--mut);
+        font-weight: 500;
+      }
+      .sel {
+        min-height: 38px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--paper);
+        padding: 0 10px;
+        font-size: 14px;
+        color: var(--ink);
+        min-width: 132px;
+      }
+      .colsel .sel {
+        width: 100%;
+      }
+      .clear {
+        background: none;
+        border: 0;
+        padding: 0 2px;
+        min-height: 38px;
+        color: var(--teal);
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+        font-variant-numeric: tabular-nums;
+      }
+      th {
+        text-align: left;
+        font-weight: 500;
+        font-size: 13px;
+        color: var(--mut);
+        padding: 14px 12px 10px 0;
+        border-bottom: 1px solid var(--line);
+        white-space: nowrap;
+      }
+      td {
+        padding: 14px 12px 14px 0;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+      td:last-child,
+      th:last-child {
+        padding-right: 0;
+      }
+      .cat thead th {
+        position: sticky;
+        top: var(--hh);
+        z-index: 1;
+        background: var(--paper);
+        border-bottom: 0;
+        box-shadow: inset 0 -1px 0 var(--line);
+      }
+      .cat tbody tr {
+        cursor: pointer;
+        transition: background-color 0.12s;
+      }
+      .strong {
+        color: var(--deep);
+        font-weight: 600;
+      }
+      .cat tbody tr:hover {
+        background: var(--bg);
+      }
+      .cat tbody tr[aria-selected="true"] {
+        background: var(--soft);
+        box-shadow: inset 3px 0 0 var(--teal);
+      }
+      .cat td:first-child,
+      .cat th:first-child {
+        padding-left: 12px;
+      }
+      .tl {
+        background: none;
+        border: 0;
+        padding: 0;
+        text-align: left;
+        font-weight: 500;
+        font-size: 15px;
+        cursor: pointer;
+        line-height: 1.4;
+      }
+      .tl:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .smp {
+        color: var(--mut);
+        font-weight: 400;
+      }
+      .mut {
+        color: var(--mut);
+      }
+      .sub {
+        display: none;
+        font-size: 13px;
+        color: var(--mut);
+        margin-top: 2px;
+      }
+      @media (max-width: 620px) {
+        .hn {
+          display: none;
+        }
+        .sub {
+          display: block;
+        }
+      }
+      .empty {
+        padding: 28px 12px;
+        color: var(--mut);
+        border-bottom: 1px solid var(--line);
+        max-width: 36em;
+      }
+      .cap {
+        font-size: 13px;
+        color: var(--mut);
+        margin-top: 14px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 0 16px;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        background: var(--paper);
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+        color: var(--ink);
+      }
+      .btn:hover {
+        border-color: var(--teal);
+        color: var(--deep);
+      }
+      .btn.pri {
+        background: var(--yel);
+        border-color: var(--yel);
+        color: var(--deep);
+      }
+      .btn.pri:hover {
+        background: #f3d52e;
+        border-color: #f3d52e;
+      }
+      .btn.sm {
+        min-height: 34px;
+        padding: 0 12px;
+        font-size: 13px;
+      }
+      .acts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 18px;
+      }
+      .msg {
+        font-size: 14px;
+        color: var(--deep);
+        margin-top: 12px;
+        min-height: 0;
+      }
+      .msg:empty {
+        display: none;
+      }
+      .msg.err {
+        color: #a3261b;
+        margin-top: 0;
+      }
+
+      .panel h2 {
+        font-size: 22px;
+        line-height: 1.3;
+      }
+      .panel .meta {
+        color: var(--mut);
+        font-size: 14px;
+        margin-top: 6px;
+      }
+      .blk {
+        margin-top: 26px;
+      }
+      .blk h3 {
+        font-size: 14px;
+        font-weight: 600;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--ink);
+      }
+      dl {
+        margin: 0;
+      }
+      dl div {
+        display: grid;
+        grid-template-columns: 128px minmax(0, 1fr);
+        gap: 12px;
+        padding: 9px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 14px;
+      }
+      dt {
+        color: var(--mut);
+      }
+      dd {
+        margin: 0;
+      }
+      .flow {
+        list-style: none;
+        margin: 0;
+        padding: 12px 0 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 18px;
+        font-size: 14px;
+        color: var(--mut);
+      }
+      .flow li[aria-current="step"] {
+        color: var(--ink);
+        font-weight: 600;
+        text-decoration: underline;
+        text-decoration-color: var(--teal);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 5px;
+      }
+      .flow + p {
+        font-size: 14px;
+        color: var(--mut);
+        margin-top: 10px;
+      }
+      .vers td {
+        font-size: 13px;
+        padding-block: 9px;
+      }
+      .vers td:first-child {
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .log {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        font-size: 13px;
+        max-height: 260px;
+        overflow: auto;
+      }
+      .log li {
+        display: grid;
+        grid-template-columns: 128px minmax(0, 1fr);
+        gap: 12px;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .log time {
+        color: var(--mut);
+        font-variant-numeric: tabular-nums;
+      }
+      .restr {
+        font-size: 14px;
+        margin-top: 10px;
+        color: var(--ink);
+      }
+      .ph {
+        color: var(--mut);
+        max-width: 24em;
+        padding-top: 8px;
+      }
+
+      .loans {
+        margin-top: 36px;
+      }
+      .loans h3 {
+        font-size: 17px;
+        margin-bottom: 4px;
+      }
+      .loans > p {
+        color: var(--mut);
+        font-size: 14px;
+      }
+
+      .form {
+        display: grid;
+        gap: 16px;
+        margin-top: 22px;
+      }
+      .fld {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--mut);
+      }
+      .fld input,
+      .fld select,
+      .fld textarea {
+        width: 100%;
+        min-height: 42px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: var(--paper);
+        padding: 9px 12px;
+        font-size: 14px;
+        font-weight: 400;
+        color: var(--ink);
+      }
+      .fld textarea {
+        min-height: 108px;
+        resize: vertical;
+      }
+      .fld input[type="file"] {
+        padding: 8px;
+      }
+      .fld input:focus,
+      .fld select:focus,
+      .fld textarea:focus {
+        border-color: var(--teal);
+      }
+      .fld .hint {
+        font-weight: 400;
+      }
+      .two {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 16px;
+      }
+      @media (max-width: 480px) {
+        .two {
+          grid-template-columns: 1fr;
+        }
+      }
+      .route {
+        font-size: 14px;
+        padding: 12px 14px;
+        background: var(--soft);
+        border-left: 3px solid var(--teal);
+      }
+      .mact {
+        display: flex;
+        gap: 8px;
+      }
+      .mact a {
+        text-decoration: none;
+      }
+
+      .send {
+        padding: clamp(48px, 6vw, 80px) 0;
+      }
+      .send .w {
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        gap: 24px 72px;
+        align-items: start;
+      }
+      .send h2 {
+        font-size: clamp(24px, 2.6vw, 32px);
+      }
+      .send .lead p {
+        color: var(--mut);
+        margin-top: 14px;
+        max-width: 30em;
+      }
+      .send .form {
+        margin-top: 0;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 28px;
+      }
+      .send .done {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 28px;
+      }
+      .send .done h3 {
+        font-size: 20px;
+      }
+      .send .done p {
+        color: var(--mut);
+        margin-top: 8px;
+      }
+      .inbox {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 8px 24px 20px;
+      }
+      .inbox td:last-child {
+        white-space: nowrap;
+      }
+      .from {
+        display: block;
+        font-size: 13px;
+        color: var(--mut);
+        margin-top: 2px;
+      }
+      .inbox .acts {
+        margin-top: 0;
+        gap: 6px;
+        flex-wrap: nowrap;
+      }
+      @media (max-width: 860px) {
+        .send .w {
+          grid-template-columns: 1fr;
+        }
+        .send .form,
+        .send .done {
+          padding: 20px;
+        }
+        .inbox {
+          padding: 4px 16px 16px;
+        }
+        .inbox td:last-child {
+          white-space: normal;
+        }
+        .inbox .acts {
+          flex-wrap: wrap;
+        }
+      }
+
+      .built {
+        background: var(--deep);
+        color: #fff;
+        padding: clamp(56px, 7vw, 96px) 0;
+      }
+      .built .w {
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        gap: 24px 72px;
+        align-items: start;
+      }
+      .built h2 {
+        font-size: clamp(26px, 3vw, 38px);
+      }
+      .built h2::after {
+        content: "";
+        display: block;
+        width: 56px;
+        height: 3px;
+        background: var(--yel);
+        margin-top: 18px;
+      }
+      .built p {
+        color: #d6e9ef;
+        font-size: 17px;
+        max-width: 38em;
+      }
+      .built p + p {
+        margin-top: 16px;
+      }
+      .built .fine {
+        font-size: 15px;
+        color: #fff;
+      }
+      .built :focus-visible {
+        outline-color: var(--yel);
+      }
+      @media (max-width: 860px) {
+        .built .w {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      footer {
+        background: var(--paper);
+        border-top: 1px solid var(--line);
+        padding: 28px 0;
+        font-size: 13px;
+        color: var(--mut);
+      }
+      footer .w {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 32px;
+        align-items: center;
+        justify-content: space-between;
+      }
+      footer span:first-child {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--ink);
+      }
+      footer img {
+        width: 32px;
+        height: 32px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="note">
+      Concept by DZND for NERC. Sample documents and people; not a live library.
+    </div>
+
+    <header id="hdr">
+      <div class="w">
+        <a class="brand" href="#top"
+          ><img src="img/seal-round.png" alt="NERC seal" /><span
+            ><b>NERC Library</b
+            ><small>Nigerian Electricity Regulatory Commission</small></span
+          ></a
+        >
+        <form class="search" role="search" onsubmit="return false;">
+          <label class="sr" for="q">Search the catalogue</label
+          ><input
+            id="q"
+            type="search"
+            placeholder="Search orders, reports, factsheets, books"
+            autocomplete="off"
+          />
+        </form>
+        <div class="who">
+          <label for="user">Signed in as</label
+          ><select id="user">
+            <option value="lib">Halima Yusuf, Library Officer</option>
+            <option value="leg">Chidi Okeke, Legal Department</option>
+            <option value="pub">Public visitor, signed out</option>
+          </select>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="intro">
+        <div class="w">
+          <h1>
+            One library for the Commission, open where it should be and closed
+            where it must be
+          </h1>
+          <p>
+            Regulatory instruments, reports, factsheets, board papers and the
+            books on the shelf sit in one catalogue. Each person sees only what
+            their role allows. Change the person in the header to compare.
+          </p>
+        </div>
+      </section>
+
+      <div class="app">
+        <nav class="tree" aria-label="Collections">
+          <div class="stick">
+            <h2>Collections</h2>
+            <ul id="tree"></ul>
+          </div>
+        </nav>
+
+        <section class="main" aria-labelledby="mt">
+          <div class="colsel">
+            <label class="sr" for="colsel">Collection</label
+            ><select class="sel" id="colsel"></select>
+          </div>
+          <div class="mh">
+            <div>
+              <h2 id="mt">All collections</h2>
+              <p id="count" aria-live="polite"></p>
+            </div>
+            <div class="mact" id="mact"></div>
+          </div>
+          <div id="view"></div>
+          <p class="cap">
+            Every title, person, date and version here is sample data for the
+            concept.
+          </p>
+        </section>
+
+        <aside class="panel" aria-label="Record details">
+          <div class="stick" id="panel"></div>
+        </aside>
+      </div>
+
+      <section class="send" id="send" aria-labelledby="sendh">
+        <div class="w" id="sendw"></div>
+      </section>
+
+      <section class="built">
+        <div class="w">
+          <h2>DZND has built this before</h2>
+          <div>
+            <p>
+              DZND has built document libraries twice, in an HR platform and in
+              DZND's own platform. In both, access rules on every folder and
+              document decide who can view, download, upload, edit, archive,
+              classify or approve, set for everyone, employees, a department, a
+              group, a grade or a role, with documents classed from general to
+              restricted.
+            </p>
+            <p>
+              Files are never overwritten, every version is kept and an
+              append-only audit trail records every action.
+            </p>
+            <p class="fine">
+              This design is an early concept, to refine with NERC.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="w">
+        <span
+          ><img src="img/seal-round.png" alt="" />Integrated Library Management
+          System for the Nigerian Electricity Regulatory Commission</span
+        >
+        <span>Concept by DZND Limited, Abuja, December 2026</span>
+      </div>
+    </footer>
+
+    <p class="sr" id="live" aria-live="polite"></p>
+
+    <script>
+      {
+        const $ = (id) => document.getElementById(id);
+        const esc = (s) =>
+          String(s).replace(
+            /[&<>"']/g,
+            (c) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+              })[c],
+          );
+        const MON = [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun",
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct",
+          "Nov",
+          "Dec",
+        ];
+        const TODAY = new Date(2026, 11, 13);
+        const fd = (d) =>
+          `${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`;
+        const stamp = () => {
+          const n = new Date();
+          return `${fd(TODAY)}, ${String(n.getHours()).padStart(2, "0")}:${String(n.getMinutes()).padStart(2, "0")}`;
+        };
+        const plus = (days) => {
+          const d = new Date(TODAY);
+          d.setDate(d.getDate() + days);
+          return fd(d);
+        };
+
+        const U = {
+          lib: {
+            id: "lib",
+            name: "Halima Yusuf",
+            role: "Library Officer",
+            dept: "Library",
+            grade: 13,
+            groups: [],
+            staff: true,
+            label: "Halima Yusuf, Library Officer",
+          },
+          leg: {
+            id: "leg",
+            name: "Chidi Okeke",
+            role: "Legal Officer",
+            dept: "Legal Department",
+            grade: 12,
+            groups: [],
+            staff: true,
+            label: "Chidi Okeke, Legal Department",
+          },
+          pub: {
+            id: "pub",
+            name: "a public visitor",
+            groups: [],
+            staff: false,
+            label: "a public visitor, signed out",
+          },
+        };
+        const NAMED = {
+          lib: "Halima Yusuf",
+          leg: "Chidi Okeke",
+          hol: "Ibrahim Musa, Head of Legal",
+        };
+
+        const COLS = [
+          {
+            k: "reg",
+            t: "Regulatory instruments",
+            kids: [
+              ["Order", "Orders"],
+              ["Regulation", "Regulations"],
+              ["Code", "Codes"],
+              ["Guideline", "Guidelines"],
+              ["Licence", "Licences"],
+            ],
+          },
+          { k: "rep", t: "Reports" },
+          { k: "cpf", t: "Commercial performance" },
+          { k: "stat", t: "Industry statistics" },
+          {
+            k: "board",
+            t: "Board and management papers",
+            note: "Confidential",
+            staff: true,
+          },
+          { k: "legal", t: "Legal opinions", note: "Restricted", staff: true },
+          { k: "phys", t: "Physical library", note: "Books and journals" },
+        ];
+
+        const E = "everyone",
+          S = "employee",
+          LIB = "role:Library Officer",
+          LEGAL = "dept:Legal Department";
+        const D = [
+          {
+            id: 1,
+            col: "reg",
+            t: "Order on tariff review for distribution companies, 2026",
+            type: "Order",
+            year: 2026,
+            cls: "General",
+            st: "Published",
+            ref: "SAMPLE-ORD-2026-14",
+            unit: "Tariffs team",
+            file: "PDF, 2.1 MB, 38 pages",
+            view: [E],
+            dl: [E],
+            v: [
+              ["18 Nov 2026", "Halima Yusuf", "Uploaded as signed"],
+              ["20 Nov 2026", "Halima Yusuf", "Added searchable text"],
+              ["28 Nov 2026", "Halima Yusuf", "Replaced with gazetted copy"],
+            ],
+            x: [["2 Dec 2026, 08:51", "Downloaded by a public visitor"]],
+          },
+          {
+            id: 2,
+            col: "reg",
+            t: "Regulations on mini-grids, 2026 amendment",
+            type: "Regulation",
+            year: 2026,
+            cls: "General",
+            st: "Published",
+            ref: "SAMPLE-REG-2026-03",
+            unit: "Legal Department",
+            file: "PDF, 1.4 MB, 26 pages",
+            view: [E],
+            dl: [E],
+            v: [
+              ["4 Sep 2026", "Chidi Okeke", "Uploaded for publication"],
+              ["9 Sep 2026", "Halima Yusuf", "Added schedule two"],
+            ],
+          },
+          {
+            id: 3,
+            col: "reg",
+            t: "Guidelines on handling customer complaints, 2025",
+            type: "Guideline",
+            year: 2025,
+            cls: "General",
+            st: "Published",
+            ref: "SAMPLE-GDL-2025-07",
+            unit: "Consumer affairs team",
+            file: "PDF, 0.9 MB, 14 pages",
+            view: [E],
+            dl: [E],
+            v: [["12 Jun 2025", "Halima Yusuf", "Uploaded as issued"]],
+          },
+          {
+            id: 4,
+            col: "reg",
+            t: "Distribution Code, revised draft for review, 2026",
+            type: "Code",
+            year: 2026,
+            cls: "Internal",
+            st: "Pending review",
+            ref: "SAMPLE-COD-2026-02",
+            unit: "Engineering team",
+            file: "DOCX, 3.2 MB, 112 pages",
+            view: [LEGAL, LIB],
+            dl: [LIB],
+            edit: [LIB, LEGAL],
+            appr: [LEGAL],
+            onPub: { view: [S], dl: [S] },
+            v: [
+              ["21 Oct 2026", "Ngozi Eze", "First revised draft"],
+              [
+                "14 Nov 2026",
+                "Ngozi Eze",
+                "Section 6 rewritten after technical review",
+              ],
+              ["8 Dec 2026", "Ngozi Eze", "Clean copy for legal review"],
+            ],
+          },
+          {
+            id: 5,
+            col: "reg",
+            t: "Register of generation licences, 2026",
+            type: "Licence",
+            year: 2026,
+            cls: "General",
+            st: "Published",
+            ref: "SAMPLE-LIC-2026-01",
+            unit: "Licensing team",
+            file: "XLSX, 0.3 MB",
+            view: [E],
+            dl: [E],
+            v: [
+              ["3 Jan 2026", "Halima Yusuf", "Register for the year"],
+              ["1 Jul 2026", "Halima Yusuf", "Half-year update"],
+              ["1 Dec 2026", "Halima Yusuf", "November update"],
+            ],
+          },
+          {
+            id: 6,
+            col: "rep",
+            t: "Quarterly report, third quarter 2026",
+            type: "Quarterly report",
+            year: 2026,
+            cls: "General",
+            st: "Published",
+            ref: "SAMPLE-QTR-2026-Q3",
+            unit: "Research and statistics",
+            file: "PDF, 6.8 MB, 92 pages",
+            view: [E],
+            dl: [E],
+            v: [
+              ["27 Nov 2026", "Halima Yusuf", "Uploaded as approved"],
+              ["2 Dec 2026", "Halima Yusuf", "Corrected chart on page 41"],
+            ],
+          },
+          {
+            id: 7,
+            col: "rep",
+            t: "Annual report, 2025",
+            type: "Annual report",
+            year: 2025,
+            cls: "General",
+            st: "Published",
+            ref: "SAMPLE-ANN-2025",
+            unit: "Corporate communications",
+            file: "PDF, 12.4 MB, 164 pages",
+            view: [E],
+            dl: [E],
+            v: [["30 Apr 2026", "Halima Yusuf", "Uploaded as approved"]],
+          },
+          {
+            id: 8,
+            col: "rep",
+            t: "NESI stakeholder meeting record, October 2026",
+            type: "Meeting record",
+            year: 2026,
+            cls: "Internal",
+            st: "Published",
+            ref: "SAMPLE-MTG-2026-10",
+            unit: "Secretariat",
+            file: "PDF, 0.7 MB, 11 pages",
+            view: [S],
+            dl: ["grade:10"],
+            v: [
+              ["6 Nov 2026", "Halima Yusuf", "Record and attendance"],
+              ["10 Nov 2026", "Halima Yusuf", "Added action points"],
+            ],
+          },
+          {
+            id: 9,
+            col: "cpf",
+            t: "Commercial Performance Factsheet, September 2026",
+            type: "Factsheet",
+            year: 2026,
+            cls: "General",
+            st: "Published",
+            ref: "SAMPLE-CPF-2026-09",
+            unit: "Commercial performance team",
+            file: "PDF, 1.1 MB, 8 pages",
+            view: [E],
+            dl: [E],
+            v: [
+              ["3 Nov 2026", "Grace Adamu", "First draft"],
+              ["7 Nov 2026", "Grace Adamu", "Revised DisCo collection figures"],
+              ["12 Nov 2026", "Grace Adamu", "Final for publication"],
+            ],
+          },
+          {
+            id: 10,
+            col: "cpf",
+            t: "Commercial Performance Factsheet, October 2026",
+            type: "Factsheet",
+            year: 2026,
+            cls: "Internal",
+            st: "Pending review",
+            ref: "SAMPLE-CPF-2026-10",
+            unit: "Commercial performance team",
+            file: "PDF, 1.2 MB, 8 pages",
+            view: [LIB],
+            dl: [LIB],
+            appr: [LIB],
+            onPub: { cls: "General", view: [E], dl: [E] },
+            v: [
+              ["4 Dec 2026", "Grace Adamu", "First draft"],
+              ["9 Dec 2026", "Grace Adamu", "Corrected figures for two DisCos"],
+              [
+                "10 Dec 2026",
+                "Grace Adamu",
+                "Added notes on estimated billing",
+              ],
+            ],
+          },
+          {
+            id: 11,
+            col: "stat",
+            t: "Operational data infographic, November 2026",
+            type: "Infographic",
+            year: 2026,
+            cls: "General",
+            st: "Published",
+            ref: "SAMPLE-OPS-2026-11",
+            unit: "Research and statistics",
+            file: "PNG and PDF, 2.6 MB",
+            view: [E],
+            dl: [E],
+            v: [["5 Dec 2026", "Halima Yusuf", "Uploaded as approved"]],
+          },
+          {
+            id: 12,
+            col: "board",
+            t: "Board paper on monitoring DisCo performance, Q3 2026",
+            type: "Board paper",
+            year: 2026,
+            cls: "Confidential",
+            st: "Published",
+            ref: "SAMPLE-BRD-2026-31",
+            unit: "Board secretariat",
+            file: "PDF, 1.8 MB, 22 pages",
+            view: ["group:Board secretariat", LEGAL, LIB],
+            dl: ["group:Board secretariat"],
+            edit: ["group:Board secretariat"],
+            pubBy: "Amina Bello",
+            v: [
+              ["17 Oct 2026", "Amina Bello", "Draft for the board"],
+              ["24 Oct 2026", "Amina Bello", "Legal comments added"],
+              ["30 Oct 2026", "Amina Bello", "As tabled"],
+            ],
+          },
+          {
+            id: 13,
+            col: "board",
+            t: "Management meeting minutes, November 2026",
+            type: "Minutes",
+            year: 2026,
+            cls: "Confidential",
+            st: "Published",
+            ref: "SAMPLE-MGT-2026-11",
+            unit: "Management",
+            file: "PDF, 0.4 MB, 9 pages",
+            view: ["group:Management", LIB],
+            dl: ["group:Management"],
+            edit: ["group:Management"],
+            pubBy: "Amina Bello",
+            v: [["28 Nov 2026", "Amina Bello", "Minutes as adopted"]],
+          },
+          {
+            id: 14,
+            col: "legal",
+            t: "Legal opinion on a licence transfer application",
+            type: "Legal opinion",
+            year: 2026,
+            cls: "Restricted",
+            st: "Published",
+            ref: "SAMPLE-LOP-2026-05",
+            unit: "Legal Department",
+            file: "PDF, 0.5 MB, 7 pages",
+            view: ["person:hol", "person:leg"],
+            dl: ["person:hol", "person:leg"],
+            edit: ["person:hol"],
+            pubBy: "Ibrahim Musa",
+            v: [
+              ["11 Nov 2026", "Ibrahim Musa", "First opinion"],
+              [
+                "19 Nov 2026",
+                "Chidi Okeke",
+                "Added reference to licence conditions",
+              ],
+              ["26 Nov 2026", "Ibrahim Musa", "Final, signed"],
+            ],
+          },
+          {
+            id: 15,
+            col: "phys",
+            t: "Introduction to electricity regulation",
+            type: "Book",
+            year: 2019,
+            cls: "General",
+            st: "Published",
+            phys: true,
+            author: "Sample author",
+            shelf: "REG 333.79 INT",
+            copies: 3,
+            avail: 2,
+            view: [E],
+          },
+          {
+            id: 16,
+            col: "phys",
+            t: "Energy policy journal, 2026 issues",
+            type: "Journal",
+            year: 2026,
+            cls: "General",
+            st: "Published",
+            phys: true,
+            author: "Sample publisher",
+            shelf: "PER ENE 2026",
+            copies: 1,
+            avail: 0,
+            view: [E],
+          },
+        ];
+
+        const LOANS = [
+          {
+            i: 16,
+            u: "leg",
+            n: "Chidi Okeke",
+            out: "5 Dec 2026",
+            due: "19 Dec 2026",
+            st: "On loan",
+          },
+          {
+            i: 15,
+            u: "x1",
+            n: "Grace Adamu",
+            out: "2 Dec 2026",
+            due: "16 Dec 2026",
+            st: "On loan",
+          },
+          {
+            i: 15,
+            u: "x2",
+            n: "Ngozi Eze",
+            out: "4 Nov 2026",
+            due: "18 Nov 2026",
+            st: "Returned 17 Nov 2026",
+          },
+          {
+            i: 16,
+            u: "lib",
+            n: "Halima Yusuf",
+            out: "6 Oct 2026",
+            due: "20 Oct 2026",
+            st: "Returned 20 Oct 2026",
+          },
+        ];
+
+        const t2 = (i, k) =>
+          `${String(9 + i).padStart(2, "0")}:${String(10 + k * 7).padStart(2, "0")}`;
+        for (const d of D) {
+          d.edit = d.edit || (d.phys ? [LIB] : [LIB]);
+          d.appr = d.appr || [];
+          d.dl = d.dl || [];
+          d.a = [];
+          if (d.phys) {
+            d.a.push(["1 Mar 2026, 10:00", "Catalogued by Halima Yusuf"]);
+            continue;
+          }
+          d.v.forEach(([date, who], i) => {
+            if (i === 0) {
+              d.a.push([`${date}, ${t2(i, 0)}`, `Uploaded by ${who} as draft`]);
+              d.a.push([
+                `${date}, ${t2(i, 1)}`,
+                `Classified ${d.cls} by ${who}`,
+              ]);
+            } else
+              d.a.push([
+                `${date}, ${t2(i, 0)}`,
+                `Version ${i + 1} uploaded by ${who}, version ${i} kept`,
+              ]);
+          });
+          const last = d.v[d.v.length - 1];
+          if (d.st === "Published")
+            d.a.push([
+              `${last[0]}, 15:20`,
+              `Approved and published by ${d.pubBy || "Halima Yusuf"}`,
+            ]);
+          if (d.st === "Pending review")
+            d.a.push([
+              `${last[0]}, 16:05`,
+              `Submitted for review by ${last[1]}`,
+            ]);
+          if (d.x) d.a.push(...d.x);
+        }
+
+        const st = {
+          u: "lib",
+          col: "all",
+          sub: "",
+          q: "",
+          type: "",
+          year: "",
+          cls: "",
+          ws: "",
+          sel: 10,
+          msg: "",
+          mode: "",
+        };
+        const me = () => U[st.u];
+        const match = (p, u) => {
+          const [t, v] = p.split(":");
+          if (t === "everyone") return true;
+          if (!u.staff) return false;
+          return (
+            t === "employee" ||
+            (t === "dept" && u.dept === v) ||
+            (t === "role" && u.role === v) ||
+            (t === "group" && u.groups.includes(v)) ||
+            (t === "grade" && u.grade >= +v) ||
+            (t === "person" && u.id === v)
+          );
+        };
+        const can = (d, act, u = me()) =>
+          (d[act] || []).some((p) => match(p, u));
+        const visible = (d, u = me()) =>
+          can(d, "view", u) &&
+          (d.st === "Published" || can(d, "edit", u) || can(d, "appr", u));
+        const pl = (p) => {
+          const [t, v] = p.split(":");
+          return t === "everyone"
+            ? "Everyone, including the public"
+            : t === "employee"
+              ? "All NERC staff"
+              : t === "grade"
+                ? `Staff on grade ${v} and above`
+                : t === "person"
+                  ? NAMED[v]
+                  : v;
+        };
+        const rule = (l) =>
+          !l.length
+            ? "Nobody"
+            : l.length === 1 && l[0] !== E && l[0] !== S
+              ? pl(l[0]) + " only"
+              : l.map(pl).join("; ");
+
+        function inCol(d) {
+          if (st.col === "all") return true;
+          if (d.col !== st.col) return false;
+          return !st.sub || d.type === st.sub;
+        }
+        function rows() {
+          const q = st.q.trim().toLowerCase();
+          return D.filter(
+            (d) =>
+              visible(d) &&
+              inCol(d) &&
+              (!q ||
+                (d.t + " " + d.type + " " + (d.ref || "") + " " + d.year)
+                  .toLowerCase()
+                  .includes(q)) &&
+              (!st.type || d.type === st.type) &&
+              (!st.year || String(d.year) === st.year) &&
+              (!st.cls || d.cls === st.cls) &&
+              (!st.ws || d.st === st.ws),
+          ).sort((a, b) => b.year - a.year || a.t.localeCompare(b.t));
+        }
+        const title = (d) => `<span class="smp">Sample: </span>${esc(d.t)}`;
+        const strong = (v) =>
+          ["Confidential", "Restricted", "Pending review"].includes(v)
+            ? "strong"
+            : "mut";
+
+        function tree() {
+          const u = me();
+          const n = (k, sub) =>
+            D.filter(
+              (d) => visible(d) && d.col === k && (!sub || d.type === sub),
+            ).length;
+          const b = (k, sub, label, note, count) =>
+            `<button type="button" data-c="${k}" data-s="${sub || ""}" aria-current="${st.col === k && st.sub === (sub || "")}"><span>${esc(label)}${note ? `<em>${esc(note)}</em>` : ""}</span><span class="n">${count}</span></button>`;
+          const cols = COLS.filter((c) => !c.staff || u.staff);
+          $("tree").innerHTML =
+            `<li>${b("all", "", "All collections", "", D.filter((d) => visible(d)).length)}</li>` +
+            cols
+              .map(
+                (c) =>
+                  `<li>${b(c.k, "", c.t, c.note, n(c.k))}${c.kids ? `<ul>${c.kids.map(([ty, lab]) => `<li>${b(c.k, ty, lab, "", n(c.k, ty))}</li>`).join("")}</ul>` : ""}</li>`,
+              )
+              .join("");
+          const opts = [["all|", "All collections"]];
+          cols.forEach((c) => {
+            opts.push([c.k + "|", c.t]);
+            (c.kids || []).forEach(([ty, lab]) =>
+              opts.push([c.k + "|" + ty, "  " + lab]),
+            );
+          });
+          $("colsel").innerHTML = opts
+            .map(
+              ([v, l]) =>
+                `<option value="${v}"${v === st.col + "|" + st.sub ? " selected" : ""}>${esc(l)}</option>`,
+            )
+            .join("");
+        }
+
+        function filterBar() {
+          const u = me();
+          const base = D.filter((d) => visible(d) && inCol(d));
+          const uniq = (f) => [...new Set(base.map(f))];
+          const sel = (id, lab, val, opts) =>
+            `<label>${lab}<select class="sel" data-f="${id}"><option value="">Any</option>${opts.map((o) => `<option${String(o) === val ? " selected" : ""}>${esc(o)}</option>`).join("")}</select></label>`;
+          let h =
+            sel("type", "Type", st.type, uniq((d) => d.type).sort()) +
+            sel(
+              "year",
+              "Year",
+              st.year,
+              uniq((d) => d.year).sort((a, b) => b - a),
+            );
+          if (u.staff)
+            h +=
+              sel(
+                "cls",
+                "Classification",
+                st.cls,
+                ["General", "Internal", "Confidential", "Restricted"].filter(
+                  (c) => base.some((d) => d.cls === c),
+                ),
+              ) +
+              sel(
+                "ws",
+                "Workflow",
+                st.ws,
+                [
+                  "Draft",
+                  "Pending review",
+                  "Published",
+                  "Rejected",
+                  "Archived",
+                ].filter((c) => base.some((d) => d.st === c)),
+              );
+          if (st.type || st.year || st.cls || st.ws)
+            h += `<button type="button" class="clear" data-clear>Clear filters</button>`;
+          return `<div class="filters">${h}</div>`;
+        }
+
+        function catalogue() {
+          const u = me(),
+            list = rows();
+          const cur = COLS.find((c) => c.k === st.col);
+          $("mt").textContent =
+            st.col === "all"
+              ? "All collections"
+              : st.sub
+                ? `${cur.t}, ${cur.kids.find((k) => k[0] === st.sub)[1].toLowerCase()}`
+                : cur.t;
+          $("count").textContent =
+            `${list.length} ${list.length === 1 ? "record" : "records"}`;
+          let empty =
+            "No records match. Try another search or clear the filters.";
+          if (
+            st.col === "legal" &&
+            !D.some((d) => d.col === "legal" && visible(d))
+          )
+            empty =
+              "Restricted documents reach only the people named on them. You are not named on any in this collection.";
+          const body = list.length
+            ? list
+                .map(
+                  (d) =>
+                    `<tr data-id="${d.id}" aria-selected="${st.sel === d.id}"><td><button type="button" class="tl" data-id="${d.id}">${esc(d.t)}</button><span class="sub">${esc(d.type)}, ${d.year}</span></td><td class="hn">${esc(d.type)}</td><td class="hn">${d.year}</td><td class="${strong(d.cls)}">${d.cls}</td>${u.staff ? `<td class="${strong(d.st)} hn">${d.st}</td>` : ""}</tr>`,
+                )
+                .join("")
+            : "";
+          return (
+            filterBar() +
+            `<table class="cat"><thead><tr><th>Title</th><th class="hn">Type</th><th class="hn">Year</th><th>Classification</th>${u.staff ? `<th class="hn">Workflow</th>` : ""}</tr></thead><tbody>${body}</tbody></table>${list.length ? "" : `<p class="empty">${empty}</p>`}`
+          );
+        }
+
+        function physical() {
+          const u = me(),
+            list = rows();
+          $("mt").textContent = "Physical library";
+          $("count").textContent =
+            `${list.length} ${list.length === 1 ? "title" : "titles"} on the shelf in Abuja`;
+          const avail = (d) =>
+            d.avail > 0
+              ? `On the shelf, ${d.avail} of ${d.copies}`
+              : `On loan, due back ${
+                  LOANS.filter((l) => l.i === d.id && l.st === "On loan")
+                    .map((l) => l.due)
+                    .sort()[0] || "soon"
+                }`;
+          const t = `<table class="cat"><thead><tr><th>Title</th><th class="hn">Kind</th><th class="hn">Shelf mark</th><th>Availability</th><th><span class="sr">Action</span></th></tr></thead><tbody>${list.map((d) => `<tr data-id="${d.id}" aria-selected="${st.sel === d.id}"><td><button type="button" class="tl" data-id="${d.id}">${esc(d.t)}</button><span class="sub">${esc(d.type)}, ${esc(d.shelf)}</span></td><td class="hn">${esc(d.type)}</td><td class="hn">${esc(d.shelf)}</td><td class="mut">${avail(d)}</td><td><button type="button" class="btn sm" data-loan="${d.id}">Request loan</button></td></tr>`).join("")}</tbody></table>`;
+          let rec;
+          if (!u.staff)
+            rec = `<p class="empty">Sign in with a NERC staff account to borrow and to see your loans.</p>`;
+          else {
+            const ls = LOANS.filter(
+              (l) => u.role === "Library Officer" || l.u === u.id,
+            );
+            rec = ls.length
+              ? `<table><thead><tr><th>Item</th>${u.role === "Library Officer" ? "<th>Borrower</th>" : ""}<th class="hn">Borrowed</th><th>Due</th><th>Status</th>${u.role === "Library Officer" ? `<th><span class="sr">Action</span></th>` : ""}</tr></thead><tbody>${ls
+                  .map((l) => {
+                    const d = D.find((x) => x.id === l.i);
+                    const idx = LOANS.indexOf(l);
+                    const act =
+                      u.role !== "Library Officer"
+                        ? ""
+                        : l.st === "Requested"
+                          ? d.avail > 0
+                            ? `<button type="button" class="btn sm" data-issue="${idx}">Issue</button>`
+                            : `<span class="mut">Waiting</span>`
+                          : l.st === "On loan"
+                            ? `<button type="button" class="btn sm" data-ret="${idx}">Mark returned</button>`
+                            : "";
+                    return `<tr><td>${esc(d.t)}</td>${u.role === "Library Officer" ? `<td>${esc(l.n)}</td>` : ""}<td class="hn">${l.out || "Not yet"}</td><td>${l.due || "Set on issue"}</td><td class="mut">${l.st}</td>${u.role === "Library Officer" ? `<td>${act}</td>` : ""}</tr>`;
+                  })
+                  .join("")}</tbody></table>`
+              : `<p class="empty">You have no loans yet.</p>`;
+          }
+          return (
+            t +
+            `<div class="loans"><h3>Borrowing record</h3><p>${u.role === "Library Officer" ? "Every loan and request, for the Library Officer to issue and close." : u.staff ? "Your loans and requests." : ""}</p>${rec}</div>`
+          );
+        }
+
+        const KINDS = {
+          reg: ["Order", "Regulation", "Code", "Guideline", "Licence"],
+          rep: [
+            "Quarterly report",
+            "Annual report",
+            "Meeting record",
+            "Research paper",
+          ],
+          cpf: ["Factsheet"],
+          stat: ["Infographic", "Dataset"],
+          board: ["Board paper", "Minutes"],
+          legal: ["Legal opinion"],
+        };
+        const REACH = {
+          General: "Everyone, including the public, once approved",
+          Internal: "All NERC staff, once approved",
+          Confidential: "You, the reviewer and the Library Officer",
+          Restricted: "Only you and the reviewer",
+        };
+        const reviewer = (col) =>
+          col === "reg" || col === "legal" ? [LEGAL] : [LIB];
+        const revName = (col) =>
+          col === "reg" || col === "legal"
+            ? "the Legal Department"
+            : "the Library Officer";
+        const opt = (list, cur) =>
+          list
+            .map(
+              (o) =>
+                `<option${o === cur ? " selected" : ""}>${esc(o)}</option>`,
+            )
+            .join("");
+
+        function newForm() {
+          const cols = COLS.filter((c) => KINDS[c.k]);
+          return `<h2>Submit a document</h2><p class="meta">It goes to review before anyone else can find it.</p>
+ <form class="form" id="nf" novalidate>
+  <label class="fld">Title<input name="t" required maxlength="160" autocomplete="off" /></label>
+  <div class="two">
+   <label class="fld">Collection<select name="col">${cols.map((c) => `<option value="${c.k}">${esc(c.t)}</option>`).join("")}</select></label>
+   <label class="fld">Type<select name="type">${opt(KINDS[cols[0].k])}</select></label>
+  </div>
+  <div class="two">
+   <label class="fld">Year<select name="year">${opt(["2026", "2025", "2024", "2023", "2022", "2021", "2020"])}</select></label>
+   <label class="fld">Classification<select name="cls">${opt(Object.keys(REACH), "Internal")}</select></label>
+  </div>
+  <p class="fld"><span>Who can see it</span><span class="hint" id="nreach">${REACH.Internal}</span></p>
+  <label class="fld">File<input name="file" type="file" required accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.png,.jpg" /><span class="hint">Concept only. The file stays on your device.</span></label>
+  <label class="fld">Note for the reviewer<textarea name="note" maxlength="600" placeholder="Optional"></textarea></label>
+  <p class="route" id="nroute">Reviewed by ${revName(cols[0].k)} before it is published.</p>
+  <p class="msg err" id="nerr" role="alert"></p>
+  <div class="acts"><button type="submit" class="btn pri">Submit for review</button><button type="button" class="btn" data-cancel>Cancel</button></div>
+ </form>`;
+        }
+
+        function submitNew(f) {
+          const u = me(),
+            el = f.elements;
+          const t = el.t.value.trim().replace(/\s+/g, " ");
+          const file = el.file.files[0];
+          if (!t || !file) {
+            $("nerr").textContent = !t
+              ? "Add a title."
+              : "Choose the file to submit.";
+            (!t ? el.t : el.file).focus();
+            return;
+          }
+          const col = el.col.value,
+            cls = el.cls.value;
+          if (!KINDS[col] || !REACH[cls]) return;
+          const type = KINDS[col].includes(el.type.value)
+            ? el.type.value
+            : KINDS[col][0];
+          const id = Math.max(...D.map((x) => x.id)) + 1,
+            self = "person:" + u.id,
+            appr = reviewer(col);
+          const ext = (file.name.split(".").pop() || "file")
+            .slice(0, 5)
+            .toUpperCase();
+          const mb = Math.max(file.size / 1048576, 0.1).toFixed(1);
+          const pub = {
+            General: { view: [E], dl: [E] },
+            Internal: { view: [S], dl: [S] },
+            Confidential: { view: [self, LIB, ...appr], dl: [self, ...appr] },
+            Restricted: { view: [self, ...appr], dl: [self, ...appr] },
+          }[cls];
+          const note = el.note.value.trim().slice(0, 600);
+          const d = {
+            id,
+            col,
+            t,
+            type,
+            year: +el.year.value || 2026,
+            cls,
+            st: "Pending review",
+            ref: `SAMPLE-NEW-2026-${id}`,
+            unit: u.dept,
+            file: `${ext}, ${mb} MB`,
+            view: [...new Set([self, LIB, ...appr])],
+            dl: [...new Set([self, ...appr])],
+            edit: [...new Set([self, LIB])],
+            appr,
+            onPub: pub,
+            v: [[fd(TODAY), u.name, note || "First submission"]],
+            a: [],
+          };
+          const now = stamp();
+          d.a.push(
+            [now, `Uploaded by ${u.name} as draft`],
+            [now, `Classified ${cls} by ${u.name}`],
+            [now, `Submitted for review by ${u.name}, sent to ${revName(col)}`],
+          );
+          D.push(d);
+          st.mode = "";
+          st.col = "all";
+          st.sub = "";
+          st.type = st.year = st.cls = st.ws = "";
+          st.q = "";
+          $("q").value = "";
+          st.sel = id;
+          st.msg = `Submitted. It stays out of the catalogue until ${revName(col)} approves it.`;
+          const keep = st.msg;
+          tree();
+          $("view").innerHTML = catalogue();
+          mact();
+          st.msg = keep;
+          panel();
+          st.msg = "";
+          $("live").textContent = keep;
+        }
+
+        const toPanel = () =>
+          document.querySelector(".panel").scrollIntoView({
+            behavior: window.matchMedia("(prefers-reduced-motion:reduce)")
+              .matches
+              ? "auto"
+              : "smooth",
+            block: "start",
+          });
+
+        function openNew(far) {
+          if (!me().staff) return;
+          st.mode = "new";
+          $("panel").innerHTML = newForm();
+          const narrow = far || window.matchMedia("(max-width:1280px)").matches;
+          if (narrow)
+            $("panel").scrollIntoView({
+              behavior: window.matchMedia("(prefers-reduced-motion:reduce)")
+                .matches
+                ? "auto"
+                : "smooth",
+              block: "start",
+            });
+          $("nf").elements.t.focus({ preventScroll: narrow });
+        }
+
+        function mact() {
+          const u = me();
+          $("mact").innerHTML =
+            st.col === "phys"
+              ? ""
+              : u.staff
+                ? `<button type="button" class="btn pri sm" data-new>Submit a document</button>`
+                : `<a class="btn sm" href="#send">Send research or a comment</a>`;
+        }
+
+        function panel() {
+          if (st.mode === "new") {
+            if (!$("nf")) $("panel").innerHTML = newForm();
+            return;
+          }
+          const u = me(),
+            d = D.find((x) => x.id === st.sel);
+          if (!d || !visible(d)) {
+            $("panel").innerHTML =
+              `<p class="ph">Select a record to see its details, versions and who can see it.</p>`;
+            return;
+          }
+          const msg = `<p class="msg" role="status">${esc(st.msg)}</p>`;
+          if (d.phys) {
+            const hist =
+              u.role === "Library Officer"
+                ? LOANS.filter((l) => l.i === d.id)
+                : [];
+            $("panel").innerHTML =
+              `<h2>${title(d)}</h2><p class="meta">${esc(d.type)}, ${d.year}</p>
+  <div class="acts"><button type="button" class="btn pri" data-loan="${d.id}">Request loan</button></div>${msg}
+  <div class="blk"><h3>Details</h3><dl><div><dt>Kind</dt><dd>${esc(d.type)}</dd></div><div><dt>Author</dt><dd>${esc(d.author)}</dd></div><div><dt>Shelf mark</dt><dd>${esc(d.shelf)}</dd></div><div><dt>Copies</dt><dd>${d.avail} of ${d.copies} on the shelf</dd></div><div><dt>Where</dt><dd>NERC library, Abuja</dd></div><div><dt>Loan period</dt><dd>14 days</dd></div></dl></div>
+  ${hist.length ? `<div class="blk"><h3>Loan history</h3><ul class="log">${hist.map((l) => `<li><time>${l.out || "Requested"}</time><span>${esc(l.n)}, ${esc(l.st.toLowerCase())}${l.due ? `, due ${l.due}` : ""}</span></li>`).join("")}</ul></div>` : ""}`;
+            return;
+          }
+          const acts = [];
+          if (can(d, "dl"))
+            acts.push(
+              `<button type="button" class="btn${d.st === "Pending review" && can(d, "appr") ? "" : " pri"}" data-act="dl">Download</button>`,
+            );
+          if (d.st === "Pending review" && can(d, "appr"))
+            acts.unshift(
+              `<button type="button" class="btn pri" data-act="approve">Approve and publish</button>`,
+              `<button type="button" class="btn" data-act="reject">Reject</button>`,
+            );
+          if (can(d, "edit") && d.st !== "Archived")
+            acts.push(
+              `<button type="button" class="btn" data-act="upload">Upload new version</button>`,
+            );
+          if (can(d, "edit") && d.st === "Published")
+            acts.push(
+              `<button type="button" class="btn" data-act="archive">Archive</button>`,
+            );
+          if (can(d, "edit") && d.st === "Archived")
+            acts.push(
+              `<button type="button" class="btn" data-act="restore">Restore</button>`,
+            );
+          const noDl = can(d, "dl")
+            ? ""
+            : `<p class="meta">Download: ${esc(rule(d.dl))}.</p>`;
+          const flow = ["Draft", "Pending review", "Published"];
+          const end = d.st === "Rejected" || d.st === "Archived" ? d.st : "";
+          const sub =
+            d.st === "Pending review"
+              ? `Submitted by ${d.v[d.v.length - 1][1]}, ${d.v[d.v.length - 1][0]}. Waiting for ${rule(d.appr).replace(/ only$/, "")}.`
+              : d.st === "Published"
+                ? ""
+                : d.st === "Rejected"
+                  ? "Returned to the author with comments."
+                  : "Kept with every version, out of the catalogue for most readers.";
+          const showAccess = u.staff,
+            showAudit =
+              u.role === "Library Officer" ||
+              can(d, "edit") ||
+              can(d, "appr") ||
+              d.view.includes("person:" + u.id);
+          const vers = [...d.v].map((v, i) => [i + 1, ...v]).reverse();
+          $("panel").innerHTML =
+            `<h2>${title(d)}</h2><p class="meta">${esc(d.type)}, ${esc(d.ref)}</p>
+ <div class="acts">${acts.join("")}</div>${noDl}${msg}
+ <div class="blk"><h3>Details</h3><dl>
+ <div><dt>Collection</dt><dd>${esc(COLS.find((c) => c.k === d.col).t)}</dd></div>
+ <div><dt>Classification</dt><dd>${d.cls}</dd></div>
+ <div><dt>Owner</dt><dd>${esc(d.unit)}</dd></div>
+ <div><dt>Current file</dt><dd>${esc(d.file)}</dd></div>
+ <div><dt>Last updated</dt><dd>${d.v[d.v.length - 1][0]}</dd></div></dl></div>
+ ${
+   showAccess
+     ? `<div class="blk"><h3>Access rules</h3><dl>
+ <div><dt>Viewable by</dt><dd>${esc(rule(d.view))}</dd></div>
+ <div><dt>Download</dt><dd>${esc(rule(d.dl))}</dd></div>
+ <div><dt>Edit or replace</dt><dd>${esc(rule(d.edit))}</dd></div>
+ ${d.appr.length ? `<div><dt>Approve</dt><dd>${esc(rule(d.appr))}</dd></div>` : ""}</dl>
+ ${d.cls === "Restricted" ? `<p class="restr">Restricted. Only the people named here can find it, including in search.</p>` : ""}</div>`
+     : ""
+ }
+ ${u.staff ? `<div class="blk"><h3>Workflow</h3><ol class="flow">${flow.map((s) => `<li${s === d.st ? ' aria-current="step"' : ""}>${s}</li>`).join("")}${end ? `<li aria-current="step">${end}</li>` : ""}</ol>${sub ? `<p>${esc(sub)}</p>` : ""}</div>` : ""}
+ <div class="blk"><h3>Version history</h3><table class="vers"><tbody>${vers.map(([n, date, who, note], i) => `<tr><td>v${n}</td><td>${date}<br><span class="mut">${esc(who)}</span></td><td>${esc(note)}${i === 0 ? ' <span class="mut">(current)</span>' : ""}</td></tr>`).join("")}</tbody></table></div>
+ ${
+   showAudit
+     ? `<div class="blk"><h3>Audit trail</h3><ul class="log">${[...d.a]
+         .reverse()
+         .map(
+           ([t, x]) => `<li><time>${esc(t)}</time><span>${esc(x)}</span></li>`,
+         )
+         .join("")}</ul></div>`
+     : ""
+ }`;
+        }
+
+        function render() {
+          tree();
+          $("view").innerHTML = st.col === "phys" ? physical() : catalogue();
+          mact();
+          panel();
+        }
+
+        function select(id, log = true) {
+          const d = D.find((x) => x.id === id);
+          if (!d) return;
+          st.sel = id;
+          st.msg = "";
+          st.mode = "";
+          if (log && !d.phys) d.a.push([stamp(), `Viewed by ${me().name}`]);
+          render();
+          if (window.matchMedia("(max-width:1280px)").matches)
+            $("panel").scrollIntoView({
+              behavior: window.matchMedia("(prefers-reduced-motion:reduce)")
+                .matches
+                ? "auto"
+                : "smooth",
+              block: "start",
+            });
+        }
+
+        function requestLoan(id) {
+          const u = me(),
+            d = D.find((x) => x.id === id);
+          st.sel = id;
+          if (!u.staff)
+            st.msg = "Sign in with a NERC staff account to request a loan.";
+          else if (
+            LOANS.some(
+              (l) =>
+                l.i === id &&
+                l.u === u.id &&
+                (l.st === "Requested" || l.st === "On loan"),
+            )
+          )
+            st.msg = "You already have this item or a request for it.";
+          else {
+            LOANS.unshift({
+              i: id,
+              u: u.id,
+              n: u.name,
+              out: "",
+              due: "",
+              st: "Requested",
+            });
+            d.a.push([stamp(), `Loan requested by ${u.name}`]);
+            st.msg =
+              d.avail > 0
+                ? "Requested. The Library Officer will issue it for collection."
+                : "Requested. You are next in line when a copy comes back.";
+          }
+          const keep = st.msg;
+          render();
+          st.msg = keep;
+          panel();
+          st.msg = "";
+        }
+
+        function act(a) {
+          const u = me(),
+            d = D.find((x) => x.id === st.sel);
+          if (!d || d.phys) return;
+          const allowed = {
+            dl: can(d, "dl"),
+            upload: can(d, "edit") && d.st !== "Archived",
+            archive: can(d, "edit") && d.st === "Published",
+            restore: can(d, "edit") && d.st === "Archived",
+            approve: can(d, "appr") && d.st === "Pending review",
+            reject: can(d, "appr") && d.st === "Pending review",
+          };
+          if (!allowed[a]) return;
+          const who = u.staff ? u.name : "a public visitor";
+          if (a === "dl") {
+            d.a.push([stamp(), `Downloaded by ${who}`]);
+            st.msg =
+              "Concept only, so no file downloads. The download is recorded in the audit trail.";
+          }
+          if (a === "upload") {
+            const n = d.v.length + 1;
+            d.v.push([fd(TODAY), u.name, "Uploaded in this demo"]);
+            d.a.push([
+              stamp(),
+              `Version ${n} uploaded by ${u.name}, version ${n - 1} kept`,
+            ]);
+            st.msg = `Version ${n} added. Earlier versions are kept.`;
+          }
+          if (a === "approve") {
+            d.st = "Published";
+            d.a.push([stamp(), `Approved and published by ${u.name}`]);
+            if (d.onPub) {
+              if (d.onPub.cls && d.onPub.cls !== d.cls) {
+                d.cls = d.onPub.cls;
+                d.a.push([stamp(), `Classified ${d.cls} by ${u.name}`]);
+              }
+              d.view = d.onPub.view;
+              d.dl = d.onPub.dl;
+              d.a.push([
+                stamp(),
+                `Access changed to ${rule(d.view).toLowerCase()}`,
+              ]);
+            }
+            st.msg = d.view.includes(E)
+              ? "Published. Switch to the public visitor to see it in the catalogue."
+              : "Published to all NERC staff.";
+          }
+          if (a === "reject") {
+            d.st = "Rejected";
+            d.a.push([
+              stamp(),
+              `Rejected by ${u.name}, returned to ${d.v[d.v.length - 1][1]}`,
+            ]);
+            st.msg = "Rejected and returned to the author.";
+          }
+          if (a === "archive") {
+            d.st = "Archived";
+            d.a.push([stamp(), `Archived by ${u.name}`]);
+            st.msg =
+              "Archived. It leaves the catalogue for readers; every version is kept.";
+          }
+          if (a === "restore") {
+            d.st = "Published";
+            d.a.push([stamp(), `Restored by ${u.name}`]);
+            st.msg = "Restored to the catalogue.";
+          }
+          const keep = st.msg;
+          tree();
+          $("view").innerHTML = st.col === "phys" ? physical() : catalogue();
+          st.msg = keep;
+          panel();
+          st.msg = "";
+        }
+
+        $("user").addEventListener("change", (e) => {
+          st.u = e.target.value;
+          st.msg = "";
+          st.mode = "";
+          const u = me();
+          if (!u.staff) {
+            st.cls = "";
+            st.ws = "";
+            if (COLS.find((c) => c.k === st.col)?.staff) {
+              st.col = "all";
+              st.sub = "";
+            }
+          }
+          const d = D.find((x) => x.id === st.sel);
+          if (!d || !visible(d) || !inCol(d)) {
+            const r = rows();
+            st.sel = r.length ? r[0].id : null;
+          }
+          render();
+          renderSend();
+          $("live").textContent =
+            `${u.staff ? "Now signed in as" : "Now viewing as"} ${u.label}. ${D.filter((x) => visible(x)).length} records visible.`;
+        });
+        $("q").addEventListener("input", (e) => {
+          st.q = e.target.value;
+          render();
+        });
+        $("tree").addEventListener("click", (e) => {
+          const b = e.target.closest("button[data-c]");
+          if (!b) return;
+          st.col = b.dataset.c;
+          st.sub = b.dataset.s;
+          st.type = st.year = st.cls = st.ws = "";
+          render();
+        });
+        $("colsel").addEventListener("change", (e) => {
+          const [c, s] = e.target.value.split("|");
+          st.col = c;
+          st.sub = s || "";
+          st.type = st.year = st.cls = st.ws = "";
+          render();
+        });
+        $("view").addEventListener("change", (e) => {
+          const s = e.target.closest("select[data-f]");
+          if (!s) return;
+          st[s.dataset.f] = s.value;
+          render();
+          const again = $("view").querySelector(
+            `select[data-f="${s.dataset.f}"]`,
+          );
+          if (again) again.focus();
+        });
+        $("view").addEventListener("click", (e) => {
+          if (e.target.closest("[data-clear]")) {
+            st.type = st.year = st.cls = st.ws = "";
+            render();
+            return;
+          }
+          const lo = e.target.closest("[data-loan]");
+          if (lo) {
+            requestLoan(+lo.dataset.loan);
+            return;
+          }
+          const is = e.target.closest("[data-issue]");
+          if (is) {
+            const l = LOANS[+is.dataset.issue],
+              d = D.find((x) => x.id === l.i);
+            if (d.avail > 0) {
+              d.avail--;
+              l.out = fd(TODAY);
+              l.due = plus(14);
+              l.st = "On loan";
+              d.a.push([stamp(), `Issued to ${l.n} by ${me().name}`]);
+            }
+            render();
+            return;
+          }
+          const rt = e.target.closest("[data-ret]");
+          if (rt) {
+            const l = LOANS[+rt.dataset.ret],
+              d = D.find((x) => x.id === l.i);
+            d.avail++;
+            l.st = `Returned ${fd(TODAY)}`;
+            d.a.push([stamp(), `Returned by ${l.n}, received by ${me().name}`]);
+            render();
+            return;
+          }
+          const r = e.target.closest("tr[data-id]");
+          if (r) select(+r.dataset.id);
+        });
+        $("mact").addEventListener("click", (e) => {
+          if (e.target.closest("[data-new]")) openNew();
+        });
+        $("panel").addEventListener("change", (e) => {
+          const f = e.target.form;
+          if (!f || f.id !== "nf") return;
+          if (e.target.name === "col") {
+            f.elements.type.innerHTML = opt(KINDS[e.target.value] || []);
+            $("nroute").textContent =
+              `Reviewed by ${revName(e.target.value)} before it is published.`;
+          }
+          if (e.target.name === "cls")
+            $("nreach").textContent = REACH[e.target.value] || "";
+          if (e.target.name === "file" || e.target.name === "t")
+            $("nerr").textContent = "";
+        });
+        $("panel").addEventListener("submit", (e) => {
+          if (e.target.id !== "nf") return;
+          e.preventDefault();
+          submitNew(e.target);
+        });
+        $("panel").addEventListener("click", (e) => {
+          if (e.target.closest("[data-cancel]")) {
+            st.mode = "";
+            panel();
+            return;
+          }
+          const lo = e.target.closest("[data-loan]");
+          if (lo) {
+            requestLoan(+lo.dataset.loan);
+            return;
+          }
+          const b = e.target.closest("[data-act]");
+          if (b) act(b.dataset.act);
+        });
+
+        const SENDK = {
+          res: "Research or a paper for the library",
+          com: "A comment on a consultation",
+          req: "A request for a document",
+        };
+        const SHORT = { res: "Research", com: "Comment", req: "Request" };
+        const CONSULT = [
+          "Sample consultation: mini-grid regulations review",
+          "Sample consultation: customer complaints guidelines",
+        ];
+        let seq = 1043;
+        const INBOX = [
+          {
+            ref: "SAMPLE-PUB-1042",
+            k: "res",
+            s: "Prepaid metering in northern feeders, a field study",
+            from: "Sample researcher, sample university",
+            at: "11 Dec 2026",
+            st: "New",
+          },
+          {
+            ref: "SAMPLE-PUB-1040",
+            k: "com",
+            s: "Comment on the mini-grid regulations review",
+            from: "Sample consumer association",
+            at: "9 Dec 2026",
+            st: "New",
+          },
+          {
+            ref: "SAMPLE-PUB-1037",
+            k: "req",
+            s: "Request for the 2019 tariff order",
+            from: "Sample member of the public",
+            at: "5 Dec 2026",
+            st: "Replied 6 Dec 2026",
+          },
+        ];
+        let sent = null;
+
+        function publicForm() {
+          return `<form class="form" id="pf" novalidate>
+  <label class="fld">What are you sending<select name="k">${Object.entries(
+    SENDK,
+  )
+    .map(([k, v]) => `<option value="${k}">${esc(v)}</option>`)
+    .join("")}</select></label>
+  <label class="fld" id="pcon" hidden>Which consultation<select name="con">${opt(CONSULT)}</select></label>
+  <label class="fld">Subject<input name="s" required maxlength="160" autocomplete="off" /></label>
+  <div class="two">
+   <label class="fld">Your name<input name="n" required maxlength="80" autocomplete="name" /></label>
+   <label class="fld">Email<input name="e" type="email" required maxlength="120" autocomplete="email" /></label>
+  </div>
+  <label class="fld">Organisation<input name="o" maxlength="120" placeholder="Optional" autocomplete="organization" /></label>
+  <label class="fld">Message<textarea name="m" required maxlength="2000"></textarea></label>
+  <label class="fld">Attach a file<input name="f" type="file" accept=".pdf,.doc,.docx" /><span class="hint">Optional. PDF or Word.</span></label>
+  <p class="msg err" id="perr" role="alert"></p>
+  <div class="acts"><button type="submit" class="btn pri">Send to the library</button></div>
+ </form>`;
+        }
+
+        function inbox() {
+          const rowsH = INBOX.map((x, i) => {
+            const acts =
+              x.st !== "New"
+                ? ""
+                : `<div class="acts">${
+                    x.k === "res"
+                      ? `<button type="button" class="btn sm" data-ib="accept" data-i="${i}">Accept for review</button>`
+                      : x.k === "com"
+                        ? `<button type="button" class="btn sm" data-ib="file" data-i="${i}">File with consultation</button>`
+                        : `<button type="button" class="btn sm" data-ib="reply" data-i="${i}">Mark replied</button>`
+                  }<button type="button" class="btn sm" data-ib="close" data-i="${i}">Close</button></div>`;
+            return `<tr><td class="hn mut">${esc(x.at)}</td><td>${esc(x.s)}<span class="sub">${esc(SHORT[x.k])}, ${esc(x.at)}</span><span class="from">${esc(x.from)}</span></td><td class="hn">${esc(SHORT[x.k])}</td><td class="${x.st === "New" ? "strong" : "mut"}">${esc(x.st)}</td><td>${acts}</td></tr>`;
+          }).join("");
+          return `<div class="inbox"><table class="ibx"><thead><tr><th class="hn">Received</th><th>Subject and sender</th><th class="hn">Kind</th><th>Status</th><th><span class="sr">Action</span></th></tr></thead><tbody>${rowsH}</tbody></table></div>`;
+        }
+
+        function renderSend() {
+          const u = me();
+          let lead, body;
+          if (u.role === "Library Officer") {
+            lead = `<h2 id="sendh">Received from the public</h2><p>Research, comments and requests sent through the public form. Nothing here is published until you accept it and it passes review.</p>`;
+            body = inbox();
+          } else if (u.staff) {
+            lead = `<h2 id="sendh">Adding to the library</h2><p>Staff add new records with Submit a document. Each one is reviewed before it is published. Members of the public send research, comments and requests through a form that reaches the Library Officer.</p>`;
+            body = `<div class="done"><h3>Have a document for the library?</h3><p>Choose its collection and classification, attach the file, and it goes to the right reviewer.</p><div class="acts"><button type="button" class="btn pri" data-new>Submit a document</button></div></div>`;
+          } else {
+            lead = `<h2 id="sendh">Send research, a comment or a request</h2><p>The Library Officer reads everything that comes in. Nothing you send is published until the Commission has reviewed it.</p>`;
+            body = sent
+              ? `<div class="done" tabindex="-1" id="pdone"><h3>Received</h3><p>Your reference is ${esc(sent.ref)}. The Library Officer will reply to ${esc(sent.e)}.</p><div class="acts"><button type="button" class="btn" data-again>Send something else</button></div></div>`
+              : publicForm();
+          }
+          $("sendw").innerHTML =
+            `<div class="lead">${lead}</div><div>${body}</div>`;
+        }
+
+        function sendPublic(f) {
+          const el = f.elements;
+          const v = (n) => el[n].value.trim().replace(/\s+/g, " ");
+          const miss = [
+            ["s", "Add a subject."],
+            ["n", "Add your name."],
+            ["e", "Add your email address."],
+            ["m", "Add a message."],
+          ].find(([n]) => !v(n));
+          const badMail = !miss && !el.e.checkValidity();
+          if (miss || badMail) {
+            $("perr").textContent = miss ? miss[1] : "Check the email address.";
+            el[miss ? miss[0] : "e"].focus();
+            return;
+          }
+          const k = SENDK[el.k.value] ? el.k.value : "res";
+          const ref = `SAMPLE-PUB-${seq++}`;
+          const subj =
+            k === "com"
+              ? `${v("s")} (${el.con.value.replace(/^Sample consultation: /, "")})`
+              : v("s");
+          INBOX.unshift({
+            ref,
+            k,
+            s: subj.slice(0, 200),
+            from: v("o") ? `${v("n")}, ${v("o")}` : v("n"),
+            at: fd(TODAY),
+            st: "New",
+          });
+          sent = { ref, e: v("e") };
+          renderSend();
+          $("pdone").focus();
+        }
+
+        function inboxAct(a, i) {
+          const x = INBOX[i],
+            u = me();
+          if (!x || x.st !== "New" || u.role !== "Library Officer") return;
+          if (a === "accept" && x.k === "res") {
+            const id = Math.max(...D.map((d) => d.id)) + 1;
+            D.push({
+              id,
+              col: "rep",
+              t: x.s,
+              type: "Research paper",
+              year: TODAY.getFullYear(),
+              cls: "General",
+              st: "Pending review",
+              ref: x.ref,
+              unit: "Public submission",
+              file: "PDF, sample",
+              view: [LIB],
+              dl: [LIB],
+              edit: [LIB],
+              appr: [LIB],
+              onPub: { view: [E], dl: [E] },
+              v: [[x.at, x.from, "Received through the public form"]],
+              a: [
+                [
+                  `${x.at}, 10:12`,
+                  `Received from ${x.from} through the public form`,
+                ],
+                [stamp(), `Accepted for review by ${u.name}`],
+                [stamp(), "Classified General by " + u.name],
+              ],
+            });
+            x.st = "In review";
+            st.sel = id;
+            st.mode = "";
+            st.msg =
+              "Accepted. It is in review and not yet in the public catalogue.";
+            const keep = st.msg;
+            tree();
+            $("view").innerHTML = st.col === "phys" ? physical() : catalogue();
+            mact();
+            st.msg = keep;
+            panel();
+            st.msg = "";
+            $("live").textContent = keep;
+            renderSend();
+            toPanel();
+            return;
+          }
+          if (a === "file" && x.k === "com") x.st = "Filed with consultation";
+          if (a === "reply" && x.k === "req") x.st = `Replied ${fd(TODAY)}`;
+          if (a === "close") x.st = "Closed";
+          renderSend();
+        }
+
+        $("sendw").addEventListener("change", (e) => {
+          if (e.target.name === "k")
+            $("pcon").hidden = e.target.value !== "com";
+          if ($("perr")) $("perr").textContent = "";
+        });
+        $("sendw").addEventListener("submit", (e) => {
+          if (e.target.id !== "pf") return;
+          e.preventDefault();
+          sendPublic(e.target);
+        });
+        $("sendw").addEventListener("click", (e) => {
+          if (e.target.closest("[data-new]")) {
+            openNew(true);
+            return;
+          }
+          if (e.target.closest("[data-again]")) {
+            sent = null;
+            renderSend();
+            $("pf").elements.k.focus();
+            return;
+          }
+          const b = e.target.closest("[data-ib]");
+          if (b) inboxAct(b.dataset.ib, +b.dataset.i);
+        });
+
+        const hdr = $("hdr");
+        const setH = () =>
+          document.documentElement.style.setProperty(
+            "--hh",
+            hdr.offsetHeight + "px",
+          );
+        new ResizeObserver(setH).observe(hdr);
+        setH();
+        render();
+        renderSend();
+      }
+    </script>
+  </body>
+</html>
