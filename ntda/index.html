@@ -617,9 +617,9 @@
       }
       .pm {
         position: absolute;
-        top: -14px;
-        right: 8%;
-        width: 150px;
+        top: -26px;
+        right: 4%;
+        width: 220px;
         z-index: 2;
         color: var(--red);
         mix-blend-mode: multiply;
@@ -671,7 +671,11 @@
       .back .rule {
         background: #b9ab8e;
       }
-      .note {
+      .pc-note {
+        text-align: left;
+        background: none;
+        padding: 0;
+        margin: 0;
         font-family: Caveat, cursive;
         font-weight: 500;
         font-size: clamp(19px, 1.75vw, 25px);
@@ -679,13 +683,13 @@
         color: var(--ink2);
         overflow: hidden;
       }
-      .note p + p {
+      .pc-note p + p {
         margin-top: 0.5em;
       }
-      .note .leg {
+      .pc-note .leg {
         color: #45547a;
       }
-      .addr {
+      .pc-addr {
         position: relative;
         display: flex;
         flex-direction: column;
@@ -697,7 +701,7 @@
         position: absolute;
         top: 0;
         right: 0;
-        width: 30%;
+        width: 34%;
         aspect-ratio: 4/5;
         padding: 5px;
         background: radial-gradient(
@@ -733,27 +737,27 @@
         font-size: 15px;
         align-self: flex-end;
       }
-      .addr .pm2 {
+      .pc-addr .pm2 {
         position: absolute;
         top: 22%;
         right: 18%;
-        width: 92px;
+        width: 104px;
         color: var(--red);
         mix-blend-mode: multiply;
         opacity: 0.72;
         transform: rotate(14deg);
         pointer-events: none;
       }
-      .addr .pm2 text {
+      .pc-addr .pm2 text {
         font-family: Archivo, Inter, sans-serif;
         font-stretch: 75%;
         font-weight: 700;
         fill: currentColor;
         letter-spacing: 0.12em;
       }
-      .line {
+      .pc-line {
         font-family: Caveat, cursive;
-        font-size: clamp(18px, 1.6vw, 23px);
+        font-size: clamp(17px, 1.45vw, 21px);
         line-height: 1.1;
         color: var(--ink2);
         border-bottom: 1px solid #b9ab8e;
@@ -821,7 +825,7 @@
           grid-template-columns: minmax(0, 1fr);
           grid-template-rows: auto minmax(0, 1fr) 1px auto;
         }
-        .addr {
+        .pc-addr {
           min-height: 150px;
         }
         .back .rule {
@@ -830,7 +834,7 @@
         .stamp {
           width: 26%;
         }
-        .note {
+        .pc-note {
           font-size: 22px;
         }
       }
@@ -2098,13 +2102,13 @@ ${mark("f" + key, p, d0, "pm")}
 </div>
 <div class="face back" aria-hidden="true">
 <h4>POST CARD</h4>
-<div class="note"><p>${esc(festOn(p) && p.fn ? p.fn + " " + p.note : p.note)}</p><p class="leg">${esc(p.leg)}</p></div>
+<div class="pc-note"><p>${esc(festOn(p) && p.fn ? p.fn + " " + p.note : p.note)}</p><p class="leg">${esc(p.leg)}</p></div>
 <i class="rule"></i>
-<div class="addr">
+<div class="pc-addr">
 <div class="stamp"><div style="background-image:url(img/${p.img})"><small>NIGERIA</small><span>&#8358;50</span></div></div>
 ${mark("b" + key, p, d0, "pm2")}
-<p class="line">${span(d0, d1)}</p>
-<p class="line">Stay near ${esc(p.t)}, ${nights}</p>
+<p class="pc-line">${span(d0, d1)}</p>
+<p class="pc-line">${esc(p.t)}, ${nights}</p>
 <div class="acts"><button type="button" class="book" data-b="${esc(p.t)}">Request booking</button><button type="button" class="turn" aria-label="Turn back to the photo">turn back</button></div>
 </div>
 </div>
