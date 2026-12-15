@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Caveat:wght@500;600&family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <style>
@@ -373,30 +373,38 @@
         }
       }
 
-      /* planner */
+      /* planner: a stack of postcards from the trip */
       .plan {
-        background: var(--tint);
+        --paper: #efe5cf;
+        --card: #fbf6ea;
+        --stamp: #fffdf6;
+        --ink2: #1c2a4a;
+        position: relative;
+        background-color: var(--paper);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .16 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
       }
       .plan h2 {
-        margin-bottom: clamp(28px, 4vw, 48px);
+        margin-bottom: clamp(24px, 3.4vw, 40px);
+        color: var(--fed);
       }
       .sent {
         font-family: Archivo, Inter, sans-serif;
         font-stretch: 88%;
         font-weight: 600;
-        font-size: clamp(26px, 3.3vw, 46px);
+        font-size: clamp(24px, 3vw, 42px);
         line-height: 1.5;
         letter-spacing: -0.01em;
-        max-width: 24em;
+        max-width: 25em;
+        color: var(--ink);
       }
       .sent select,
       .sent input {
         font: inherit;
         font-stretch: 88%;
-        color: var(--green);
+        color: var(--red);
         background: transparent;
         border: 0;
-        border-bottom: 3px solid var(--flag);
+        border-bottom: 3px solid var(--red);
         border-radius: 0;
         padding: 0 2px;
         cursor: pointer;
@@ -411,7 +419,7 @@
       }
       .sent select:hover,
       .sent input:hover {
-        background: #e4f0e2;
+        background: rgba(179, 20, 27, 0.07);
       }
       .ints {
         display: inline;
@@ -423,91 +431,412 @@
         margin: 0 0.08em;
         font: inherit;
         font-stretch: 88%;
-        color: #97a39a;
+        color: #9a8f7a;
         cursor: pointer;
         text-decoration: underline;
         text-decoration-thickness: 1px;
-        text-decoration-color: #c3ccc5;
+        text-decoration-color: #c4b89f;
         text-underline-offset: 0.16em;
       }
       .ints button[aria-pressed="true"] {
-        color: var(--green);
-        text-decoration: underline;
-        text-decoration-color: var(--flag);
+        color: var(--red);
+        text-decoration-color: var(--red);
         text-decoration-thickness: 3px;
-        text-underline-offset: 0.16em;
       }
       .ints button:hover {
         color: var(--ink);
       }
       .hint {
-        margin-top: 18px;
+        margin-top: 16px;
         font-size: 15px;
-        color: var(--mut);
+        color: #6b604c;
       }
-      .days {
-        margin-top: clamp(36px, 5vw, 64px);
-        border-top: 2px solid var(--ink);
-      }
-      .day {
+      .stack {
+        list-style: none;
+        margin: clamp(40px, 5vw, 72px) 0 0;
+        padding: 0;
         display: grid;
-        grid-template-columns: 9.5em minmax(0, 1.1fr) minmax(0, 1.4fr) auto;
-        gap: 8px 32px;
-        align-items: baseline;
-        padding: 22px 0;
-        border-bottom: 1px solid #cdd6cc;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(28px, 3.6vw, 56px) clamp(24px, 3vw, 48px);
       }
-      .day time {
-        font-weight: 600;
-        color: var(--red);
-      }
-      .day h4 {
-        margin: 0;
-        font-size: 19px;
-        font-weight: 600;
-        letter-spacing: -0.01em;
-      }
-      .day h4 small {
-        display: block;
-        font-size: 14px;
-        font-weight: 400;
-        color: var(--mut);
-        letter-spacing: 0;
-      }
-      .day p {
-        color: var(--mut);
-        font-size: 15px;
-      }
-      .day .lnk {
-        white-space: nowrap;
-        font-size: 15px;
-        color: var(--green);
-      }
-      .day .ok {
+      .stack .empty {
         grid-column: 1/-1;
-        font-size: 14px;
-        color: var(--fed);
-        background: #e4efe3;
-        border-left: 3px solid var(--flag);
-        padding: 10px 14px;
+        font-family: Caveat, cursive;
+        font-size: 26px;
+        color: #5d523e;
       }
-      .days .empty {
-        padding: 22px 0;
-        color: var(--mut);
-        border-bottom: 1px solid #cdd6cc;
+      .pc {
+        --r: 0deg;
+        position: relative;
+        aspect-ratio: 3/2;
+        perspective: 1600px;
+        transform: rotate(var(--r));
+        transition: transform 0.35s ease;
+      }
+      .pc:nth-child(4n + 1) {
+        --r: -1.6deg;
+      }
+      .pc:nth-child(4n + 2) {
+        --r: 1.1deg;
+        margin-top: 22px;
+      }
+      .pc:nth-child(4n + 3) {
+        --r: 0.7deg;
+      }
+      .pc:nth-child(4n) {
+        --r: -1deg;
+        margin-top: 22px;
+      }
+      .pc:hover {
+        transform: rotate(0deg) translateY(-4px);
+      }
+      .pc.deal {
+        animation: deal 0.75s cubic-bezier(0.2, 0.8, 0.25, 1) var(--d, 0s) both;
+      }
+      @keyframes deal {
+        from {
+          opacity: 0;
+          transform: translate(60px, 120px) rotate(9deg);
+        }
+        to {
+          opacity: 1;
+          transform: rotate(var(--r));
+        }
+      }
+      .stack:not(.live) .pc.deal,
+      .stack:not(.live) .pc.deal .pm {
+        animation-play-state: paused;
+      }
+      .pc-in {
+        position: relative;
+        height: 100%;
+        transform-style: preserve-3d;
+        transition: transform 0.8s cubic-bezier(0.25, 0.8, 0.2, 1);
+      }
+      .pc.flip .pc-in {
+        transform: rotateY(180deg);
+      }
+      .face {
+        position: absolute;
+        inset: 0;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        background: var(--card);
+        box-shadow:
+          0 1px 1px rgba(60, 45, 20, 0.18),
+          0 14px 30px -12px rgba(60, 45, 20, 0.45);
+        cursor: pointer;
+      }
+      .front {
+        padding: 12px 12px 0;
+        display: grid;
+        grid-template-rows: minmax(0, 1fr) 38px;
+      }
+      .ph {
+        position: relative;
+        overflow: hidden;
+        background: #2b2a26;
+      }
+      .ph img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: saturate(0.92) contrast(1.04) sepia(0.12);
+      }
+      .ph::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          120% 90% at 50% 40%,
+          transparent 55%,
+          rgba(40, 25, 5, 0.38)
+        );
+      }
+      .greet {
+        position: absolute;
+        left: 6%;
+        bottom: 9%;
+        z-index: 1;
+        color: #fbf3df;
+        line-height: 0.9;
+      }
+      .greet i {
+        display: block;
+        font-family: Caveat, cursive;
+        font-style: normal;
+        font-weight: 600;
+        font-size: clamp(20px, 2.1vw, 30px);
+        margin: 0 0 2px 0.15em;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+      }
+      .greet b {
+        display: block;
+        font-family: Archivo, Inter, sans-serif;
+        font-stretch: 62%;
+        font-weight: 900;
+        font-size: clamp(44px, 5.6vw, 84px);
+        letter-spacing: 0.01em;
+        text-transform: uppercase;
+        text-shadow:
+          1px 1px 0 var(--fed),
+          2px 2px 0 var(--fed),
+          3px 3px 0 var(--fed),
+          4px 4px 0 var(--fed),
+          5px 5px 0 var(--fed),
+          6px 6px 10px rgba(0, 0, 0, 0.45);
+      }
+      .cap2 {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #4d4535;
+        white-space: nowrap;
+        overflow: hidden;
+      }
+      .cap2 span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .cap2 button {
+        font-family: Caveat, cursive;
+        font-size: 21px;
+        letter-spacing: 0;
+        text-transform: none;
+        color: var(--ink2);
+        background: none;
+        border: 0;
+        padding: 0 2px;
+        cursor: pointer;
+      }
+      .pm {
+        position: absolute;
+        top: -14px;
+        right: 8%;
+        width: 150px;
+        z-index: 2;
+        color: var(--red);
+        mix-blend-mode: multiply;
+        opacity: 0.86;
+        transform: rotate(-11deg);
+        pointer-events: none;
+      }
+      .pc.deal .pm {
+        animation: stamp 0.42s cubic-bezier(0.3, 1.6, 0.5, 1)
+          calc(var(--d, 0s) + 0.6s) both;
+      }
+      @keyframes stamp {
+        0% {
+          opacity: 0;
+          transform: scale(1.8) rotate(-11deg);
+        }
+        100% {
+          opacity: 0.86;
+          transform: scale(1) rotate(-11deg);
+        }
+      }
+      .pm text {
+        font-family: Archivo, Inter, sans-serif;
+        font-stretch: 75%;
+        font-weight: 700;
+        fill: currentColor;
+        letter-spacing: 0.12em;
+      }
+      .back {
+        transform: rotateY(180deg);
+        padding: clamp(16px, 2vw, 26px);
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) 1px minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr);
+        gap: 10px clamp(14px, 1.8vw, 24px);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .15 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+      .back h4 {
+        grid-column: 1/-1;
+        margin: 0;
+        text-align: center;
+        font-family: Archivo, Inter, sans-serif;
+        font-stretch: 75%;
+        font-weight: 700;
+        font-size: 13px;
+        letter-spacing: 0.42em;
+        color: #6b604c;
+      }
+      .back .rule {
+        background: #b9ab8e;
+      }
+      .note {
+        font-family: Caveat, cursive;
+        font-weight: 500;
+        font-size: clamp(19px, 1.75vw, 25px);
+        line-height: 1.18;
+        color: var(--ink2);
+        overflow: hidden;
+      }
+      .note p + p {
+        margin-top: 0.5em;
+      }
+      .note .leg {
+        color: #45547a;
+      }
+      .addr {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        gap: 6px;
+        min-width: 0;
+      }
+      .stamp {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 30%;
+        aspect-ratio: 4/5;
+        padding: 5px;
+        background: radial-gradient(
+            circle,
+            transparent 2.6px,
+            var(--stamp) 3px
+          ) -4px -4px /
+          8px 8px;
+        filter: drop-shadow(0 1px 1px rgba(60, 45, 20, 0.3));
+      }
+      .stamp div {
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        outline: 1px solid rgba(255, 255, 255, 0.8);
+        outline-offset: -4px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 6px 6px 5px;
+        font-family: Archivo, Inter, sans-serif;
+        font-stretch: 70%;
+        font-weight: 800;
+        color: #fff;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+        line-height: 1;
+      }
+      .stamp small {
+        font-size: 10px;
+        letter-spacing: 0.14em;
+      }
+      .stamp span {
+        font-size: 15px;
+        align-self: flex-end;
+      }
+      .addr .pm2 {
+        position: absolute;
+        top: 22%;
+        right: 18%;
+        width: 92px;
+        color: var(--red);
+        mix-blend-mode: multiply;
+        opacity: 0.72;
+        transform: rotate(14deg);
+        pointer-events: none;
+      }
+      .addr .pm2 text {
+        font-family: Archivo, Inter, sans-serif;
+        font-stretch: 75%;
+        font-weight: 700;
+        fill: currentColor;
+        letter-spacing: 0.12em;
+      }
+      .line {
+        font-family: Caveat, cursive;
+        font-size: clamp(18px, 1.6vw, 23px);
+        line-height: 1.1;
+        color: var(--ink2);
+        border-bottom: 1px solid #b9ab8e;
+        padding-bottom: 3px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .acts {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-top: 6px;
+      }
+      .book {
+        font:
+          600 14px/1 Inter,
+          sans-serif;
+        color: #fff;
+        background: var(--fed);
+        border: 0;
+        padding: 10px 14px;
+        cursor: pointer;
+      }
+      .book:hover {
+        background: var(--green);
+      }
+      .turn {
+        font-family: Caveat, cursive;
+        font-size: 20px;
+        color: var(--ink2);
+        background: none;
+        border: 0;
+        cursor: pointer;
+        padding: 0;
+      }
+      .sentnote {
+        font-size: 13px;
+        line-height: 1.4;
+        color: var(--fed);
+        background: #e7ecdc;
+        border-left: 3px solid var(--flag);
+        padding: 7px 10px;
       }
       .plan .cap {
-        margin-top: 16px;
+        margin-top: 40px;
+        color: #6b604c;
       }
-      @media (max-width: 900px) {
-        .day {
-          grid-template-columns: minmax(0, 1fr) auto;
+      .plan .cred {
+        margin-top: 6px;
+        font-size: 12px;
+        color: #8a7e66;
+      }
+      @media (max-width: 860px) {
+        .stack {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 30px;
         }
-        .day time {
-          grid-column: 1/-1;
+        .pc {
+          aspect-ratio: 4/5;
+          margin-top: 0 !important;
         }
-        .day p {
-          grid-column: 1/-1;
+        .back {
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-rows: auto minmax(0, 1fr) 1px auto;
+        }
+        .addr {
+          min-height: 150px;
+        }
+        .back .rule {
+          height: 1px;
+        }
+        .stamp {
+          width: 26%;
+        }
+        .note {
+          font-size: 22px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pc-in {
+          transition: none;
         }
       }
 
@@ -1109,10 +1438,10 @@
                 type="date"
                 id="from"
                 value="2027-03-05"
-                min="2026-12-14"
+                min="2026-12-15"
               />
               to <label class="vh" for="to">To</label
-              ><input type="date" id="to" value="2027-03-08" min="2026-12-14" />
+              ><input type="date" id="to" value="2027-03-08" min="2026-12-15" />
               for
               <span class="ints" id="ints" role="group" aria-label="Interests"
                 ><button type="button" data-i="nature" aria-pressed="true">
@@ -1136,12 +1465,21 @@
                 >.</span
               >
             </p>
-            <p class="hint">Tap any underlined word to change it.</p>
+            <p class="hint">
+              Tap any underlined word to change it. Turn a postcard over for the
+              day.
+            </p>
           </form>
-          <div class="days" id="days" tabindex="-1" aria-live="polite"></div>
+          <ol class="stack" id="days" tabindex="-1" aria-live="polite"></ol>
           <p class="cap">
             Sample plan for this concept. The live planner would draw on every
             state's listings.
+          </p>
+          <p class="cred">
+            Photos from Wikimedia Commons: Olumo Rock by Adedayo Adesilola,
+            Erin-Ijesha Waterfalls by Adunni12, Kofar Mata by Shots by abdul,
+            Wikki Warm Spring by Kambai Akau and Calabar Carnival by Otomeonoge,
+            CC BY-SA 4.0; Idanre Hills by Sasu photography, CC0.
           </p>
         </div>
       </section>
@@ -1508,52 +1846,120 @@
           Object.keys(zones).find((z) => zones[z].includes(s));
         const places = [
           {
-            n: "Zuma Rock",
-            s: "Niger",
+            k: "olumo",
+            n: "Olumo Rock",
+            t: "Abeokuta",
+            s: "Ogun",
+            img: "olumo.jpg",
             i: ["nature", "culture"],
-            d: "The roadside viewpoint near Madalla, with photos at sunset.",
+            o: 1,
+            note: "Climbed Olumo Rock this morning. There's a lift, but the old steps cut into the rock are the way to do it. All of Abeokuta below.",
+            leg: "About 2 hours by road from Lagos.",
           },
           {
-            n: "Obudu Mountain Resort",
-            s: "Cross River",
-            i: ["nature", "wildlife"],
-            d: "Ride the cable car, walk the ridges and stay a night in the hills.",
-          },
-          {
+            k: "osun",
             n: "Osun-Osogbo Sacred Grove",
+            t: "Osogbo",
             s: "Osun",
+            img: "osun.jpg",
             i: ["culture", "festivals", "nature"],
-            d: "A guided walk among shrines and sculptures by the Osun River.",
+            o: 2,
+            f: [8, 8],
+            note: "Walked the Sacred Grove along the Osun River. Shrines and sculptures under the trees, and a guide who knew the story of every one.",
+            fn: "The festival fills the grove this month: drums, crowds and the procession to the river.",
+            leg: "About 3 hours by road from Abeokuta.",
           },
           {
-            n: "Argungu",
-            s: "Kebbi",
-            i: ["festivals", "culture", "food"],
-            d: "The fishing festival on the river, the town market and smoked fish.",
+            k: "erin",
+            n: "Erin-Ijesha Waterfalls",
+            t: "Erin-Ijesha",
+            s: "Osun",
+            img: "erin-ijesha.jpg",
+            i: ["nature"],
+            o: 3,
+            note: "Followed the forest path up to the falls. They say there are seven levels. I made it to the third and swam.",
+            leg: "About 1 hour by road from Osogbo.",
           },
           {
-            n: "Calabar",
-            s: "Cross River",
-            i: ["festivals", "food", "culture", "city"],
-            d: "The December carnival, the Old Residency museum and the city's kitchens.",
-          },
-          {
-            n: "Yankari Game Reserve",
-            s: "Bauchi",
-            i: ["wildlife", "nature"],
-            d: "Game drives and a swim in the Wikki Warm Springs.",
-          },
-          {
-            n: "Lekki Conservation Centre",
-            s: "Lagos",
-            i: ["nature", "wildlife", "city"],
-            d: "A long canopy walkway over wetland forest, with monkeys and birds below.",
-          },
-          {
-            n: "Ogbunike Caves",
-            s: "Anambra",
+            k: "idanre",
+            n: "Idanre Hills",
+            t: "Idanre",
+            s: "Ondo",
+            img: "idanre.jpg",
             i: ["nature", "culture"],
-            d: "The cave chambers and streams, with a local guide.",
+            o: 4,
+            note: "Hundreds of steps up Idanre Hills to the old town on the summit. Domes of granite all round and the whole valley below.",
+            leg: "About 1 hour by road from Akure.",
+          },
+          {
+            k: "zuma",
+            n: "Zuma Rock",
+            t: "Zuma Rock",
+            s: "Niger",
+            img: "zuma-hero.jpg",
+            i: ["nature", "culture"],
+            o: 5,
+            note: "Stopped on the road from Abuja to look up at Zuma Rock at sunset. Bigger than any photo of it.",
+            leg: "About 1 hour by road from Abuja.",
+          },
+          {
+            k: "yankari",
+            n: "Yankari Game Reserve",
+            t: "Yankari",
+            s: "Bauchi",
+            img: "wikki.jpg",
+            i: ["wildlife", "nature"],
+            o: 6,
+            note: "Game drive at dawn, then the clear blue water of Wikki Warm Spring. Warm as a bath, all year round.",
+            leg: "About 2 hours by road from Bauchi.",
+          },
+          {
+            k: "kano",
+            n: "Kofar Mata Dye Pits",
+            t: "Kano",
+            s: "Kano",
+            img: "kano-dye.jpg",
+            i: ["culture", "city", "food"],
+            o: 7,
+            note: "Watched cloth go into the indigo pits at Kofar Mata, dyed the way it has been for centuries. Then suya in the old city.",
+            leg: "In the old city of Kano.",
+          },
+          {
+            k: "argungu",
+            n: "Argungu",
+            t: "Argungu",
+            s: "Kebbi",
+            img: "argungu.jpg",
+            i: ["festivals", "culture", "food"],
+            o: 8,
+            f: [2, 3],
+            note: "The market by the river and smoked fish for lunch. Fishermen mending nets on the bank.",
+            fn: "Festival season: the fishing festival usually falls in February or March, and the organisers confirm the dates each year.",
+            leg: "About 90 minutes by road from Sokoto.",
+          },
+          {
+            k: "calabar",
+            n: "Calabar",
+            t: "Calabar",
+            s: "Cross River",
+            img: "calabar.jpg",
+            i: ["festivals", "food", "culture", "city"],
+            o: 9,
+            f: [12, 12],
+            note: "Old streets, the Residency museum on the hill and pepper soup by the water.",
+            fn: "Carnival month: costumes, drums and the whole city out on the street.",
+            leg: "Fly into Calabar.",
+          },
+          {
+            k: "obudu",
+            n: "Obudu Mountain Resort",
+            t: "Obudu",
+            s: "Cross River",
+            img: "obudu.jpg",
+            i: ["nature", "wildlife"],
+            o: 10,
+            note: "Took the cable car up to the plateau. Cool air, green ridges and clouds below us.",
+            leg: "About 6 hours by road from Calabar.",
           },
         ];
         const listed = new Set(places.map((p) => p.s));
@@ -1581,12 +1987,16 @@
 
         const st = { where: "all", int: ["nature", "culture"] };
         const day = (v) => new Date(v + "T12:00");
-        const fmt = (d) =>
+        const MON = "JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split(
+          " ",
+        );
+        const sd = (d) =>
           d.toLocaleDateString("en-GB", {
             weekday: "short",
             day: "numeric",
             month: "short",
           });
+        const span = (a, b) => (+a === +b ? sd(a) : `${sd(a)} to ${sd(b)}`);
         const sizeSel = () => {
           const s = $("region"),
             m = document.createElement("span");
@@ -1598,8 +2008,45 @@
           m.remove();
         };
 
+        // A postmark in the state's name and the day's date, inked in NTDA red.
+        const mark = (id, p, d, cls) => {
+          const top = p.t.toUpperCase(),
+            bot = p.s.toUpperCase(),
+            fz = (txt, len) => Math.min(11, len / (txt.length * 0.78));
+          const waves =
+            cls === "pm"
+              ? [30, 40, 50, 60, 70]
+                  .map(
+                    (y) =>
+                      `<path d="M104 ${y} q12 -6 24 0 t24 0 t24 0 t24 0" fill="none" stroke="currentColor" stroke-width="2.2"/>`,
+                  )
+                  .join("")
+              : "";
+          return `<svg class="${cls}" viewBox="0 0 ${cls === "pm" ? 200 : 100} 100" aria-hidden="true"><defs><path id="${id}a" d="M23 50 A27 27 0 0 1 77 50"/><path id="${id}b" d="M17 50 A33 33 0 0 0 83 50"/></defs><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="50" cy="50" r="37" fill="none" stroke="currentColor" stroke-width="1"/><text font-size="${fz(top, 80)}" text-anchor="middle"><textPath href="#${id}a" startOffset="50%">${esc(top)}</textPath></text><text font-size="${fz(bot, 96)}" text-anchor="middle"><textPath href="#${id}b" startOffset="50%">${esc(bot)}</textPath></text><path d="M20 41 H80 M20 61 H80" stroke="currentColor" stroke-width="1.6"/><text x="50" y="53" font-size="12" text-anchor="middle">${String(d.getDate()).padStart(2, "0")} ${MON[d.getMonth()]}</text><text x="50" y="72" font-size="8" text-anchor="middle" opacity=".9">${d.getFullYear()}</text>${waves}</svg>`;
+        };
+
+        let seen = new Set();
         function render() {
           const [k, v] = st.where.split(":");
+          const a = day($("from").value),
+            b = day($("to").value);
+          const n =
+            isNaN(a) || isNaN(b)
+              ? 0
+              : Math.min(10, Math.round((b - a) / 864e5) + 1);
+          const months = new Set();
+          for (let i = 0; i < n; i++) {
+            const d = new Date(a);
+            d.setDate(a.getDate() + i);
+            months.add(d.getMonth() + 1);
+          }
+          const festOn = (p) =>
+            p.f && [...months].some((m) => m >= p.f[0] && m <= p.f[1]);
+          const score = (p) =>
+            p.i.filter((x) => st.int.includes(x)).length +
+            (festOn(p) && st.int.includes("festivals") ? 2 : 0);
+          const fits = (pool) =>
+            pool.filter((p) => !st.int.length || score(p) > 0);
           let note = "",
             pool = places;
           if (k === "z") pool = places.filter((p) => zoneOf(p.s) === v);
@@ -1608,36 +2055,66 @@
             if (!pool.length) {
               const z = zoneOf(v);
               pool = places.filter((p) => zoneOf(p.s) === z);
-              note = `Nothing listed in ${esc(v)} in this sample yet, so here is the rest of the ${esc(z)}.`;
+              note = `Nothing in ${esc(v)} in this sample yet, so here is the rest of the ${esc(z)}.`;
             }
           }
-          const score = (p) => p.i.filter((x) => st.int.includes(x)).length;
-          const list = st.int.length
-            ? pool
-                .filter((p) => score(p) > 0)
-                .sort((a, b) => score(b) - score(a))
-            : pool;
-          const a = day($("from").value),
-            b = day($("to").value);
-          const n =
-            isNaN(a) || isNaN(b)
-              ? 0
-              : Math.min(7, Math.round((b - a) / 864e5) + 1);
-          let rows = "";
-          if (list.length && n > 0) {
-            for (let i = 0; i < n; i++) {
-              const d = new Date(a);
-              d.setDate(a.getDate() + i);
-              const p = list[i];
-              rows += p
-                ? `<article class="day"><time>${fmt(d)}</time><h4>${esc(p.n)}<small>${p.s === "FCT Abuja" ? "FCT" : esc(p.s) + " State"}</small></h4><p>${esc(p.d)}</p><a class="lnk" href="#days" data-b="${esc(p.n)}">Request booking</a></article>`
-                : `<article class="day"><time>${fmt(d)}</time><h4>Free day<small>Near ${esc(list[list.length - 1].n)}</small></h4><p>Rest, or stay longer where you liked it most.</p><span></span></article>`;
-            }
+          if (k === "all") {
+            // Keep "anywhere" to one region, so the trip stays drivable.
+            let best = null,
+              bestScore = -1;
+            Object.keys(zones).forEach((z) => {
+              const c = fits(places.filter((p) => zoneOf(p.s) === z))
+                .map(score)
+                .sort((x, y) => y - x)
+                .slice(0, n)
+                .reduce((s, x) => s + x, 0);
+              if (c > bestScore) ((best = z), (bestScore = c));
+            });
+            pool = places.filter((p) => zoneOf(p.s) === best);
           }
+          let list = fits(pool).sort((x, y) => score(y) - score(x));
+          list = list.slice(0, Math.max(0, n)).sort((x, y) => x.o - y.o);
+          // Spread the days across the stops; longer stays go first.
+          const per = list.map(() => 0);
+          for (let i = 0; i < n && list.length; i++) per[i % list.length]++;
+          let cur = new Date(a),
+            html = note ? `<li class="empty">${note}</li>` : "";
+          const now = new Set();
+          list.forEach((p, i) => {
+            const d0 = new Date(cur),
+              d1 = new Date(cur);
+            d1.setDate(d1.getDate() + per[i] - 1);
+            cur.setDate(cur.getDate() + per[i]);
+            const key = `${p.k}-${+d0}`;
+            now.add(key);
+            const fresh = !seen.has(key);
+            const nights = per[i] > 1 ? `${per[i]} nights` : "1 night";
+            html += `<li class="pc${fresh ? " deal" : ""}" style="--d:${(i * 0.11).toFixed(2)}s" data-k="${key}">
+<div class="pc-in">
+<div class="face front" aria-label="Postcard from ${esc(p.t)}, ${span(d0, d1)}">
+<div class="ph"><img src="img/${p.img}" alt="${esc(p.n)}" loading="lazy" /><p class="greet"><i>Greetings from</i><b>${esc(p.t)}</b></p></div>
+<div class="cap2"><span>${esc(p.n)}, ${p.s === "FCT Abuja" ? "FCT" : esc(p.s) + " State"}</span><button type="button" class="turn-on" aria-label="Turn over the postcard from ${esc(p.t)}">P.T.O.</button></div>
+${mark("f" + key, p, d0, "pm")}
+</div>
+<div class="face back" aria-hidden="true">
+<h4>POST CARD</h4>
+<div class="note"><p>${esc(festOn(p) && p.fn ? p.fn + " " + p.note : p.note)}</p><p class="leg">${esc(p.leg)}</p></div>
+<i class="rule"></i>
+<div class="addr">
+<div class="stamp"><div style="background-image:url(img/${p.img})"><small>NIGERIA</small><span>&#8358;50</span></div></div>
+${mark("b" + key, p, d0, "pm2")}
+<p class="line">${span(d0, d1)}</p>
+<p class="line">Stay near ${esc(p.t)}, ${nights}</p>
+<div class="acts"><button type="button" class="book" data-b="${esc(p.t)}">Request booking</button><button type="button" class="turn" aria-label="Turn back to the photo">turn back</button></div>
+</div>
+</div>
+</div>
+</li>`;
+          });
+          seen = now;
           $("days").innerHTML =
-            (note ? `<p class="empty">${note}</p>` : "") +
-            (rows ||
-              `<p class="empty">Nothing in this sample matches that choice. Try another interest or a wider area.</p>`);
+            html ||
+            `<li class="empty">Nothing in this sample matches that choice. Try another interest or a wider area.</li>`;
           sizeSel();
         }
 
@@ -1667,18 +2144,53 @@
           e.preventDefault();
           render();
         });
+        const turn = (card, toBack) => {
+          card.classList.toggle("flip", toBack);
+          card.querySelector(".front").setAttribute("aria-hidden", toBack);
+          card.querySelector(".back").setAttribute("aria-hidden", !toBack);
+          card
+            .querySelectorAll(".front button")
+            .forEach((x) => (x.tabIndex = toBack ? -1 : 0));
+          card
+            .querySelectorAll(".back button")
+            .forEach((x) => (x.tabIndex = toBack ? 0 : -1));
+          (toBack
+            ? card.querySelector(".book")
+            : card.querySelector(".turn-on")
+          ).focus({
+            preventScroll: true,
+          });
+        };
         $("days").addEventListener("click", (e) => {
-          const l = e.target.closest("a[data-b]");
-          if (!l) return;
-          e.preventDefault();
-          const row = l.closest(".day");
-          if (row.querySelector(".ok")) return;
-          const p = document.createElement("p");
-          p.className = "ok";
-          p.setAttribute("role", "status");
-          p.textContent = `Concept only, so nothing is sent. On the live site your dates go to hotels and guides near ${l.dataset.b}, and they reply to you directly.`;
-          row.appendChild(p);
+          const card = e.target.closest(".pc");
+          if (!card) return;
+          const bk = e.target.closest(".book");
+          if (bk) {
+            if (card.querySelector(".sentnote")) return;
+            const p = document.createElement("p");
+            p.className = "sentnote";
+            p.setAttribute("role", "status");
+            p.textContent = `Concept only, so nothing is sent. On the live site your dates go to hotels and guides near ${bk.dataset.b}, and they reply to you directly.`;
+            card.querySelector(".acts").replaceWith(p);
+            return;
+          }
+          turn(card, !card.classList.contains("flip"));
         });
+        new IntersectionObserver(
+          (es, o) =>
+            es.forEach((en) => {
+              if (en.isIntersecting) {
+                en.target.classList.add("live");
+                o.disconnect();
+              }
+            }),
+          { threshold: 0.15 },
+        ).observe($("days"));
+        new MutationObserver(() =>
+          $("days")
+            .querySelectorAll(".back button")
+            .forEach((x) => (x.tabIndex = -1)),
+        ).observe($("days"), { childList: true });
 
         const go = (state, interest) => {
           st.where = "s:" + state;
