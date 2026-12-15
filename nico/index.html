@@ -1,0 +1,1291 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>National Institute for Cultural Orientation: website concept</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #ffffff;
+        --sand: #f6f1e9;
+        --sand2: #efe7da;
+        --ink: #1d1b17;
+        --mut: #5d584f;
+        --green: #0a903b;
+        --green-d: #077a33;
+        --deep: #06401a;
+        --line: #e6ded1;
+        --line2: rgba(255, 255, 255, 0.18);
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        scroll-padding-top: 88px;
+        scroll-behavior: smooth;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.6 Inter,
+          system-ui,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: clip;
+      }
+      h1,
+      h2,
+      h3 {
+        font-weight: 600;
+        line-height: 1.1;
+        letter-spacing: -0.022em;
+        margin: 0;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(38px, 5.6vw, 68px);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+      }
+      h2 {
+        font-size: clamp(28px, 3.4vw, 42px);
+      }
+      h3 {
+        font-size: 20px;
+        line-height: 1.3;
+        letter-spacing: -0.01em;
+      }
+      p {
+        margin: 0;
+        text-wrap: pretty;
+      }
+      a {
+        color: inherit;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      ::selection {
+        background: #d9eedf;
+      }
+      :focus-visible {
+        outline: 3px solid var(--green);
+        outline-offset: 2px;
+      }
+      .w {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      section {
+        padding: clamp(64px, 8vw, 104px) 0;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0 24px;
+        border-radius: 6px;
+        border: 1px solid var(--green-d);
+        background: var(--green-d);
+        color: #fff;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .btn:hover {
+        background: var(--deep);
+        border-color: var(--deep);
+      }
+      .btn.line {
+        background: transparent;
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.7);
+      }
+      .btn.line:hover {
+        background: #fff;
+        color: var(--deep);
+        border-color: #fff;
+      }
+      .lnk {
+        color: var(--green-d);
+        font-weight: 600;
+        text-underline-offset: 4px;
+      }
+      .cap {
+        font-size: 13px;
+        color: var(--mut);
+        margin-top: 18px;
+      }
+
+      .note {
+        background: var(--deep);
+        color: #d6e8db;
+        font-size: 13px;
+        text-align: center;
+        padding: 7px 16px;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: rgba(255, 255, 255, 0.97);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--line);
+      }
+      header .w {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        min-height: 78px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        margin-right: auto;
+      }
+      .brand img {
+        width: 52px;
+        height: auto;
+      }
+      .brand span {
+        font-weight: 600;
+        font-size: 16px;
+        line-height: 1.2;
+        color: var(--deep);
+        letter-spacing: -0.01em;
+        max-width: 13.5em;
+      }
+      nav {
+        display: flex;
+        gap: 26px;
+        font-size: 15px;
+      }
+      nav a {
+        text-decoration: none;
+        color: var(--ink);
+      }
+      nav a:hover {
+        color: var(--green-d);
+      }
+      .menu {
+        display: none;
+        min-height: 44px;
+        padding: 0 14px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: #fff;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+      }
+      @media (max-width: 960px) {
+        .menu {
+          display: block;
+        }
+        nav {
+          display: none;
+          position: absolute;
+          left: 0;
+          right: 0;
+          top: 100%;
+          flex-direction: column;
+          gap: 0;
+          background: #fff;
+          border-bottom: 1px solid var(--line);
+          padding: 4px 24px 12px;
+        }
+        nav.open {
+          display: flex;
+        }
+        nav a {
+          padding: 12px 0;
+          border-bottom: 1px solid var(--line);
+        }
+        nav a:last-child {
+          border-bottom: 0;
+        }
+      }
+      @media (max-width: 420px) {
+        .brand img {
+          width: 44px;
+        }
+        .brand span {
+          font-size: 14px;
+        }
+      }
+
+      .hero {
+        position: relative;
+        color: #fff;
+        background: var(--deep);
+        padding: 0;
+        min-height: min(84vh, 760px);
+        display: flex;
+        align-items: flex-end;
+      }
+      .hero > img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 38%;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        z-index: 1;
+        inset: 0;
+        background:
+          linear-gradient(
+            90deg,
+            rgba(4, 38, 16, 0.9) 0%,
+            rgba(4, 38, 16, 0.62) 45%,
+            rgba(4, 38, 16, 0.1) 85%
+          ),
+          linear-gradient(0deg, rgba(4, 38, 16, 0.85), transparent 55%);
+      }
+      .hero .w {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        padding-top: clamp(120px, 16vw, 200px);
+        padding-bottom: clamp(56px, 8vw, 96px);
+      }
+      .hero h1 {
+        max-width: 10.5em;
+      }
+      .hero .lead {
+        font-size: clamp(17px, 1.6vw, 20px);
+        color: #e3efe6;
+        max-width: 31em;
+        margin: 22px 0 34px;
+      }
+      .acts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      .credit {
+        position: absolute;
+        z-index: 2;
+        right: 24px;
+        bottom: 18px;
+        font-size: 12px;
+        color: #cfe0d4;
+      }
+      @media (max-width: 700px) {
+        .credit {
+          position: static;
+          margin-top: 28px;
+        }
+      }
+
+      .head {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px 40px;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 40px;
+      }
+      .head p {
+        color: var(--mut);
+        max-width: 32em;
+        font-size: 17px;
+      }
+
+      .learn {
+        background: var(--sand);
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 32px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 40px;
+      }
+      .tabs button {
+        min-height: 52px;
+        padding: 0;
+        border: 0;
+        border-bottom: 3px solid transparent;
+        margin-bottom: -1px;
+        background: none;
+        font-size: 18px;
+        font-weight: 500;
+        color: var(--mut);
+        cursor: pointer;
+      }
+      .tabs button:hover {
+        color: var(--ink);
+      }
+      .tabs button[aria-selected="true"] {
+        color: var(--ink);
+        font-weight: 600;
+        border-bottom-color: var(--green);
+      }
+      .course {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: clamp(32px, 6vw, 80px);
+        align-items: start;
+      }
+      .about-lang {
+        color: var(--mut);
+        font-size: 17px;
+        margin: 14px 0 28px;
+        max-width: 28em;
+      }
+      .lab {
+        display: block;
+        font-weight: 600;
+        font-size: 14px;
+        margin-bottom: 8px;
+      }
+      .units {
+        list-style: none;
+        margin: 0 0 28px;
+        padding: 0;
+        border-top: 1px solid var(--line);
+      }
+      .units li {
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .units li span {
+        color: var(--mut);
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      select.f {
+        width: 100%;
+        min-height: 48px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 0 14px;
+        background: #fff;
+        font-size: 16px;
+        margin-bottom: 16px;
+      }
+      .start .btn {
+        width: 100%;
+      }
+      .ok {
+        display: none;
+        margin-top: 14px;
+        padding: 14px 16px;
+        border-radius: 6px;
+        background: #e5f2e8;
+        color: var(--deep);
+        font-size: 14px;
+      }
+      .lesson {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: clamp(22px, 3vw, 36px);
+      }
+      .lesson h3 {
+        margin-bottom: 4px;
+      }
+      .lesson > p {
+        color: var(--mut);
+        font-size: 15px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 22px;
+      }
+      th {
+        text-align: left;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--mut);
+        padding: 0 12px 10px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      td {
+        padding: 14px 12px 14px 0;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+        font-size: 15px;
+      }
+      td:first-child {
+        font-weight: 600;
+        font-size: 18px;
+        color: var(--deep);
+        white-space: nowrap;
+      }
+      td small {
+        display: block;
+        color: var(--mut);
+        font-size: 13px;
+        margin-top: 2px;
+      }
+      .check {
+        margin-top: 28px;
+      }
+      .check p {
+        font-weight: 600;
+      }
+      .opts {
+        border-top: 1px solid var(--line);
+        margin-top: 12px;
+      }
+      .opts button {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        text-align: left;
+        background: none;
+        border: 0;
+        border-bottom: 1px solid var(--line);
+        padding: 14px 0;
+        min-height: 48px;
+        cursor: pointer;
+        font-size: 15px;
+      }
+      .opts button:hover {
+        color: var(--green-d);
+      }
+      .opts button[data-r="right"] {
+        color: var(--green-d);
+        font-weight: 600;
+      }
+      .opts button[data-r="wrong"] {
+        color: var(--mut);
+        text-decoration: line-through;
+      }
+      .fb {
+        min-height: 24px;
+        margin-top: 10px;
+        font-size: 14px;
+        color: var(--mut);
+      }
+      @media (max-width: 880px) {
+        .course {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 480px) {
+        td:first-child {
+          white-space: normal;
+          font-size: 16px;
+        }
+      }
+
+      .values .w {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        gap: clamp(32px, 6vw, 80px);
+        align-items: center;
+      }
+      .values figure {
+        margin: 0;
+      }
+      .values img {
+        width: 100%;
+        aspect-ratio: 4/3;
+        object-fit: cover;
+        border-radius: 10px;
+      }
+      .values figcaption {
+        font-size: 13px;
+        color: var(--mut);
+        margin-top: 10px;
+      }
+      .values p {
+        color: var(--mut);
+        font-size: 17px;
+        margin-top: 18px;
+        max-width: 31em;
+      }
+      @media (max-width: 860px) {
+        .values .w {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .research {
+        background: var(--sand);
+        border-block: 1px solid var(--line);
+      }
+      .tools {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 220px;
+        gap: 16px;
+        margin-bottom: 8px;
+      }
+      .tools input,
+      .tools select {
+        width: 100%;
+        min-height: 52px;
+        border: 1px solid #d8cfbf;
+        border-radius: 6px;
+        padding: 0 16px;
+        background: #fff;
+        font-size: 16px;
+      }
+      .count {
+        font-size: 14px;
+        color: var(--mut);
+        margin: 14px 0 0;
+      }
+      .pubs {
+        list-style: none;
+        margin: 14px 0 0;
+        padding: 0;
+        border-top: 1px solid var(--ink);
+      }
+      .pubs li {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 150px 70px 90px;
+        gap: 20px;
+        align-items: baseline;
+        padding: 18px 0;
+        border-bottom: 1px solid #ddd3c4;
+      }
+      .pubs b {
+        font-weight: 600;
+        line-height: 1.4;
+      }
+      .pubs .m {
+        color: var(--mut);
+        font-size: 14px;
+      }
+      .pubs a {
+        justify-self: end;
+        font-size: 14px;
+      }
+      .empty {
+        display: none;
+        padding: 24px 0;
+        color: var(--mut);
+      }
+      @media (max-width: 760px) {
+        .tools {
+          grid-template-columns: 1fr;
+        }
+        .pubs li {
+          grid-template-columns: minmax(0, 1fr) auto;
+          gap: 4px 16px;
+        }
+        .pubs li .m {
+          grid-column: 1;
+        }
+        .pubs a {
+          grid-column: 2;
+          grid-row: 1;
+        }
+      }
+
+      .news .list {
+        border-top: 1px solid var(--line);
+      }
+      .news a {
+        display: grid;
+        grid-template-columns: 140px minmax(0, 1fr);
+        gap: 24px;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--line);
+        text-decoration: none;
+      }
+      .news a:hover b {
+        color: var(--green-d);
+      }
+      .news time {
+        color: var(--mut);
+        font-size: 14px;
+      }
+      .news b {
+        font-weight: 600;
+        font-size: 18px;
+        line-height: 1.35;
+      }
+      .news span {
+        display: block;
+        color: var(--mut);
+        font-size: 15px;
+        margin-top: 4px;
+      }
+      @media (max-width: 600px) {
+        .news a {
+          grid-template-columns: 1fr;
+          gap: 4px;
+        }
+      }
+
+      .about {
+        background: var(--deep);
+        color: #fff;
+      }
+      .about .w {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(32px, 6vw, 88px);
+        align-items: start;
+      }
+      .about .w > div > p {
+        color: #cfe2d5;
+        font-size: 17px;
+        margin-top: 18px;
+        max-width: 30em;
+      }
+      .es {
+        border-top: 1px solid var(--line2);
+        padding-top: 28px;
+      }
+      .es b {
+        display: block;
+        font-size: 22px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+      .es small {
+        display: block;
+        color: #b8d0c0;
+        font-size: 15px;
+        margin-top: 2px;
+      }
+      .ph {
+        margin-top: 24px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 8px;
+        padding: 28px 24px;
+        color: #e3efe6;
+      }
+      .ph strong {
+        display: block;
+        font-weight: 600;
+        color: #fff;
+        margin-bottom: 6px;
+      }
+      .ph p {
+        color: #b8d0c0;
+        font-size: 15px;
+      }
+      @media (max-width: 860px) {
+        .about .w {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      footer {
+        background: #fff;
+        border-top: 1px solid var(--line);
+        padding: 64px 0 32px;
+        font-size: 15px;
+      }
+      footer .w {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+        gap: 32px;
+      }
+      .fbrand {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+      .fbrand img {
+        width: 64px;
+      }
+      .fbrand span {
+        font-weight: 600;
+        color: var(--deep);
+        line-height: 1.25;
+        max-width: 13em;
+      }
+      .tag {
+        color: var(--green-d);
+        font-weight: 500;
+        margin-top: 16px;
+      }
+      footer h4 {
+        margin: 0 0 12px;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      footer .col a {
+        display: block;
+        text-decoration: none;
+        color: var(--mut);
+        padding: 4px 0;
+      }
+      footer .col a:hover {
+        color: var(--green-d);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .base {
+        grid-column: 1/-1;
+        border-top: 1px solid var(--line);
+        padding-top: 20px;
+        margin-top: 20px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 8px 24px;
+        font-size: 13px;
+        color: var(--mut);
+      }
+      @media (max-width: 860px) {
+        footer .w {
+          grid-template-columns: 1fr 1fr;
+        }
+        footer .w > div:first-child {
+          grid-column: 1/-1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="note">
+      Concept by DZND for NICO. Sample content; not a live site.
+    </div>
+
+    <header>
+      <div class="w">
+        <a class="brand" href="#top"
+          ><img src="img/seal-cut.png" alt="NICO seal" /><span
+            >National Institute for Cultural Orientation</span
+          ></a
+        >
+        <button
+          class="menu"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav"
+          id="menu"
+        >
+          Menu
+        </button>
+        <nav id="nav" aria-label="Main">
+          <a href="#learn">Learn a language</a
+          ><a href="#values">Culture and values</a
+          ><a href="#research">Research</a><a href="#news">News</a
+          ><a href="#about">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <img
+          src="img/osun-grove.jpg"
+          alt="A carved shrine sculpture under the trees of the Osun-Osogbo Sacred Grove"
+        />
+        <div class="w">
+          <h1>Harnessing culture for national development</h1>
+          <p class="lead">
+            Learn a Nigerian language for free, explore the values we share and
+            read research on the cultures of Nigeria.
+          </p>
+          <div class="acts">
+            <a class="btn" href="#learn">Learn a language</a
+            ><a class="btn line" href="#research">Browse research</a>
+          </div>
+          <p class="credit">Osun-Osogbo Sacred Grove, Osun State</p>
+        </div>
+      </section>
+
+      <section class="learn" id="learn">
+        <div class="w">
+          <div class="head">
+            <h2>Learn a Nigerian language, free and online</h2>
+            <p>
+              Start with greetings and work up to everyday conversation, at your
+              own pace.
+            </p>
+          </div>
+          <div
+            class="tabs"
+            role="tablist"
+            aria-label="Languages"
+            id="tabs"
+          ></div>
+          <div class="course" role="tabpanel" id="panel" tabindex="0">
+            <div>
+              <h3 id="lname"></h3>
+              <p class="about-lang" id="labout"></p>
+              <span class="lab">What the course covers</span>
+              <ul class="units" id="units"></ul>
+              <form class="start" id="start">
+                <label class="lab" for="level">Where are you starting?</label>
+                <select class="f" id="level">
+                  <option value="new">New to the language</option>
+                  <option value="some">I know a few words</option>
+                  <option value="return">Coming back after a break</option>
+                </select>
+                <button class="btn" type="submit" id="go">
+                  Start the free course
+                </button>
+                <p class="ok" id="ok" role="status"></p>
+              </form>
+            </div>
+            <div class="lesson">
+              <h3>Sample lesson: greetings</h3>
+              <p id="lnote"></p>
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Say</th>
+                    <th scope="col">Meaning</th>
+                  </tr>
+                </thead>
+                <tbody id="words"></tbody>
+              </table>
+              <div class="check">
+                <p id="q"></p>
+                <div
+                  class="opts"
+                  id="opts"
+                  role="group"
+                  aria-labelledby="q"
+                ></div>
+                <p class="fb" id="fb" role="status"></p>
+              </div>
+            </div>
+          </div>
+          <p class="cap">
+            Course outline is a sample. Lesson words would be checked by NICO's
+            language teachers before launch.
+          </p>
+        </div>
+      </section>
+
+      <section class="values" id="values">
+        <div class="w">
+          <figure>
+            <img
+              loading="lazy"
+              src="img/argungu.jpg"
+              alt="Crowds of fishermen with nets at the Argungu fishing festival"
+            />
+            <figcaption>The Argungu fishing festival, Kebbi State</figcaption>
+          </figure>
+          <div>
+            <h2>Culture and values</h2>
+            <p>
+              NICO works to help Nigerians know and value their own cultures,
+              and to see the country's many peoples as one nation.
+            </p>
+            <p>
+              That means orientation on the values Nigerians share, such as
+              respect, honesty, hard work and community, and keeping festivals,
+              crafts and customs alive for the next generation.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="research" id="research">
+        <div class="w">
+          <div class="head">
+            <h2>Research and documentation</h2>
+            <p>
+              Studies, reports and records of Nigeria's peoples, customs and
+              languages.
+            </p>
+          </div>
+          <div class="tools">
+            <input
+              type="search"
+              id="find"
+              placeholder="Search by title or subject"
+              aria-label="Search publications"
+            />
+            <select id="kind" aria-label="Type of publication">
+              <option value="">All types</option>
+              <option>Report</option>
+              <option>Monograph</option>
+              <option>Journal article</option>
+              <option>Documentation</option>
+            </select>
+          </div>
+          <p class="count" id="count" role="status"></p>
+          <ul class="pubs" id="pubs"></ul>
+          <p class="empty" id="empty">
+            Nothing matches that search. Try a shorter word.
+          </p>
+          <p class="cap">Sample titles, to show how the archive would work.</p>
+        </div>
+      </section>
+
+      <section class="news" id="news">
+        <div class="w">
+          <div class="head">
+            <h2>News</h2>
+            <a class="lnk" href="#news">All news</a>
+          </div>
+          <div class="list">
+            <a href="#news"
+              ><time datetime="2026-12">December 2026</time>
+              <p>
+                <b>Online Nigerian language courses open to all</b
+                ><span>Free beginner courses, starting with greetings.</span>
+              </p></a
+            >
+            <a href="#news"
+              ><time datetime="2026-11">November 2026</time>
+              <p>
+                <b>Orientation on shared values for young Nigerians</b
+                ><span>A programme of talks and visits across the zones.</span>
+              </p></a
+            >
+            <a href="#news"
+              ><time datetime="2026-10">October 2026</time>
+              <p>
+                <b>New documentation of festivals added to the archive</b
+                ><span>Field notes, photos and recordings.</span>
+              </p></a
+            >
+          </div>
+          <p class="cap">Sample headlines.</p>
+        </div>
+      </section>
+
+      <section class="about" id="about">
+        <div class="w">
+          <div>
+            <h2>About NICO</h2>
+            <p>
+              The National Institute for Cultural Orientation is a federal
+              agency based in Abuja. Its work covers cultural orientation and
+              values, the teaching of Nigerian languages, and research and
+              documentation of Nigeria's cultures.
+            </p>
+          </div>
+          <div class="es">
+            <b>Otunba Biodun Ajiboye</b>
+            <small>Executive Secretary/CEO</small>
+            <div class="ph">
+              <strong>Training School</strong>
+              <p>
+                A Postgraduate Diploma in Cultural Administration with Nasarawa
+                State University, Keffi, a Diploma in Cultural Administration
+                accredited by the NBTE, and short courses for organisations. The
+                Nigerian Indigenous Language Programme takes Nigerian languages
+                into the barracks.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="w">
+        <div>
+          <a class="fbrand" href="#top" style="text-decoration: none"
+            ><img src="img/seal-cut.png" alt="NICO seal" /><span
+              >National Institute for Cultural Orientation</span
+            ></a
+          >
+          <p class="tag">Harnessing culture for national development</p>
+        </div>
+        <div class="col">
+          <h4>Learn</h4>
+          <a href="#learn">Hausa</a><a href="#learn">Igbo</a
+          ><a href="#learn">Yoruba</a><a href="#learn">Fulfulde</a>
+        </div>
+        <div class="col">
+          <h4>Institute</h4>
+          <a href="#values">Culture and values</a
+          ><a href="#research">Research</a><a href="#news">News</a
+          ><a href="#about">About NICO</a>
+        </div>
+        <div class="col">
+          <h4>Contact</h4>
+          <a href="#about">Headquarters, Abuja</a
+          ><a href="#about">Contact form</a><a href="#about">Media enquiries</a>
+        </div>
+        <div class="base">
+          <span
+            >© 2026 National Institute for Cultural Orientation. Photos:
+            Wikimedia Commons.</span
+          ><span>Concept by DZND Limited</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      {
+        const $ = (id) => document.getElementById(id);
+
+        $("menu").addEventListener("click", () => {
+          const o = $("nav").classList.toggle("open");
+          $("menu").setAttribute("aria-expanded", o);
+        });
+        $("nav").addEventListener("click", (e) => {
+          if (e.target.closest("a")) {
+            $("nav").classList.remove("open");
+            $("menu").setAttribute("aria-expanded", "false");
+          }
+        });
+
+        const units = [
+          "Greetings and introductions",
+          "Numbers and money",
+          "Family and home",
+          "At the market",
+          "Directions and travel",
+        ];
+        const langs = {
+          hausa: {
+            n: "Hausa",
+            a: "Spoken across northern Nigeria and much of West Africa, and widely used in trade.",
+            note: "Hausa greetings often ask after your day, your family and your health.",
+            w: [
+              ["Sannu", "Hello", "Used at any time of day"],
+              ["Ina kwana?", "Good morning", "Literally, how did you sleep?"],
+              ["Lafiya lau", "I am fine", "The usual reply"],
+              ["Barka da zuwa", "Welcome", ""],
+              ["Na gode", "Thank you", ""],
+            ],
+            q: "Na gode",
+          },
+          igbo: {
+            n: "Igbo",
+            a: "Spoken mainly in southeastern Nigeria, with many dialects and a shared standard form.",
+            note: "Dots under letters, as in ọ and ụ, mark different vowel sounds.",
+            w: [
+              ["Ndewo", "Hello", ""],
+              ["Kedu?", "How are you?", ""],
+              ["Ọ dị mma", "I am fine", "The usual reply"],
+              ["Nnọọ", "Welcome", ""],
+              ["Daalụ", "Thank you", ""],
+            ],
+            q: "Daalụ",
+          },
+          yoruba: {
+            n: "Yoruba",
+            a: "Spoken mainly in southwestern Nigeria, and in Benin and Togo. It is a tonal language, so the marks over letters change the meaning.",
+            note: "Greetings that start with Ẹ are the polite form, for elders or more than one person.",
+            w: [
+              ["Ẹ káàbọ̀", "Welcome", ""],
+              ["Ẹ káàárọ̀", "Good morning", "Polite form"],
+              ["Báwo ni?", "How are you?", ""],
+              ["Dáadáa ni", "I am fine", "The usual reply"],
+              ["Ẹ ṣé", "Thank you", "Polite form"],
+            ],
+            q: "Ẹ ṣé",
+          },
+          fulfulde: {
+            n: "Fulfulde",
+            a: "The language of the Fulani, spoken across northern Nigeria and the Sahel, from Senegal to Cameroon.",
+            note: "Many Fulfulde greetings are built on jam, which means peace.",
+            w: [
+              ["Jam na?", "Hello, is all well?", "Literally, is there peace?"],
+              [
+                "Jam tan",
+                "All is well",
+                "The usual reply, literally peace only",
+              ],
+              ["A jaraama", "Thank you", ""],
+            ],
+            q: "A jaraama",
+          },
+        };
+        const order = Object.keys(langs);
+        let cur = "hausa";
+
+        $("tabs").innerHTML = order
+          .map(
+            (k) =>
+              `<button type="button" role="tab" id="t-${k}" data-k="${k}" aria-controls="panel" aria-selected="${k === cur}" tabindex="${k === cur ? 0 : -1}">${langs[k].n}</button>`,
+          )
+          .join("");
+        $("units").innerHTML = units.map((u) => `<li>${u}</li>`).join("");
+
+        function show(k) {
+          cur = k;
+          const L = langs[k];
+          for (const b of $("tabs").children) {
+            const on = b.dataset.k === k;
+            b.setAttribute("aria-selected", on);
+            b.tabIndex = on ? 0 : -1;
+          }
+          $("panel").setAttribute("aria-labelledby", "t-" + k);
+          $("lname").textContent = L.n;
+          $("labout").textContent = L.a;
+          $("lnote").textContent = L.note;
+          $("go").textContent = "Start the free " + L.n + " course";
+          $("ok").style.display = "none";
+          $("words").innerHTML = L.w
+            .map(
+              (r) =>
+                `<tr><td lang="${{ hausa: "ha", igbo: "ig", yoruba: "yo", fulfulde: "ff" }[k]}">${r[0]}</td><td>${r[1]}${r[2] ? `<small>${r[2]}</small>` : ""}</td></tr>`,
+            )
+            .join("");
+          $("q").textContent = `What does "${L.q}" mean?`;
+          const opts = ["Thank you", "Welcome", "Good morning"];
+          if (k === "fulfulde") opts.splice(1, 2, "All is well", "Hello");
+          const rot = order.indexOf(k) % opts.length;
+          const shown = opts.slice(rot).concat(opts.slice(0, rot));
+          $("opts").innerHTML = shown
+            .map(
+              (o) =>
+                `<button type="button" data-a="${o === "Thank you"}">${o}<span aria-hidden="true"></span></button>`,
+            )
+            .join("");
+          $("fb").textContent = "";
+        }
+        $("tabs").addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (b) show(b.dataset.k);
+        });
+        $("tabs").addEventListener("keydown", (e) => {
+          if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(e.key))
+            return;
+          e.preventDefault();
+          let i = order.indexOf(cur);
+          i =
+            e.key === "Home"
+              ? 0
+              : e.key === "End"
+                ? order.length - 1
+                : (i + (e.key === "ArrowRight" ? 1 : -1) + order.length) %
+                  order.length;
+          show(order[i]);
+          $("t-" + order[i]).focus();
+        });
+        $("opts").addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (!b) return;
+          const right = b.dataset.a === "true";
+          b.dataset.r = right ? "right" : "wrong";
+          b.lastChild.textContent = right ? "Correct" : "Try again";
+          $("fb").textContent = right
+            ? `Yes. "${langs[cur].q}" means thank you.`
+            : "Not quite. Look at the table above and try another answer.";
+        });
+        $("start").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const ok = $("ok");
+          ok.style.display = "block";
+          ok.textContent = `Concept only. On the live site this opens the free ${langs[cur].n} course, starting at the right level, and saves your progress.`;
+        });
+        show(cur);
+
+        const pubs = [
+          [
+            "Traditional marriage rites across Nigeria's regions",
+            "Report",
+            "Customs",
+            2024,
+          ],
+          [
+            "Masquerade traditions of southeastern Nigeria",
+            "Monograph",
+            "Festivals",
+            2023,
+          ],
+          [
+            "The Argungu fishing festival: oral histories",
+            "Documentation",
+            "Festivals",
+            2025,
+          ],
+          [
+            "Names and naming ceremonies among the Yoruba",
+            "Journal article",
+            "Customs",
+            2022,
+          ],
+          [
+            "Weaving, dyeing and pottery: the people who keep Nigerian crafts alive",
+            "Monograph",
+            "Crafts",
+            2021,
+          ],
+          [
+            "Hausa proverbs in everyday speech",
+            "Journal article",
+            "Languages",
+            2023,
+          ],
+          [
+            "Teaching shared values in secondary schools: a review",
+            "Report",
+            "Values",
+            2025,
+          ],
+          [
+            "Sacred groves and the care of cultural landscapes",
+            "Monograph",
+            "Heritage",
+            2020,
+          ],
+          [
+            "Folk songs of the Middle Belt: a guide to the audio archive",
+            "Documentation",
+            "Music",
+            2024,
+          ],
+          [
+            "Fulfulde pastoral life and seasonal movement",
+            "Report",
+            "Languages",
+            2022,
+          ],
+        ];
+        function list() {
+          const t = $("find").value.trim().toLowerCase(),
+            k = $("kind").value;
+          const r = pubs.filter(
+            (p) =>
+              (!k || p[1] === k) &&
+              (!t ||
+                (p[0] + " " + p[2] + " " + p[1]).toLowerCase().includes(t)),
+          );
+          $("pubs").innerHTML = r
+            .map(
+              (p) =>
+                `<li><b>${p[0]}</b><span class="m">${p[1]}, ${p[2]}</span><span class="m">${p[3]}</span><a class="lnk" href="#research">Read</a></li>`,
+            )
+            .join("");
+          $("count").textContent =
+            r.length === pubs.length
+              ? `Showing all ${pubs.length} titles`
+              : `Showing ${r.length} of ${pubs.length} titles`;
+          $("empty").style.display = r.length ? "none" : "block";
+        }
+        $("find").addEventListener("input", list);
+        $("kind").addEventListener("change", list);
+        list();
+      }
+    </script>
+  </body>
+</html>
