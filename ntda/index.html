@@ -1418,7 +1418,7 @@
           <div class="row">
             <p>
               Rock, highland, sacred forest and river festival, in every state.
-              Plan the trip and send it to hotels and guides from one place.
+              Plan the trip and ask for bookings from one place.
             </p>
             <div class="acts">
               <a class="btn wt" href="#plan">Plan a trip</a
@@ -1653,7 +1653,6 @@
                 Where to eat near the places you visit, and what to take home.
               </p>
             </div>
-            <a class="btn wt" href="#partners">List your food business</a>
           </div>
           <div class="menu-l">
             <div class="dish">
@@ -1680,35 +1679,6 @@
           <p class="cap">
             Sample listings. Names are invented for this concept.
           </p>
-        </div>
-      </section>
-
-      <section class="part" id="partners">
-        <div class="w">
-          <div>
-            <h2>For partners</h2>
-            <p>
-              Hotels, tour operators and state tourism boards list their
-              services here and receive requests from travellers planning a
-              trip. Your listing appears beside the places and festivals it
-              serves.
-            </p>
-            <a class="btn" href="#partners">List your service</a>
-          </div>
-          <div class="who">
-            <div>
-              <b>Hotels and lodges</b
-              ><span>Rooms, rates and dates, with requests sent to you.</span>
-            </div>
-            <div>
-              <b>Tour operators and guides</b
-              ><span>Tours, transfers and guided visits.</span>
-            </div>
-            <div>
-              <b>State tourism boards</b
-              ><span>Your destinations, events and official contacts.</span>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -1766,7 +1736,6 @@
           <h4>NTDA</h4>
           <ul>
             <li><a href="#about">About NTDA</a></li>
-            <li><a href="#partners">For partners</a></li>
             <li><a href="#top">News</a></li>
             <li><a href="#top">Contact</a></li>
           </ul>
@@ -2174,7 +2143,7 @@ ${mark("b" + key, p, d0, "pm2")}
             const p = document.createElement("p");
             p.className = "sentnote";
             p.setAttribute("role", "status");
-            p.textContent = `Concept only, so nothing is sent. On the live site your dates go to hotels and guides near ${bk.dataset.b}, and they reply to you directly.`;
+            p.textContent = `Concept only, so nothing is sent. On the live site your dates go to the NTDA tourism desk, who help you book near ${bk.dataset.b}.`;
             card.querySelector(".acts").replaceWith(p);
             return;
           }
