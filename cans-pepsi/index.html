@@ -123,7 +123,8 @@
       }
       .pack img {
         display: block;
-        max-height: 640px;
+        max-height: 620px;
+        filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.35));
         max-width: 100%;
         object-fit: contain;
       }
@@ -133,12 +134,9 @@
         border-radius: 6px 6px 0 0;
       }
       .hint {
-        position: absolute;
-        left: 0;
-        bottom: 24px;
-        font-size: 13px;
-        opacity: 0.8;
-        max-width: 13em;
+        font-size: 14px;
+        opacity: 0.75;
+        margin-top: 22px;
       }
       section {
         padding: 96px 0;
@@ -334,10 +332,6 @@
         .past {
           grid-template-columns: 1fr;
         }
-        .hint {
-          position: static;
-          margin: 10px 0;
-        }
         .hero .copy {
           padding-bottom: 20px;
         }
@@ -373,12 +367,12 @@
           </p>
           <a class="btn" href="#scan">Scan the can</a
           ><a class="btn ghost" href="#numbers">Run the numbers</a>
+          <p class="hint">
+            The code on the can is real. Point your phone at it.
+          </p>
         </div>
         <div class="pack">
           <img src="img/pack.jpg" alt="Pepsi with a scan code on the pack" />
-          <p class="hint">
-            The code on this mock-up is real. Point your phone at it.
-          </p>
         </div>
       </div>
     </div>
