@@ -29,7 +29,10 @@
     });
     (scope || document).querySelectorAll("[data-mark]").forEach((el) => {
       const [fg, bg] = (el.dataset.mark || "").split(",");
-      el.innerHTML = mark({ fg: fg || undefined, bg: bg || undefined });
+      const opts = {};
+      if (fg) opts.fg = fg;
+      if (bg) opts.bg = bg;
+      el.innerHTML = mark(opts);
     });
     (scope || document).querySelectorAll("[data-photo]").forEach((el) => {
       const src = O.photos[el.dataset.photo];

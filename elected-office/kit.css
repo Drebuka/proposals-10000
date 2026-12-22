@@ -41,7 +41,7 @@ svg {
 
 /* Cover */
 .cover {
-  min-height: 92vh;
+  min-height: 78vh;
   display: grid;
   grid-template-columns: minmax(140px, 260px) 1fr;
   align-items: end;
