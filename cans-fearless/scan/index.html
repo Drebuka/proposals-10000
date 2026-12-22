@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Fearless, scanned. A DZND concept</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Libre+Franklin:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Libre Franklin", system-ui, sans-serif;
+        background: #0c0c0c;
+        color: #f4efe4;
+        min-height: 100vh;
+        padding: 26px 18px 40px;
+      }
+      .hd {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 18px;
+      }
+      .hd b {
+        font-family: "Big Shoulders Display";
+        font-size: 34px;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.01em;
+      }
+      .hd span {
+        font-size: 12px;
+        opacity: 0.75;
+      }
+      .card {
+        background: #1c1c1c;
+        border-radius: 14px;
+        padding: 20px 18px;
+        margin-bottom: 14px;
+        animation: in 0.5s both;
+      }
+      .card:nth-child(3) {
+        animation-delay: 0.12s;
+      }
+      .card:nth-child(4) {
+        animation-delay: 0.24s;
+      }
+      .card.partner {
+        background: #f4f1ea;
+        color: #1a1a1a;
+      }
+      .k {
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        opacity: 0.75;
+        margin-bottom: 6px;
+      }
+      h3 {
+        font-family: "Big Shoulders Display";
+        font-size: 30px;
+        line-height: 1;
+        text-transform: uppercase;
+        font-weight: 800;
+        margin-bottom: 8px;
+      }
+      .card p {
+        font-size: 14px;
+        line-height: 1.45;
+      }
+      .cta {
+        margin-top: 14px;
+        background: #e3061b;
+        color: #ffffff;
+        border: 0;
+        border-radius: 6px;
+        padding: 11px 16px;
+        font: 600 14px "Libre Franklin";
+        cursor: pointer;
+      }
+      .partner .cta {
+        background: #1a1a1a;
+        color: #fff;
+      }
+      .cta:disabled {
+        opacity: 0.6;
+      }
+      .word {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .word input {
+        flex: 1;
+        border: 0;
+        border-radius: 6px;
+        padding: 10px;
+        font: 15px "Libre Franklin";
+      }
+      .word button {
+        border: 0;
+        border-radius: 6px;
+        padding: 0 14px;
+        font-weight: 600;
+        background: #e3061b;
+        color: #ffffff;
+      }
+      .cloud {
+        margin-top: 12px;
+        line-height: 1.2;
+      }
+      .cloud span {
+        display: inline-block;
+        margin: 0 8px 4px 0;
+        font-family: "Big Shoulders Display";
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+      .ft {
+        font-size: 11px;
+        opacity: 0.6;
+        margin-top: 22px;
+        text-align: center;
+      }
+      @keyframes in {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .card {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hd"><b>Fearless</b><span>You scanned a can</span></div>
+    <article class="card">
+      <p class="k">Fearless</p>
+      <h3>Campus tour, next stop</h3>
+      <p>Dates, venues and the stage line-up.</p>
+      <button
+        type="button"
+        class="cta"
+        onclick="
+          this.textContent = 'Done';
+          this.disabled = true;
+        "
+      >
+        See the dates
+      </button>
+    </article>
+    <article class="card">
+      <p class="k">From Rite Foods</p>
+      <h3>Try LIDA Malt</h3>
+      <p>The newest Rite Foods drink, one tap away.</p>
+      <button
+        type="button"
+        class="cta"
+        onclick="
+          this.textContent = 'Done';
+          this.disabled = true;
+        "
+      >
+        Find it near me
+      </button>
+    </article>
+    <article class="card partner">
+      <p class="k">Partner</p>
+      <h3>1GB of data, free</h3>
+      <p>
+        A telecom partner pays for this slot. Fearless earns from every scan.
+      </p>
+      <button
+        type="button"
+        class="cta"
+        onclick="
+          this.textContent = 'Done';
+          this.disabled = true;
+        "
+      >
+        Claim it
+      </button>
+    </article>
+    <p class="ft">A DZND concept for Fearless Energy Drink. Sample content.</p>
+    <script>
+      const W = [
+        "Golden",
+        "Nourishing",
+        "Bold",
+        "Fresh",
+        "Classic",
+        "Sunny",
+        "Home",
+        "Proud",
+        "Bright",
+        "Family",
+      ];
+      const C = document.getElementById("cloud");
+      function draw() {
+        if (!C) return;
+        C.innerHTML = W.map(
+          (w, i) =>
+            '<span style="font-size:' +
+            (14 + ((i * 7) % 14)) +
+            'px">' +
+            w.replace(/[<>&]/g, "") +
+            "</span>",
+        ).join("");
+      }
+      function addWord(e) {
+        e.preventDefault();
+        const v = e.target.querySelector("input");
+        const t = v.value.trim();
+        if (t) {
+          W.unshift(t);
+          v.value = "";
+          draw();
+        }
+      }
+      draw();
+    </script>
+  </body>
+</html>

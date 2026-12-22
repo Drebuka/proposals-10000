@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Monster: every can is ad space. A DZND concept</title>
+    <meta
+      name="description"
+      content="A DZND concept for Monster Energy: a scan on every can that opens Monster's own media."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Libre+Franklin:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0b0b0b;
+        --ink: #f2f2ee;
+        --ac: #95d600;
+        --aci: #0b0b0b;
+        --soft: #1a1a1a;
+        --paper: #f6f3ee;
+        --pink: #1a1a1a;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Libre Franklin", system-ui, sans-serif;
+        background: var(--paper);
+        color: #1a1a1a;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1,
+      h2,
+      h3,
+      .big {
+        font-family: "Big Shoulders Display", Impact, sans-serif;
+        font-weight: 800;
+        line-height: 0.95;
+        letter-spacing: 0.005em;
+      }
+      a {
+        color: inherit;
+      }
+      .wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0 28px;
+      }
+      header.top {
+        background: var(--bg);
+        color: var(--ink);
+        padding: 20px 0;
+      }
+      header.top .wrap {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 14px;
+      }
+      header.top b {
+        font-weight: 600;
+      }
+      .hero {
+        background: var(--bg);
+        color: var(--ink);
+        padding: 40px 0 0;
+        overflow: hidden;
+      }
+      .hero .wrap {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 40px;
+        align-items: end;
+      }
+      .hero h1 {
+        font-size: clamp(54px, 8vw, 116px);
+        text-transform: uppercase;
+        margin-bottom: 26px;
+      }
+      .hero p.sub {
+        font-size: 19px;
+        max-width: 30em;
+        opacity: 0.92;
+        margin-bottom: 30px;
+      }
+      .hero .copy {
+        padding-bottom: 70px;
+      }
+      .btn {
+        display: inline-block;
+        background: var(--ac);
+        color: var(--aci);
+        text-decoration: none;
+        font-weight: 600;
+        padding: 15px 26px;
+        border-radius: 4px;
+        font-size: 16px;
+        border: 0;
+        cursor: pointer;
+      }
+      .btn.ghost {
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid currentColor;
+        margin-left: 10px;
+      }
+      .pack {
+        position: relative;
+        align-self: stretch;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+      }
+      .pack img {
+        display: block;
+        max-height: 640px;
+        max-width: 100%;
+        object-fit: contain;
+      }
+      .pack.cover img {
+        width: 100%;
+        max-height: none;
+        border-radius: 6px 6px 0 0;
+      }
+      .hint {
+        position: absolute;
+        left: 0;
+        bottom: 24px;
+        font-size: 13px;
+        opacity: 0.8;
+        max-width: 13em;
+      }
+      section {
+        padding: 96px 0;
+      }
+      .label {
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 18px;
+        opacity: 0.7;
+      }
+      h2 {
+        font-size: clamp(40px, 5.4vw, 72px);
+        text-transform: uppercase;
+        margin-bottom: 24px;
+      }
+      .lead {
+        font-size: 20px;
+        max-width: 34em;
+      }
+      .scan .wrap {
+        display: grid;
+        grid-template-columns: 380px 1fr;
+        gap: 72px;
+        align-items: center;
+      }
+      .phone {
+        width: 340px;
+        height: 700px;
+        border-radius: 46px;
+        background: #111;
+        padding: 12px;
+        box-shadow:
+          0 30px 60px -20px rgba(0, 0, 0, 0.45),
+          inset 0 0 0 2px #333;
+        margin: 0 auto;
+      }
+      .phone iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        border-radius: 36px;
+        background: var(--bg);
+      }
+      .steps p {
+        font-size: 19px;
+        padding: 20px 0;
+        border-top: 1px solid #d9d3c9;
+        max-width: 30em;
+      }
+      .steps p b {
+        display: block;
+        font-family: "Big Shoulders Display";
+        font-size: 30px;
+        text-transform: uppercase;
+        font-weight: 800;
+        margin-bottom: 4px;
+      }
+      .why {
+        background: var(--bg);
+        color: var(--ink);
+      }
+      .why .wrap {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 72px;
+        align-items: start;
+      }
+      .why .lead {
+        font-size: 21px;
+      }
+      .calc {
+        background: #fff;
+        border-radius: 6px;
+        padding: 44px;
+        box-shadow: 0 1px 0 #e5e0d6;
+      }
+      .calc .row {
+        display: grid;
+        grid-template-columns: 1fr 150px;
+        gap: 20px;
+        align-items: center;
+        padding: 16px 0;
+        border-bottom: 1px solid #eee7dc;
+      }
+      .calc label {
+        font-size: 16px;
+      }
+      .calc output {
+        font-weight: 600;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .calc input[type="range"] {
+        grid-column: 1/3;
+        width: 100%;
+        accent-color: #95d600;
+      }
+      .res {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+        margin-top: 34px;
+      }
+      .res div {
+        font-size: 15px;
+      }
+      .res .big {
+        display: block;
+        font-size: 56px;
+        margin-top: 6px;
+      }
+      .note {
+        font-size: 14px;
+        color: #6b655c;
+        margin-top: 22px;
+      }
+      .econ .wrap {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 64px;
+        align-items: start;
+      }
+      .build ul {
+        list-style: none;
+        columns: 2;
+        column-gap: 56px;
+        margin-top: 10px;
+      }
+      .build li {
+        break-inside: avoid;
+        padding: 18px 0;
+        border-top: 1px solid #d9d3c9;
+        font-size: 17px;
+      }
+      .build li b {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 2px;
+      }
+      .past {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+        margin-top: 40px;
+      }
+      .past figure img {
+        width: 100%;
+        aspect-ratio: 4/3;
+        object-fit: cover;
+        border-radius: 4px;
+        display: block;
+        background: #ddd;
+      }
+      .past figcaption {
+        font-size: 15px;
+        margin-top: 12px;
+      }
+      .past figcaption b {
+        display: block;
+        font-weight: 600;
+      }
+      footer {
+        background: #141414;
+        color: #eee;
+        padding: 72px 0;
+      }
+      footer .wrap {
+        display: flex;
+        justify-content: space-between;
+        gap: 40px;
+        flex-wrap: wrap;
+      }
+      footer p {
+        max-width: 34em;
+      }
+      footer .big {
+        font-size: 40px;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+      }
+      @media (max-width: 900px) {
+        .hero .wrap,
+        .scan .wrap,
+        .why .wrap,
+        .econ .wrap {
+          grid-template-columns: 1fr;
+        }
+        .build ul {
+          columns: 1;
+        }
+        .past {
+          grid-template-columns: 1fr;
+        }
+        .hint {
+          position: static;
+          margin: 10px 0;
+        }
+        .hero .copy {
+          padding-bottom: 20px;
+        }
+        .phone {
+          width: 300px;
+          height: 620px;
+        }
+        section {
+          padding: 64px 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap">
+        <span><b>DZND</b> for Monster Energy</span
+        ><a href="#scan">See the scan</a>
+      </div>
+    </header>
+    <div class="hero">
+      <div class="wrap">
+        <div class="copy">
+          <p class="label">A concept for Monster Energy</p>
+          <h1>Every Monster can is a screen.</h1>
+          <p class="sub">
+            One scan opens what Monster wants seen tonight. Its own drops and
+            events come first, and when Monster says yes, a partner pays to
+            share the slot.
+          </p>
+          <a class="btn" href="#scan">Scan the can</a
+          ><a class="btn ghost" href="#numbers">Run the numbers</a>
+        </div>
+        <div class="pack">
+          <img src="img/pack.jpg" alt="Monster with a scan code on the pack" />
+          <p class="hint">
+            The code on this mock-up is real. Point your phone at it.
+          </p>
+        </div>
+      </div>
+    </div>
+    <section class="scan" id="scan">
+      <div class="wrap">
+        <div class="phone">
+          <iframe
+            src="scan/"
+            title="What a shopper sees after scanning Monster"
+            loading="lazy"
+          ></iframe>
+        </div>
+        <div class="steps">
+          <p class="label">What happens at the shelf</p>
+          <h2>Pick up. Point. It's Monster.</h2>
+          <p>
+            <b>Pick up a can</b>The code sits on the pack, printed with the rest
+            of the artwork.
+          </p>
+          <p>
+            <b>Point the camera</b>Any phone camera opens it. No app, no code to
+            type.
+          </p>
+          <p>
+            <b>Monster is on screen</b>Whatever you have chosen for that day,
+            that city or that batch. Tap through the phone to try it.
+          </p>
+        </div>
+      </div>
+    </section>
+    <section class="why">
+      <div class="wrap">
+        <div>
+          <p class="label">Why this version</p>
+          <h2>Monster&#x27;s call, can by can</h2>
+        </div>
+        <p class="lead">
+          Monster already prints a partner&#x27;s offer on its cans, with Call
+          of Duty codes under the tab. A scan does the same job without typing a
+          code. Monster runs its own promotions there first and chooses every
+          partner. Another drink never gets the slot.
+        </p>
+      </div>
+    </section>
+    <section class="econ" id="numbers">
+      <div class="wrap">
+        <div>
+          <p class="label">The numbers</p>
+          <h2>Every can, counted.</h2>
+          <p class="lead">
+            FreeWater, a US company, gives water away in cartons that brands pay
+            to print on. Drinks are the most handled product in any shop. Move
+            the inputs to see what a scan on every can is worth.
+          </p>
+        </div>
+        <div class="calc">
+          <div class="row">
+            <label for="cans">Cans sold a month</label
+            ><output id="o_cans"></output
+            ><input
+              type="range"
+              id="cans"
+              min="100000"
+              max="2000000"
+              step="50000"
+              value="500000"
+              data-unit=""
+            />
+          </div>
+          <div class="row">
+            <label for="rate">Share of cans scanned</label
+            ><output id="o_rate"></output
+            ><input
+              type="range"
+              id="rate"
+              min="1"
+              max="15"
+              step="0.5"
+              value="4"
+              data-unit="%"
+            />
+          </div>
+          <div class="row">
+            <label for="price">What a partner pays per scan (₦)</label
+            ><output id="o_price"></output
+            ><input
+              type="range"
+              id="price"
+              min="20"
+              max="400"
+              step="10"
+              value="120"
+              data-unit="₦"
+            />
+          </div>
+          <div class="res">
+            <div>Scans a month<span class="big" id="r1">0</span></div>
+            <div>Partner income a month<span class="big" id="r2">0</span></div>
+          </div>
+          <p class="note">
+            The inputs are examples to move, not forecasts. Monster's own
+            content opens before any partner, and the split of partner income is
+            agreed with you.
+          </p>
+        </div>
+        <script>
+          (() => {
+            const f = (n) => Math.round(n).toLocaleString("en-NG");
+            const g = (id) => +document.getElementById(id).value;
+            function up() {
+              for (const k of ["cans", "rate", "price"]) {
+                const el = document.getElementById(k),
+                  u = el.dataset.unit;
+                document.getElementById("o_" + k).textContent =
+                  u === "%"
+                    ? el.value + "%"
+                    : u === "₦"
+                      ? "₦" + f(el.value)
+                      : f(el.value);
+              }
+              const s = (g("cans") * g("rate")) / 100;
+              document.getElementById("r1").textContent = f(s);
+              document.getElementById("r2").textContent =
+                "₦" + f(s * g("price"));
+            }
+            document
+              .querySelectorAll(".calc input")
+              .forEach((i) => i.addEventListener("input", up));
+            up();
+          })();
+        </script>
+      </div>
+    </section>
+    <section class="build">
+      <div class="wrap">
+        <p class="label">What DZND builds</p>
+        <h2>Code, page, desk, numbers.</h2>
+        <ul>
+          <li>
+            <b>A code on every can</b>A QR panel set into your existing artwork,
+            print-ready for your can maker, one code per batch so every scan is
+            traced to its run.
+          </li>
+          <li>
+            <b>The scan page</b>A fast page in Monster's look that opens in the
+            phone's camera with no app, and changes as often as you want.
+          </li>
+          <li>
+            <b>A content desk</b>Your team swaps what the scan shows, by day,
+            city or batch, without a developer.
+          </li>
+          <li>
+            <b>Live numbers</b>Scans by day, city and batch, and what people
+            tapped, on one dashboard.
+          </li>
+          <li>
+            <b>Partner slots</b>Booking, approval and reporting for paid
+            partners. Monster approves every one, and its own content always
+            opens first.
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section class="pastw">
+      <div class="wrap">
+        <p class="label">Work we have done</p>
+        <h2>Print that opens on a phone.</h2>
+        <div class="past">
+          <figure>
+            <a href="https://dznd.studio/labs/living-pages"
+              ><img
+                src="img/living-pages.jpg"
+                alt="Living Pages"
+                loading="lazy"
+            /></a>
+            <figcaption>
+              <b>Living Pages</b>Printed pages that play film when a phone
+              points at them, used in the Lotus &#x27;26 yearbook and DZN.doc.
+            </figcaption>
+          </figure>
+          <figure>
+            <a href="https://dznd.studio"
+              ><img
+                src="img/kubicle-qr.jpg"
+                alt="Kilo&#x27;s Kubicle table cards"
+                loading="lazy"
+            /></a>
+            <figcaption>
+              <b>Kilo&#x27;s Kubicle table cards</b>QR cards that open the
+              café&#x27;s live menu from the table.
+            </figcaption>
+          </figure>
+          <figure>
+            <a href="https://brightsidecorp.shop"
+              ><img src="img/brightside.jpg" alt="Brightside" loading="lazy"
+            /></a>
+            <figcaption>
+              <b>Brightside</b>Site and brand for a Lagos canned-drink company,
+              with Corp Cam to bring drinkers back.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <footer>
+      <div class="wrap">
+        <div>
+          <p class="big">Let's put it on a can.</p>
+          <p>
+            The designs shown are early concepts, and we'll refine them with you
+            to suit your taste and brand.
+          </p>
+        </div>
+        <div>
+          <p>
+            Ezeugo Philip, Founder, DZND Limited<br /><a
+              href="mailto:red@dznd.studio"
+              >red@dznd.studio</a
+            ><br /><a href="https://dznd.studio">dznd.studio</a>
+          </p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
