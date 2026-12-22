@@ -177,33 +177,6 @@
         top: 39.9%;
         width: 17.4%;
         height: 22.6%;
-        background: var(--navy);
-        container-type: size;
-        padding: 7cqh 8cqw;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        box-shadow: 0 0 0 2px #0d1238;
-      }
-      .newsign svg {
-        height: 46cqh;
-        width: 46cqh;
-      }
-      .newsign span {
-        color: #fff;
-        font-weight: 900;
-        font-size: 19cqw;
-        line-height: 0.9;
-        letter-spacing: 0.01em;
-      }
-      .newsign span b {
-        display: block;
-        font-weight: 600;
-        font-size: 0.42em;
-        color: var(--yellow);
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        margin-top: 0.4em;
       }
       .handle {
         position: absolute;
@@ -964,10 +937,36 @@
           />
           <div class="after">
             <img src="img/uromi.jpg" alt="" width="1000" height="666" />
-            <div class="newsign" aria-hidden="true">
-              <svg viewBox="0 0 200 200"><use href="#stamp-y" /></svg>
-              <span>NIPOST<b>Post Office</b></span>
-            </div>
+            <svg
+              class="newsign"
+              viewBox="0 0 180 150"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <rect width="180" height="150" fill="#1C2463" />
+              <use href="#stamp-y" x="14" y="12" width="74" height="74" />
+              <text
+                x="16"
+                y="118"
+                fill="#fff"
+                font-family="Overpass, sans-serif"
+                font-weight="900"
+                font-size="34"
+              >
+                NIPOST
+              </text>
+              <text
+                x="17"
+                y="138"
+                fill="#F6C318"
+                font-family="Overpass, sans-serif"
+                font-weight="600"
+                font-size="12.5"
+                letter-spacing="1.4"
+              >
+                POST OFFICE
+              </text>
+            </svg>
           </div>
           <div class="handle"></div>
           <input
