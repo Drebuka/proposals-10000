@@ -1,0 +1,2127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GESDA, a concept for the new gesda.global</title>
+    <meta name="robots" content="noindex" />
+    <meta
+      name="description"
+      content="A concept by DZND for the new GESDA website: one home for every programme, built on one design system."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Zilla+Slab:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --plum-900: #22033a;
+        --plum-800: #2d0549;
+        --plum-700: #410866;
+        --plum-500: #6b2fa0;
+        --teal-600: #2f7f8b;
+        --teal-500: #3e909c;
+        --teal-300: #8fd0d2;
+        --mist: #f3f0f7;
+        --paper: #ffffff;
+        --ink: #1c1427;
+        --soft: #5c5268;
+        --line: #e2dbea;
+        --machine: #8e5a8a;
+        --human: #41afd2;
+        --bio: #5fa592;
+        --planet: #f09329;
+        --social: #d6603c;
+        --grad: linear-gradient(90deg, #6b2fa0, #3e909c);
+        --serif: "Zilla Slab", Rockwell, Georgia, serif;
+        --sans: "Public Sans", Arial, system-ui, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          17px/1.6 var(--sans),
+          sans-serif;
+        overflow-x: clip;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      a {
+        color: inherit;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--serif);
+        font-weight: 600;
+        line-height: 1.04;
+        margin: 0;
+        letter-spacing: -0.01em;
+      }
+      :focus-visible {
+        outline: 3px solid var(--teal-300);
+        outline-offset: 3px;
+      }
+      .wrap {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 0 28px;
+      }
+      .skip {
+        position: absolute;
+        left: -9999px;
+      }
+      .skip:focus {
+        left: 12px;
+        top: 12px;
+        z-index: 99;
+        background: #fff;
+        padding: 8px 12px;
+      }
+
+      /* concept bar */
+      .concept {
+        background: var(--plum-900);
+        color: #d9cbe6;
+        font-size: 14px;
+      }
+      .concept .wrap {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        padding-top: 9px;
+        padding-bottom: 9px;
+      }
+      .concept button {
+        font: 600 14px var(--sans);
+        color: #fff;
+        background: none;
+        border: 1px solid #ffffff55;
+        border-radius: 3px;
+        padding: 6px 12px;
+        cursor: pointer;
+        min-height: 36px;
+      }
+      .concept button[aria-pressed="true"] {
+        background: #fff;
+        color: var(--plum-900);
+      }
+
+      /* header */
+      header.site {
+        background: var(--plum-700);
+        color: #fff;
+        position: sticky;
+        top: 0;
+        z-index: 20;
+      }
+      header.site .wrap {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        min-height: 76px;
+      }
+      .brand img {
+        width: 118px;
+        height: auto;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        text-decoration: none;
+      }
+      .brand span {
+        font-size: 13px;
+        line-height: 1.25;
+        border-left: 1px solid #ffffff66;
+        padding-left: 14px;
+        color: #eadff3;
+      }
+      .menu {
+        display: flex;
+        gap: 26px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .menu a {
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 16px;
+        padding: 6px 0;
+        border-bottom: 2px solid transparent;
+      }
+      .menu a:hover {
+        border-color: var(--teal-300);
+      }
+      .tools {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .radar-link {
+        font-weight: 600;
+        font-size: 15px;
+        text-decoration: none;
+        color: var(--teal-300);
+      }
+      .icon-btn {
+        width: 44px;
+        height: 44px;
+        border: 0;
+        border-radius: 50%;
+        background: #ffffff14;
+        color: #fff;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+      }
+      .icon-btn:hover {
+        background: #ffffff2a;
+      }
+      .burger {
+        display: none;
+      }
+
+      /* hero */
+      .hero {
+        position: relative;
+        color: #fff;
+        background: var(--plum-800);
+        overflow: hidden;
+      }
+      .hero > img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 40%;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(
+            100deg,
+            #2d0549f2 0%,
+            #410866d9 38%,
+            #41086655 62%,
+            #3e909c55 100%
+          ),
+          linear-gradient(0deg, #22033acc 0%, transparent 45%);
+      }
+      .hero .wrap {
+        position: relative;
+        z-index: 1;
+        padding-top: 120px;
+        padding-bottom: 56px;
+        min-height: min(86vh, 760px);
+        display: flex;
+        flex-direction: column;
+        justify-content: end;
+      }
+      .hero h1 {
+        font-size: clamp(44px, 6.4vw, 88px);
+        max-width: 11em;
+        font-weight: 600;
+      }
+      .hero p.sub {
+        font-size: clamp(18px, 1.6vw, 21px);
+        max-width: 34em;
+        margin: 22px 0 40px;
+        color: #efe6f6;
+      }
+      .as {
+        border-top: 1px solid #ffffff40;
+        padding-top: 22px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+        gap: 28px;
+      }
+      .as-label {
+        font-family: var(--serif);
+        font-size: 24px;
+      }
+      .as-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 26px;
+        margin-top: 10px;
+      }
+      .as-tabs button {
+        background: none;
+        border: 0;
+        color: #ffffffb3;
+        font: 600 16px var(--sans);
+        padding: 8px 0;
+        border-bottom: 2px solid transparent;
+        cursor: pointer;
+        min-height: 44px;
+      }
+      .as-tabs button[aria-selected="true"] {
+        color: #fff;
+        border-color: var(--teal-300);
+      }
+      .as-links {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .as-links a {
+        display: block;
+        text-decoration: none;
+        padding: 14px 0 0;
+        border-top: 2px solid #fff;
+      }
+      .as-links b {
+        display: block;
+        font-family: var(--serif);
+        font-size: 22px;
+        font-weight: 600;
+        line-height: 1.15;
+      }
+      .as-links span {
+        display: block;
+        font-size: 15px;
+        color: #e4d8ee;
+        margin-top: 6px;
+      }
+
+      /* trends */
+      section {
+        padding: 104px 0;
+      }
+      .head {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 40px;
+        align-items: end;
+        margin-bottom: 48px;
+      }
+      .head h2 {
+        font-size: clamp(36px, 4.4vw, 60px);
+      }
+      .head p {
+        color: var(--soft);
+        margin: 0;
+        max-width: 32em;
+      }
+      .trends {
+        background: var(--mist);
+      }
+      .trend-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 56px;
+        align-items: center;
+      }
+      .wheel {
+        width: min(100%, 520px);
+        margin: 0 auto;
+        aspect-ratio: 1;
+        position: relative;
+      }
+      .wheel svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+      #ring {
+        transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.1, 1);
+        transform-origin: 260px 260px;
+      }
+      .seg {
+        cursor: pointer;
+        transition: opacity 0.3s;
+      }
+      .seg path {
+        transition: stroke-width 0.3s;
+      }
+      .wheel-centre {
+        position: absolute;
+        inset: 28%;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        border-radius: 50%;
+        background: #fff;
+        padding: 18px;
+        box-shadow: 0 20px 60px #41086614;
+      }
+      .wheel-centre b {
+        font-family: var(--serif);
+        font-size: clamp(20px, 2.2vw, 28px);
+        font-weight: 600;
+        line-height: 1.1;
+      }
+      .wheel-centre small {
+        display: block;
+        color: var(--soft);
+        font-size: 13px;
+        margin-top: 8px;
+      }
+      .trend-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        border-top: 2px solid var(--ink);
+      }
+      .trend-list button {
+        width: 100%;
+        text-align: left;
+        background: none;
+        border: 0;
+        border-bottom: 1px solid var(--line);
+        padding: 16px 0;
+        cursor: pointer;
+        font: 600 20px var(--serif);
+        color: var(--ink);
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .trend-list button i {
+        width: 28px;
+        height: 4px;
+        border-radius: 2px;
+        background: var(--c);
+        flex: none;
+        transition: width 0.4s;
+      }
+      .trend-list button[aria-pressed="true"] i {
+        width: 56px;
+      }
+      .topics {
+        margin-top: 26px;
+        min-height: 150px;
+      }
+      .topics p {
+        margin: 0 0 12px;
+        color: var(--soft);
+        font-size: 15px;
+      }
+      .topics ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        columns: 2;
+        column-gap: 28px;
+      }
+      .topics li {
+        padding: 5px 0 5px 14px;
+        border-left: 3px solid var(--c);
+        margin-bottom: 6px;
+        break-inside: avoid;
+        animation: rise 0.5s both;
+      }
+      .topics a {
+        display: inline-block;
+        margin-top: 14px;
+        font-weight: 600;
+        text-decoration-color: var(--c);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 5px;
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+      }
+
+      /* programmes */
+      .prog-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        gap: 56px;
+        align-items: start;
+      }
+      .prog-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        border-top: 2px solid var(--ink);
+      }
+      .prog-list li {
+        border-bottom: 1px solid var(--line);
+      }
+      .prog-list a {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 6px 20px;
+        padding: 22px 0;
+        text-decoration: none;
+      }
+      .prog-list h3 {
+        font-size: clamp(24px, 2.4vw, 32px);
+        transition: color 0.25s;
+      }
+      .prog-list p {
+        grid-column: 1;
+        margin: 0;
+        color: var(--soft);
+        font-size: 16px;
+      }
+      .prog-list .moved {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        align-self: center;
+        font-size: 13px;
+        color: var(--teal-600);
+        font-weight: 600;
+        text-align: right;
+        max-width: 9em;
+        line-height: 1.3;
+      }
+      .prog-list a:hover h3,
+      .prog-list a:focus-visible h3,
+      .prog-list li.on h3 {
+        color: var(--plum-500);
+      }
+      .preview {
+        position: sticky;
+        top: 110px;
+      }
+      .preview figure {
+        margin: 0;
+        position: relative;
+        aspect-ratio: 4/3;
+        overflow: hidden;
+        border-radius: 4px;
+        background: var(--plum-800);
+      }
+      .preview img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transform: scale(1.04);
+        transition:
+          opacity 0.5s,
+          transform 1.2s;
+      }
+      .preview img.on {
+        opacity: 1;
+        transform: none;
+      }
+      .preview figcaption {
+        font-size: 14px;
+        color: var(--soft);
+        margin-top: 12px;
+        min-height: 2.6em;
+      }
+
+      /* feature */
+      .feature {
+        background: var(--plum-700);
+        color: #fff;
+        padding: 0;
+      }
+      .feature .wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 0;
+        padding: 0;
+        max-width: none;
+      }
+      .feature img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        min-height: 420px;
+      }
+      .feature .copy {
+        padding: 80px clamp(28px, 6vw, 96px);
+        background: linear-gradient(135deg, #410866 30%, #2f7f8b 140%);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .feature h2 {
+        font-size: clamp(40px, 4.6vw, 64px);
+      }
+      .feature dl {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 8px 24px;
+        margin: 28px 0 36px;
+        font-size: 17px;
+      }
+      .feature dt {
+        color: #d8c6e8;
+      }
+      .feature dd {
+        margin: 0;
+        font-weight: 600;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--grad);
+        color: #fff;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 16px;
+        padding: 13px 24px;
+        border-radius: 999px;
+        min-height: 48px;
+        border: 0;
+        cursor: pointer;
+        align-self: start;
+      }
+      .btn.light {
+        background: #fff;
+        color: var(--plum-700);
+      }
+
+      /* map */
+      .map-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+        gap: 48px;
+        align-items: center;
+      }
+      #map {
+        width: 100%;
+        aspect-ratio: 1.9;
+        background: var(--mist);
+        border-radius: 4px;
+        overflow: hidden;
+      }
+      #map svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .place {
+        cursor: pointer;
+      }
+      .place circle.pin {
+        transition: r 0.3s;
+      }
+      .places {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        border-top: 2px solid var(--ink);
+      }
+      .places button {
+        width: 100%;
+        text-align: left;
+        background: none;
+        border: 0;
+        border-bottom: 1px solid var(--line);
+        padding: 13px 0;
+        font: 600 18px var(--serif);
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .places button span {
+        display: block;
+        font: 400 15px var(--sans);
+        color: var(--soft);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.35s;
+      }
+      .places button[aria-expanded="true"] span {
+        max-height: 5em;
+        margin-top: 4px;
+      }
+      .places button[aria-expanded="true"] {
+        color: var(--plum-500);
+      }
+
+      /* news */
+      .news {
+        background: var(--mist);
+      }
+      .news-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        gap: 48px;
+      }
+      .lead a {
+        text-decoration: none;
+        display: block;
+      }
+      .lead img {
+        aspect-ratio: 16/10;
+        object-fit: cover;
+        width: 100%;
+        border-radius: 4px;
+      }
+      .lead time,
+      .news-list time {
+        font-size: 14px;
+        color: var(--soft);
+      }
+      .lead h3 {
+        font-size: clamp(26px, 2.6vw, 36px);
+        margin-top: 8px;
+      }
+      .lead p {
+        color: var(--soft);
+        margin: 10px 0 0;
+      }
+      .lead time {
+        display: block;
+        margin-top: 20px;
+      }
+      .news-list {
+        border-top: 2px solid var(--ink);
+      }
+      .news-list article {
+        padding: 20px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .news-list h3 {
+        font-size: 22px;
+        margin-top: 6px;
+        line-height: 1.2;
+      }
+      .news-list a {
+        text-decoration: none;
+      }
+      .news-list a:hover h3 {
+        color: var(--plum-500);
+      }
+
+      /* system */
+      .system-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: 56px;
+        align-items: start;
+      }
+      .swatches {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 2px;
+        margin-bottom: 2px;
+      }
+      .swatches div {
+        height: 104px;
+        padding: 10px;
+        font-size: 13px;
+        display: flex;
+        flex-direction: column;
+        justify-content: end;
+        color: #fff;
+      }
+      .swatches div code {
+        font-size: 12px;
+        opacity: 0.85;
+      }
+      .swatches.trend div {
+        height: 70px;
+      }
+      .swatches.trend {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+      .type {
+        margin-top: 36px;
+        border-top: 2px solid var(--ink);
+      }
+      .type div {
+        display: grid;
+        grid-template-columns: 9em minmax(0, 1fr);
+        gap: 20px;
+        padding: 16px 0;
+        border-bottom: 1px solid var(--line);
+        align-items: baseline;
+      }
+      .type small {
+        color: var(--soft);
+        font-size: 14px;
+      }
+      .carry {
+        margin-top: 36px;
+        color: var(--soft);
+        font-size: 16px;
+      }
+      .carry b {
+        color: var(--ink);
+      }
+      .device-switch {
+        display: flex;
+        gap: 24px;
+        margin-bottom: 18px;
+      }
+      .device-switch button {
+        background: none;
+        border: 0;
+        font: 600 16px var(--sans);
+        color: var(--soft);
+        padding: 6px 0;
+        border-bottom: 2px solid transparent;
+        cursor: pointer;
+        min-height: 44px;
+      }
+      .device-switch button[aria-pressed="true"] {
+        color: var(--ink);
+        border-color: var(--plum-500);
+      }
+      .device {
+        margin: 0 auto;
+        border: 10px solid #1b0f26;
+        border-radius: 30px;
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 30px 70px #22033a2e;
+        transition:
+          width 0.6s cubic-bezier(0.2, 0.7, 0.1, 1),
+          border-radius 0.6s;
+        width: 320px;
+      }
+      .device.desk {
+        width: 100%;
+        border-radius: 12px;
+      }
+      .device .bar {
+        background: var(--plum-700);
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .device .bar img {
+        width: 74px;
+      }
+      .device .bar i {
+        width: 22px;
+        height: 14px;
+        border-top: 2px solid #fff;
+        border-bottom: 2px solid #fff;
+        position: relative;
+      }
+      .device .bar i::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 4px;
+        border-top: 2px solid #fff;
+      }
+      .device .pimg {
+        aspect-ratio: 16/10;
+        object-fit: cover;
+        width: 100%;
+      }
+      .device .pbody {
+        padding: 18px 18px 24px;
+      }
+      .device.desk .pbody {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+        gap: 24px;
+        padding: 26px;
+      }
+      .device h4 {
+        font: 600 26px/1.08 var(--serif);
+        margin: 0 0 10px;
+      }
+      .device p {
+        margin: 0 0 14px;
+        font-size: 15px;
+        color: var(--soft);
+      }
+      .device .meta {
+        font-size: 14px;
+        border-top: 2px solid var(--ink);
+      }
+      .device .meta div {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 9px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .device .meta span {
+        color: var(--soft);
+      }
+
+      /* footer */
+      footer {
+        background: var(--plum-900);
+        color: #d9cbe6;
+        padding: 72px 0 40px;
+        font-size: 15px;
+      }
+      .foot {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) repeat(
+            2,
+            minmax(0, 1fr)
+          ) minmax(0, 1.3fr);
+        gap: 36px;
+      }
+      footer img {
+        width: 120px;
+        margin-bottom: 18px;
+      }
+      footer h5 {
+        font: 600 16px var(--sans);
+        color: #fff;
+        margin: 0 0 12px;
+      }
+      footer ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      footer li {
+        margin-bottom: 8px;
+      }
+      footer a {
+        text-decoration: none;
+      }
+      footer a:hover {
+        color: #fff;
+      }
+      .sub-form {
+        display: flex;
+        gap: 8px;
+        margin-top: 6px;
+      }
+      .sub-form input {
+        flex: 1;
+        border: 1px solid #ffffff44;
+        background: #ffffff10;
+        color: #fff;
+        border-radius: 999px;
+        padding: 0 18px;
+        font: 15px var(--sans);
+        min-height: 46px;
+      }
+      .sub-form input::placeholder {
+        color: #cbb9dc;
+      }
+      .founders {
+        margin-top: 56px;
+        padding-top: 22px;
+        border-top: 1px solid #ffffff22;
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+        font-size: 14px;
+      }
+      .sub-msg {
+        font-size: 14px;
+        color: var(--teal-300);
+        min-height: 1.4em;
+        margin-top: 8px;
+      }
+
+      /* search */
+      dialog#search {
+        border: 0;
+        padding: 0;
+        width: min(760px, 94vw);
+        border-radius: 8px;
+        box-shadow: 0 30px 80px #22033a55;
+      }
+      dialog#search::backdrop {
+        background: #22033acc;
+      }
+      .s-top {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 18px 22px;
+        border-bottom: 1px solid var(--line);
+      }
+      .s-top input {
+        flex: 1;
+        border: 0;
+        font: 500 22px var(--serif);
+        outline: none;
+        color: var(--ink);
+      }
+      .s-top button {
+        background: none;
+        border: 0;
+        font: 600 15px var(--sans);
+        color: var(--soft);
+        cursor: pointer;
+        min-height: 44px;
+      }
+      #results {
+        list-style: none;
+        margin: 0;
+        padding: 6px 0;
+        max-height: 60vh;
+        overflow: auto;
+      }
+      #results a {
+        display: block;
+        padding: 12px 22px;
+        text-decoration: none;
+      }
+      #results a:hover,
+      #results a:focus-visible {
+        background: var(--mist);
+        outline: none;
+      }
+      #results small {
+        display: block;
+        color: var(--teal-600);
+        font-weight: 600;
+        font-size: 13px;
+      }
+      #results b {
+        font: 600 19px var(--serif);
+      }
+      #results .none {
+        padding: 18px 22px;
+        color: var(--soft);
+      }
+
+      /* editor view */
+      body.editor [data-block] {
+        position: relative;
+        outline: 2px dashed var(--teal-500);
+        outline-offset: -6px;
+      }
+      body.editor [data-block]::before {
+        content: attr(data-block);
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        z-index: 30;
+        background: var(--teal-500);
+        color: #fff;
+        font: 600 13px var(--sans);
+        padding: 5px 10px;
+        border-radius: 3px;
+      }
+
+      @media (max-width: 960px) {
+        .menu,
+        .brand span,
+        .radar-link {
+          display: none;
+        }
+        .burger {
+          display: grid;
+        }
+        .as,
+        .head,
+        .trend-grid,
+        .prog-grid,
+        .feature .wrap,
+        .map-grid,
+        .news-grid,
+        .system-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .as-links {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .preview {
+          display: none;
+        }
+        .foot {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
+        section {
+          padding: 72px 0;
+        }
+        .device.desk .pbody {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      @media (max-width: 560px) {
+        .topics ul {
+          columns: 1;
+        }
+        .foot {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .swatches {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="concept">
+      <div class="wrap">
+        <span
+          >Concept by DZND for GESDA-RFP-2026-456. Text and photos from
+          gesda.global.</span
+        >
+        <button type="button" id="editor" aria-pressed="false">
+          Show the page as editors see it
+        </button>
+      </div>
+    </div>
+
+    <header class="site" data-block="Header">
+      <div class="wrap">
+        <a class="brand" href="#top" aria-label="GESDA home">
+          <img
+            src="img/gesda-logo-light.png"
+            alt="GESDA"
+            width="420"
+            height="191"
+          />
+          <span>Geneva Science<br />and Diplomacy Anticipator</span>
+        </a>
+        <nav aria-label="Main">
+          <ul class="menu">
+            <li><a href="#programmes">Programmes</a></li>
+            <li><a href="#trends">Anticipation</a></li>
+            <li><a href="#places">Where we work</a></li>
+            <li><a href="#news">News and events</a></li>
+          </ul>
+        </nav>
+        <div class="tools">
+          <a class="radar-link" href="https://radar.gesda.global/"
+            >Science Breakthrough Radar ↗</a
+          >
+          <button
+            class="icon-btn"
+            type="button"
+            id="openSearch"
+            aria-label="Search the site"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+          </button>
+          <button class="icon-btn burger" type="button" aria-label="Open menu">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              aria-hidden="true"
+            >
+              <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="hero" id="top" data-block="Hero with audience paths">
+        <img
+          src="img/un-flags.jpg"
+          alt="Participants in a GESDA programme on the Allée des Drapeaux at the United Nations in Geneva"
+        />
+        <div class="wrap">
+          <h1>Today's decisions, informed by tomorrow's science.</h1>
+          <p class="sub">
+            An independent foundation in Geneva that brings scientists,
+            diplomats, business and citizens together to anticipate
+            breakthroughs and act on them early.
+          </p>
+          <div class="as">
+            <div>
+              <div class="as-label" id="asl">I come to GESDA as</div>
+              <div
+                class="as-tabs"
+                role="tablist"
+                aria-labelledby="asl"
+                id="asTabs"
+              ></div>
+            </div>
+            <div
+              class="as-links"
+              id="asLinks"
+              role="tabpanel"
+              aria-live="polite"
+            ></div>
+          </div>
+        </div>
+      </div>
+
+      <section class="trends" id="trends" data-block="Radar trends">
+        <div class="wrap">
+          <div class="head">
+            <h2>Five trends on the horizon</h2>
+            <p>
+              The Science Breakthrough Radar looks 5, 10 and 25 years ahead.
+              Choose a trend to see the science it follows.
+            </p>
+          </div>
+          <div class="trend-grid">
+            <div class="wheel">
+              <svg viewBox="0 0 520 520" aria-hidden="true">
+                <g id="ring"></g>
+              </svg>
+              <div class="wheel-centre">
+                <div>
+                  <b id="centreName"></b><small id="centreCount"></small>
+                </div>
+              </div>
+            </div>
+            <div>
+              <ul class="trend-list" id="trendList"></ul>
+              <div class="topics" id="topics" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="programmes" data-block="Programme index">
+        <div class="wrap">
+          <div class="head">
+            <h2>One home for every programme</h2>
+            <p>
+              Anticipatory Leadership, the Public Portal and Compass leave their
+              separate pages and join the rest of GESDA here. The Radar keeps
+              its own address and links straight in.
+            </p>
+          </div>
+          <div class="prog-grid">
+            <ul class="prog-list" id="progList"></ul>
+            <div class="preview" aria-hidden="true">
+              <figure id="progFig"></figure>
+              <figcaption id="progCap"></figcaption>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="feature" data-block="Feature band">
+        <div class="wrap">
+          <img
+            src="img/cern-visit.jpg"
+            alt="Participants of Geneva Science Diplomacy Week on a field visit at CERN"
+          />
+          <div class="copy">
+            <h2>Geneva Science Diplomacy Week</h2>
+            <dl>
+              <dt>Edition</dt>
+              <dd>Sixth</dd>
+              <dt>Dates</dt>
+              <dd>14 to 18 June 2027</dd>
+              <dt>Venues</dt>
+              <dd>UN, CERN, University of Geneva, GCSP, Campus Biotech</dd>
+              <dt>Applications</dt>
+              <dd>Close 11 January 2027</dd>
+            </dl>
+            <a class="btn light" href="#top">Apply now</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="places" data-block="Interactive map">
+        <div class="wrap">
+          <div class="head">
+            <h2>Where GESDA gathers</h2>
+            <p>
+              From Geneva to Osaka, Pretoria and São Paulo. Choose a place to
+              see what happened there.
+            </p>
+          </div>
+          <div class="map-grid">
+            <div
+              id="map"
+              role="img"
+              aria-label="World map of places where GESDA has held programmes and installations"
+            ></div>
+            <ul class="places" id="placeList"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="news" id="news" data-block="News list">
+        <div class="wrap">
+          <div class="head">
+            <h2>News and events</h2>
+            <p>
+              Stories, briefings and summit outcomes, filed once and shown on
+              every programme they belong to.
+            </p>
+          </div>
+          <div class="news-grid">
+            <div class="lead">
+              <a
+                href="https://www.gesda.global/gesda-summit-2026-provides-breathing-space-as-science-outpaces-governance/"
+              >
+                <img
+                  src="img/summit.jpg"
+                  alt="A panel on stage at the GESDA Anticipation Summit 2026 in Geneva"
+                />
+                <time datetime="2026-11-02">2 November 2026</time>
+                <h3>
+                  GESDA Summit 2026 provides breathing space as science outpaces
+                  governance
+                </h3>
+                <p>
+                  AI, synthetic biology, neurotechnology and space governance in
+                  Geneva, and the launch of Compass.
+                </p>
+              </a>
+            </div>
+            <div class="news-list" id="newsList"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="system" data-block="Design system">
+        <div class="wrap">
+          <div class="head">
+            <h2>One design system for every page</h2>
+            <p>
+              Colour, type and components defined once. A programme page, an
+              event and a news story are built from the same parts, on desktop
+              and phone.
+            </p>
+          </div>
+          <div class="system-grid">
+            <div>
+              <div class="swatches" id="core"></div>
+              <div class="swatches trend" id="trendSw"></div>
+              <div class="type">
+                <div>
+                  <small>Headings</small
+                  ><span style="font: 600 30px/1.1 var(--serif)"
+                    >Zilla Slab, in step with the gesda wordmark</span
+                  >
+                </div>
+                <div>
+                  <small>Text and interface</small
+                  ><span style="font-size: 18px"
+                    >Public Sans, plain and clear for long reading and
+                    forms</span
+                  >
+                </div>
+              </div>
+              <p class="carry">
+                <b>Carried forward:</b> the gesda wordmark and orbit mark, the
+                deep purple, the purple to teal gradient on actions, and the
+                Radar's five trend colours, now used across the whole site.
+              </p>
+            </div>
+            <div data-block="Programme page template">
+              <div class="device-switch" role="group" aria-label="Preview size">
+                <button type="button" aria-pressed="true" data-d="phone">
+                  Phone
+                </button>
+                <button type="button" aria-pressed="false" data-d="desk">
+                  Desktop
+                </button>
+              </div>
+              <div class="device" id="device">
+                <div class="bar">
+                  <img src="img/gesda-logo-light.png" alt="GESDA" /><i></i>
+                </div>
+                <img
+                  class="pimg"
+                  src="img/portal-wall.jpg"
+                  alt="Visitors in front of the wall of visions at Expo 2025 Osaka"
+                />
+                <div class="pbody">
+                  <div>
+                    <h4>Geneva Public Portal to Anticipation</h4>
+                    <p>
+                      An AI-powered installation where visitors create their own
+                      visions of the future, at 5, 10 and 25 years.
+                    </p>
+                    <a class="btn" href="#programmes">Visit the Portal</a>
+                  </div>
+                  <div class="meta">
+                    <div><span>Seen in</span><b>Osaka, Hong Kong, Bern</b></div>
+                    <div><span>Next</span><b>Geneva AI Summit 2027</b></div>
+                    <div><span>Partner</span><b>EPFL eM+</b></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer data-block="Footer">
+      <div class="wrap">
+        <div class="foot">
+          <div>
+            <img src="img/gesda-logo-light.png" alt="GESDA" />
+            <div>Campus Biotech<br />Chemin des Mines 9<br />1202 Geneva</div>
+          </div>
+          <div>
+            <h5>About us</h5>
+            <ul>
+              <li><a href="#top">Our mission</a></li>
+              <li><a href="#top">Governance and team</a></li>
+              <li><a href="#top">Founders</a></li>
+              <li><a href="#top">Jobs</a></li>
+            </ul>
+          </div>
+          <div>
+            <h5>What we do</h5>
+            <ul>
+              <li><a href="#programmes">Programmes</a></li>
+              <li><a href="#trends">Anticipation</a></li>
+              <li><a href="#news">News and events</a></li>
+            </ul>
+          </div>
+          <div>
+            <h5>Join our newsletter</h5>
+            <form class="sub-form" id="subForm">
+              <label class="skip" for="em">Email</label>
+              <input id="em" type="email" placeholder="Your email" required />
+              <button class="btn" type="submit">Subscribe</button>
+            </form>
+            <div class="sub-msg" id="subMsg" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="founders">
+          <span
+            >Founded by the Swiss Confederation, the Canton and the City of
+            Geneva</span
+          >
+          <span>Concept by DZND</span>
+        </div>
+      </div>
+    </footer>
+
+    <dialog id="search" aria-label="Search">
+      <div class="s-top">
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <label class="skip" for="q">Search GESDA</label>
+        <input
+          id="q"
+          type="search"
+          placeholder="Search programmes, trends and news"
+          autocomplete="off"
+        />
+        <button type="button" id="closeSearch">Close</button>
+      </div>
+      <ul id="results"></ul>
+    </dialog>
+
+    <script>
+      {
+        const $ = (s) => document.querySelector(s);
+        const el = (tag, props = {}, kids = []) => {
+          const n = Object.assign(document.createElement(tag), props);
+          n.append(...kids);
+          return n;
+        };
+
+        /* audiences */
+        const audiences = [
+          [
+            "a scientist",
+            [
+              [
+                "Science Breakthrough Radar",
+                "Emerging science at 5, 10 and 25 years",
+                "https://radar.gesda.global/",
+              ],
+              ["Science Forum", "Chaired by Michael Hengartner", "#programmes"],
+              ["Anticipation Summit", "The yearly meeting in Geneva", "#news"],
+            ],
+          ],
+          [
+            "a diplomat or policy-maker",
+            [
+              [
+                "Anticipatory Leadership",
+                "Simulation games, weeks and labs",
+                "#programmes",
+              ],
+              [
+                "Science Diplomacy Week",
+                "14 to 18 June 2027 in Geneva",
+                "#programmes",
+              ],
+              [
+                "Compass",
+                "Test projects against possible futures",
+                "#programmes",
+              ],
+            ],
+          ],
+          [
+            "the private sector",
+            [
+              [
+                "Advancement Forum",
+                "Chaired by Patrick Aebischer",
+                "#programmes",
+              ],
+              [
+                "Open Quantum Institute",
+                "Quantum computing for the common good",
+                "#programmes",
+              ],
+              ["Compass", "Assess emerging technology projects", "#programmes"],
+            ],
+          ],
+          [
+            "a citizen",
+            [
+              [
+                "Public Portal to Anticipation",
+                "Create your own vision of the future",
+                "#programmes",
+              ],
+              [
+                "Les Nocturnes de GESDA",
+                "Evenings on the science ahead",
+                "#news",
+              ],
+              ["Citizen Forum", "Chaired by Henrietta Fore", "#programmes"],
+            ],
+          ],
+        ];
+        const tabs = $("#asTabs"),
+          links = $("#asLinks");
+        const showAud = (i) => {
+          [...tabs.children].forEach((b, j) =>
+            b.setAttribute("aria-selected", i === j),
+          );
+          links.replaceChildren(
+            ...audiences[i][1].map(([t, d, h]) =>
+              el("a", { href: h }, [
+                el("b", { textContent: t }),
+                el("span", { textContent: d }),
+              ]),
+            ),
+          );
+        };
+        audiences.forEach(([name], i) => {
+          const b = el("button", {
+            type: "button",
+            role: "tab",
+            textContent: name,
+          });
+          b.addEventListener("click", () => showAud(i));
+          tabs.append(b);
+        });
+        tabs.addEventListener("keydown", (e) => {
+          const bs = [...tabs.children],
+            i = bs.indexOf(document.activeElement);
+          if (i < 0 || !["ArrowRight", "ArrowLeft"].includes(e.key)) return;
+          const n =
+            (i + (e.key === "ArrowRight" ? 1 : -1) + bs.length) % bs.length;
+          bs[n].focus();
+          showAud(n);
+        });
+        showAud(1);
+
+        /* trends */
+        const trends = [
+          [
+            "Designing Machine Realities",
+            "var(--machine)",
+            "#8e5a8a",
+            "designing-machine-realities",
+            [
+              "Artificial Intelligence",
+              "Quantum Computing",
+              "Unconventional Computing",
+              "Robotics and Embodied Intelligence",
+              "Extended Reality",
+              "Digital Security",
+              "Mathematics",
+            ],
+          ],
+          [
+            "Augmenting Human Potential",
+            "var(--human)",
+            "#41afd2",
+            "augmenting-human-potential",
+            [
+              "Future Therapeutics",
+              "Engineering Human Biology",
+              "Healthspan Extension",
+              "Precision Health",
+              "Cognitive Enhancement",
+              "Collective Intelligence",
+              "Augmenting Consciousness",
+            ],
+          ],
+          [
+            "Engineering Biological Systems",
+            "var(--bio)",
+            "#5fa592",
+            "engineering-biological-systems",
+            [
+              "Synthetic Biology",
+              "Cell and Gene Engineering",
+              "Quantum Effects in Biology",
+              "Pathogen Biology",
+              "Fungal Biology",
+              "Science of the Origins of Life",
+            ],
+          ],
+          [
+            "Charting Planetary Frontiers",
+            "var(--planet)",
+            "#f09329",
+            "charting-planetary-frontiers",
+            [
+              "Ecology",
+              "Ocean Science",
+              "Food Systems Engineering",
+              "Orbital Environment",
+              "Energy Systems",
+            ],
+          ],
+          [
+            "Exploring Social Worlds",
+            "var(--social)",
+            "#d6603c",
+            "exploring-social-worlds",
+            [
+              "Science-based Diplomacy",
+              "AI for Science",
+              "Economics",
+              "Language and Communication",
+              "Behavioural Science of Groups",
+              "Futures Research",
+              "Archaeology",
+            ],
+          ],
+        ];
+        const ring = $("#ring"),
+          NS = "http://www.w3.org/2000/svg";
+        const C = 260,
+          R = 220,
+          gap = 3;
+        const arc = (a0, a1, r) => {
+          const p = (a) => [
+            C + r * Math.cos(((a - 90) * Math.PI) / 180),
+            C + r * Math.sin(((a - 90) * Math.PI) / 180),
+          ];
+          const [x0, y0] = p(a0),
+            [x1, y1] = p(a1);
+          return `M${x0} ${y0} A${r} ${r} 0 0 1 ${x1} ${y1}`;
+        };
+        let pick = 0,
+          turn = 0;
+        trends.forEach((t, i) => {
+          const a0 = i * 72 + gap,
+            a1 = (i + 1) * 72 - gap;
+          const g = document.createElementNS(NS, "g");
+          g.setAttribute("class", "seg");
+          g.dataset.i = i;
+          const hit = document.createElementNS(NS, "path");
+          hit.setAttribute("d", arc(a0, a1, R));
+          hit.setAttribute("stroke", "transparent");
+          hit.setAttribute("stroke-width", "60");
+          hit.setAttribute("fill", "none");
+          const p = document.createElementNS(NS, "path");
+          p.setAttribute("d", arc(a0, a1, R));
+          p.setAttribute("stroke", t[2]);
+          p.setAttribute("stroke-linecap", "round");
+          p.setAttribute("fill", "none");
+          const inner = document.createElementNS(NS, "path");
+          inner.setAttribute("d", arc(a0 + 6, a1 - 6, R - 40));
+          inner.setAttribute("stroke", t[2]);
+          inner.setAttribute("stroke-opacity", ".35");
+          inner.setAttribute("stroke-width", "2");
+          inner.setAttribute("fill", "none");
+          g.append(hit, p, inner);
+          t[4].forEach((_, k) => {
+            const a =
+              a0 + 8 + ((a1 - a0 - 16) * k) / Math.max(1, t[4].length - 1);
+            const rr = R - 40 - ((k * 23) % 3) * 30;
+            const x = C + rr * Math.cos(((a - 90) * Math.PI) / 180),
+              y = C + rr * Math.sin(((a - 90) * Math.PI) / 180);
+            const c = document.createElementNS(NS, "circle");
+            c.setAttribute("cx", x);
+            c.setAttribute("cy", y);
+            c.setAttribute("r", 6);
+            c.setAttribute("fill", t[2]);
+            c.setAttribute("class", "node");
+            g.append(c);
+          });
+          g.addEventListener("click", () => pickTrend(i));
+          ring.append(g);
+        });
+        const orbit = document.createElementNS(NS, "circle");
+        orbit.setAttribute("cx", C);
+        orbit.setAttribute("cy", C);
+        orbit.setAttribute("r", R + 26);
+        orbit.setAttribute("fill", "none");
+        orbit.setAttribute("stroke", "#41086622");
+        orbit.setAttribute("stroke-dasharray", "60 14 6 14");
+        ring.prepend(orbit);
+
+        const list = $("#trendList");
+        trends.forEach((t, i) => {
+          const b = el("button", { type: "button" }, [el("i"), t[0]]);
+          b.style.setProperty("--c", t[1]);
+          b.addEventListener("click", () => pickTrend(i));
+          list.append(el("li", {}, [b]));
+        });
+        const pickTrend = (i) => {
+          const target = -(i * 72 + 36);
+          let d = target - (turn % 360);
+          if (d > 180) d -= 360;
+          if (d < -180) d += 360;
+          turn += d;
+          ring.style.transform = `rotate(${turn}deg)`;
+          pick = i;
+          [...ring.querySelectorAll(".seg")].forEach((g) => {
+            const on = +g.dataset.i === i;
+            g.style.opacity = on ? 1 : 0.38;
+            g.children[1].setAttribute("stroke-width", on ? 22 : 14);
+          });
+          [...list.querySelectorAll("button")].forEach((b, j) =>
+            b.setAttribute("aria-pressed", i === j),
+          );
+          const t = trends[i];
+          $("#centreName").textContent = t[0];
+          $("#centreCount").textContent = `${t[4].length} fields followed`;
+          const box = $("#topics");
+          box.style.setProperty("--c", t[1]);
+          box.replaceChildren(
+            el("p", { textContent: "Fields the Radar follows in this trend" }),
+            el(
+              "ul",
+              {},
+              t[4].map((n, k) => {
+                const li = el("li", { textContent: n });
+                li.style.animationDelay = k * 45 + "ms";
+                return li;
+              }),
+            ),
+            el("a", {
+              href: `https://radar.gesda.global/trends/${t[3]}`,
+              textContent: "Open this trend in the Radar ↗",
+            }),
+          );
+        };
+        pickTrend(0);
+
+        /* programmes */
+        const progs = [
+          [
+            "Anticipatory Leadership",
+            "Simulation games, weeks and labs that prepare leaders to act before the science is settled.",
+            "img/sdw-graduates.jpg",
+            "Participants close a week with their certificates.",
+            true,
+          ],
+          [
+            "Geneva Public Portal to Anticipation",
+            "An AI-powered installation where visitors create their own visions of the future.",
+            "img/portal-wall.jpg",
+            "The wall of visions at Expo 2025 Osaka.",
+            true,
+          ],
+          [
+            "Compass",
+            "Stress-tests emerging technology projects against possible futures, starting with brain-computer interfaces.",
+            "img/summit.jpg",
+            "Compass was launched at the 2026 Anticipation Summit.",
+            true,
+          ],
+          [
+            "Open Quantum Institute",
+            "Quantum computing put to work for the common good, hosted at CERN.",
+            "img/oqi-team.jpg",
+            "The Open Quantum Institute team.",
+            false,
+          ],
+          [
+            "Anticipation Summit",
+            "The yearly meeting in Geneva where foresight turns into action.",
+            "img/summit.jpg",
+            "A panel at the 2026 Anticipation Summit.",
+            false,
+          ],
+          [
+            "Geneva Science Diplomacy Week",
+            "Five days at the UN, CERN, the University of Geneva, GCSP and Campus Biotech.",
+            "img/cern-visit.jpg",
+            "Participants on a field visit at CERN.",
+            false,
+          ],
+        ];
+        const fig = $("#progFig"),
+          cap = $("#progCap"),
+          pl = $("#progList");
+        const imgs = {};
+        progs.forEach(([, , src]) => {
+          if (!imgs[src]) {
+            imgs[src] = el("img", { src, alt: "", loading: "lazy" });
+            fig.append(imgs[src]);
+          }
+        });
+        const showProg = (i) => {
+          Object.values(imgs).forEach((im) => im.classList.remove("on"));
+          imgs[progs[i][2]].classList.add("on");
+          cap.textContent = progs[i][3];
+          [...pl.children].forEach((li, j) =>
+            li.classList.toggle("on", i === j),
+          );
+        };
+        progs.forEach(([n, d, , , moved], i) => {
+          const kids = [
+            el("h3", { textContent: n }),
+            el("p", { textContent: d }),
+          ];
+          if (moved)
+            kids.push(
+              el("span", {
+                className: "moved",
+                textContent: "Moves in from its own page",
+              }),
+            );
+          const a = el("a", { href: "#programmes" }, kids);
+          a.addEventListener("mouseenter", () => showProg(i));
+          a.addEventListener("focus", () => showProg(i));
+          pl.append(el("li", {}, [a]));
+        });
+        showProg(0);
+
+        /* news */
+        const news = [
+          [
+            "2026-10-30",
+            "30 October 2026",
+            "How can we manage the ethical implications of AI on the battlefield?",
+            "https://www.gesda.global/how-can-we-manage-the-ethical-implications-of-ai-on-the-battlefield/",
+          ],
+          [
+            "2026-10-30",
+            "30 October 2026",
+            "Quantum in focus as GESDA briefs OSCE states on science anticipation",
+            "https://www.gesda.global/quantum-in-focus-as-gesda-briefs-osce-states-on-science-anticipation/",
+          ],
+          [
+            "2026-10-28",
+            "28 October 2026",
+            "The Geneva Public Portal to Anticipation lets citizens create their own visions of the future",
+            "https://www.gesda.global/the-geneva-public-portal-to-anticipation-lets-citizens-create-their-own-visions-of-the-future/",
+          ],
+          [
+            "2026-10",
+            "October 2026",
+            "Les Nocturnes de GESDA explore the implications of human longevity",
+            "https://www.gesda.global/at-les-nocturnes-de-gesda-citizens-explore-the-implications-of-a-world-where-we-live-to-150-2/",
+          ],
+        ];
+        $("#newsList").replaceChildren(
+          ...news.map(([iso, d, h, u]) =>
+            el("article", {}, [
+              el("a", { href: u }, [
+                el("time", { dateTime: iso, textContent: d }),
+                el("h3", { textContent: h }),
+              ]),
+            ]),
+          ),
+        );
+
+        /* map */
+        const places = [
+          [
+            "Geneva",
+            46.2044,
+            6.1432,
+            "Home of GESDA at Campus Biotech, the Anticipation Summit and Science Diplomacy Week.",
+          ],
+          [
+            "Bern",
+            46.948,
+            7.4474,
+            "The Public Portal at the Swiss Federal Palace, autumn 2026.",
+          ],
+          ["Osaka", 34.6937, 135.5023, "The Public Portal at Expo 2025."],
+          [
+            "Hong Kong",
+            22.3193,
+            114.1694,
+            "The Public Portal after Expo 2025.",
+          ],
+          [
+            "Pretoria",
+            -25.7479,
+            28.2293,
+            "Anticipatory Leadership Week, 2025.",
+          ],
+          [
+            "Madrid",
+            40.4168,
+            -3.7038,
+            "Anticipatory Leadership Week at the Presidencia del Gobierno.",
+          ],
+          [
+            "Costa Rica",
+            9.98,
+            -84.25,
+            "Anticipatory Leadership Week at INCAE Business School.",
+          ],
+          [
+            "São Paulo",
+            -23.5505,
+            -46.6333,
+            "A plenary at the Institute of Advanced Studies, University of São Paulo, 2026.",
+          ],
+        ];
+        const placeList = $("#placeList");
+        let pins = [];
+        const showPlace = (i) => {
+          [...placeList.querySelectorAll("button")].forEach((b, j) =>
+            b.setAttribute("aria-expanded", i === j),
+          );
+          pins.forEach((p, j) => {
+            p.setAttribute("r", i === j ? 11 : 6);
+            p.setAttribute("fill", i === j ? "#6b2fa0" : "#3e909c");
+          });
+        };
+        places.forEach(([n, , , d], i) => {
+          const b = el("button", { type: "button" }, [
+            n,
+            el("span", { textContent: d }),
+          ]);
+          b.setAttribute("aria-expanded", "false");
+          b.addEventListener("click", () => showPlace(i));
+          placeList.append(el("li", {}, [b]));
+        });
+        (async () => {
+          try {
+            const [{ geoEqualEarth, geoPath, geoGraticule10 }, { feature }] =
+              await Promise.all([
+                import("https://cdn.jsdelivr.net/npm/d3-geo@3/+esm"),
+                import("https://cdn.jsdelivr.net/npm/topojson-client@3/+esm"),
+              ]);
+            const topo = await (
+              await fetch(
+                "https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json",
+              )
+            ).json();
+            const land = feature(topo, topo.objects.land);
+            const W = 960,
+              H = 505;
+            const proj = geoEqualEarth().fitExtent(
+              [
+                [10, 10],
+                [W - 10, H - 10],
+              ],
+              { type: "Sphere" },
+            );
+            const path = geoPath(proj);
+            const svg = document.createElementNS(NS, "svg");
+            svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+            const mk = (d, fill, stroke, sw) => {
+              const p = document.createElementNS(NS, "path");
+              p.setAttribute("d", d);
+              p.setAttribute("fill", fill);
+              if (stroke) {
+                p.setAttribute("stroke", stroke);
+                p.setAttribute("stroke-width", sw);
+              }
+              return p;
+            };
+            svg.append(
+              mk(path(geoGraticule10()), "none", "#41086614", 1),
+              mk(path(land), "#ddd2e8", "#ffffff", 0.6),
+            );
+            const [gx, gy] = proj([6.1432, 46.2044]);
+            places.forEach(([, la, lo], i) => {
+              const [x, y] = proj([lo, la]);
+              if (i) {
+                const l = document.createElementNS(NS, "path");
+                const mx = (gx + x) / 2,
+                  my = Math.min(gy, y) - Math.abs(gx - x) * 0.18 - 20;
+                l.setAttribute("d", `M${gx} ${gy} Q${mx} ${my} ${x} ${y}`);
+                l.setAttribute("fill", "none");
+                l.setAttribute("stroke", "#6b2fa055");
+                l.setAttribute("stroke-width", 1.4);
+                svg.append(l);
+              }
+            });
+            pins = places.map(([n, la, lo], i) => {
+              const [x, y] = proj([lo, la]);
+              const g = document.createElementNS(NS, "g");
+              g.setAttribute("class", "place");
+              const c = document.createElementNS(NS, "circle");
+              c.setAttribute("cx", x);
+              c.setAttribute("cy", y);
+              c.setAttribute("r", 6);
+              c.setAttribute("fill", "#3e909c");
+              c.setAttribute("stroke", "#fff");
+              c.setAttribute("stroke-width", 2);
+              c.setAttribute("class", "pin");
+              const t = document.createElementNS(NS, "title");
+              t.textContent = n;
+              g.append(c, t);
+              g.addEventListener("click", () => showPlace(i));
+              svg.append(g);
+              return c;
+            });
+            $("#map").append(svg);
+          } catch (e) {
+            $("#map").style.display = "none";
+          }
+          showPlace(0);
+        })();
+
+        /* design system */
+        const core = [
+          ["Plum 700", "#410866"],
+          ["Plum 900", "#22033a"],
+          ["Teal 500", "#3e909c"],
+          ["Action", "linear-gradient(90deg,#6b2fa0,#3e909c)"],
+        ];
+        $("#core").replaceChildren(
+          ...core.map(([n, c]) => {
+            const d = el("div", {}, [
+              n,
+              el("code", { textContent: c.startsWith("#") ? c : "gradient" }),
+            ]);
+            d.style.background = c;
+            return d;
+          }),
+        );
+        $("#trendSw").replaceChildren(
+          ...trends.map((t) => {
+            const d = el("div", { textContent: t[0].split(" ")[0] });
+            d.style.background = t[2];
+            return d;
+          }),
+        );
+        const dev = $("#device");
+        document.querySelectorAll(".device-switch button").forEach((b) =>
+          b.addEventListener("click", () => {
+            document
+              .querySelectorAll(".device-switch button")
+              .forEach((x) => x.setAttribute("aria-pressed", x === b));
+            dev.classList.toggle("desk", b.dataset.d === "desk");
+          }),
+        );
+
+        /* search */
+        const index = [
+          ...progs.map((p) => ["Programme", p[0], p[1], "#programmes"]),
+          ...trends.map((t) => [
+            "Radar trend",
+            t[0],
+            t[4].join(", "),
+            "#trends",
+          ]),
+          ...news.map((n) => ["News", n[2], "", n[3]]),
+          [
+            "Event",
+            "Geneva Science Diplomacy Week 2027",
+            "14 to 18 June 2027",
+            "#programmes",
+          ],
+        ];
+        const dlg = $("#search"),
+          q = $("#q"),
+          res = $("#results");
+        const run = () => {
+          const s = q.value.trim().toLowerCase();
+          const hits = s
+            ? index.filter((r) => (r[1] + " " + r[2]).toLowerCase().includes(s))
+            : index.slice(0, 6);
+          res.replaceChildren(
+            ...(hits.length
+              ? hits
+                  .slice(0, 8)
+                  .map(([k, t, , h]) =>
+                    el("li", {}, [
+                      el("a", { href: h }, [
+                        el("small", { textContent: k }),
+                        el("b", { textContent: t }),
+                      ]),
+                    ]),
+                  )
+              : [
+                  el("li", {
+                    className: "none",
+                    textContent:
+                      "Nothing found. Try quantum, Portal or diplomacy.",
+                  }),
+                ]),
+          );
+        };
+        $("#openSearch").addEventListener("click", () => {
+          dlg.showModal();
+          q.value = "";
+          run();
+          q.focus();
+        });
+        $("#closeSearch").addEventListener("click", () => dlg.close());
+        res.addEventListener("click", (e) => {
+          if (e.target.closest("a")) dlg.close();
+        });
+        q.addEventListener("input", run);
+
+        /* editor view */
+        const ed = $("#editor");
+        ed.addEventListener("click", () => {
+          const on = document.body.classList.toggle("editor");
+          ed.setAttribute("aria-pressed", on);
+          ed.textContent = on
+            ? "Show the page as visitors see it"
+            : "Show the page as editors see it";
+        });
+
+        $("#subForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          $("#subMsg").textContent =
+            "In the live site this joins the GESDA newsletter.";
+        });
+      }
+    </script>
+  </body>
+</html>
