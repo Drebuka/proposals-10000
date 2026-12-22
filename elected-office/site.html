@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-NG">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <title>{name}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="site.css" />
+  </head>
+  <body>
+    <header class="bar">
+      <a class="who" href="#top">
+        <span class="m" data-mark></span>
+        <span>
+          <strong><span data-o="title"></span> <span data-o="name"></span></strong>
+          <small data-o="seat"></small>
+        </span>
+      </a>
+      <nav aria-label="Main">
+        <a href="#projects">Projects</a>
+        <a href="#tour">Thank-you tour</a>
+        <a href="#write">Write to the office</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" data-photo="hero">
+        <div class="hero-in">
+          <p class="role" data-o="role"></p>
+          <h1 data-o="name"></h1>
+          <p class="promise" data-o="promise"></p>
+        </div>
+      </section>
+
+      <section class="wrap" id="projects">
+        <div class="head">
+          <h2>Where the money is going</h2>
+          <div class="filters">
+            <label
+              >Town
+              <select id="f-town"></select
+            ></label>
+            <label
+              >Stage
+              <select id="f-stage"></select
+            ></label>
+          </div>
+        </div>
+        <ol class="projects" id="list"></ol>
+        <p class="empty" id="empty" hidden>Nothing matches yet.</p>
+      </section>
+
+      <section class="tour" id="tour">
+        <div class="wrap">
+          <h2>Thank-you tour</h2>
+          <p class="lede">Every town that voted, visited in person before the work starts.</p>
+          <ol class="stops" id="stops"></ol>
+        </div>
+      </section>
+
+      <section class="wrap office" id="write">
+        <div>
+          <h2>Write to the office</h2>
+          <p class="lede">Every letter is read and answered by the constituency office.</p>
+          <dl>
+            <dt>Constituency office</dt>
+            <dd data-o="office.address"></dd>
+            <dt>Open</dt>
+            <dd data-o="office.hours"></dd>
+          </dl>
+        </div>
+        <form id="form">
+          <label>Your name <input name="name" required autocomplete="name" /></label>
+          <label
+            >Your town
+            <select name="town" id="f-town2" required></select
+          ></label>
+          <label>Message <textarea name="msg" rows="5" required></textarea></label>
+          <button type="submit">Send to the office</button>
+          <p class="sent" id="sent" role="status" hidden>This is a sample site, so nothing was sent.</p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="foot wrap">
+      <span><span data-o="chamber"></span>, <span data-o="assembly"></span></span>
+      <span>Sample office for demonstration. Site by <a href="https://dznd.studio">DZND</a>.</span>
+    </footer>
+
+    <script src="office.js"></script>
+    <script src="apply.js"></script>
+    <script src="site.js"></script>
+  </body>
+</html>

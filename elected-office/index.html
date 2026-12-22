@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en-NG">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <title>{name}: the first hundred days</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="kit.css" />
+  </head>
+  <body>
+    <header class="cover">
+      <div class="cover-mark" data-mark="var(--paper)"></div>
+      <div>
+        <p class="kicker">Office of the <span data-o="title"></span></p>
+        <h1><span data-o="name"></span></h1>
+        <p class="sub">
+          Identity, website, thank-you tour and swearing-in book for the first hundred days of
+          <span data-o="place"></span>.
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <section class="block" id="mark">
+        <h2>The mark</h2>
+        <p class="why">
+          An arch, the door of the office. Open to the people who walk through it, built to outlast one term.
+        </p>
+        <div class="marks">
+          <figure class="tile paper"><div class="big" data-mark></div></figure>
+          <figure class="tile ink"><div class="big" data-mark="var(--paper)"></div></figure>
+        </div>
+        <div class="lockups">
+          <figure class="tile paper lock-h">
+            <div class="m" data-mark></div>
+            <div>
+              <b><span data-o="title"></span> <span data-o="name"></span></b>
+              <small data-o="seat"></small>
+            </div>
+          </figure>
+          <figure class="tile paper lock-v">
+            <div class="m" data-mark></div>
+            <b data-o="name"></b>
+            <small data-o="role"></small>
+          </figure>
+          <figure class="tile accent lock-h">
+            <div class="m" data-mark="var(--ink)"></div>
+            <div>
+              <b>Office of the <span data-o="title"></span></b>
+              <small data-o="place"></small>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <section class="block" id="colour">
+        <h2>Colour and type</h2>
+        <div class="swatches">
+          <div class="sw" style="background: var(--ink); color: var(--paper)">
+            <b>Ink</b><span>Authority without a party colour.</span><code data-o="colours.ink"></code>
+          </div>
+          <div class="sw" style="background: var(--paper)">
+            <b>Paper</b><span>The public record.</span><code data-o="colours.paper"></code>
+          </div>
+          <div class="sw" style="background: var(--accent)">
+            <b>Brass</b><span>The mace and the seal.</span><code data-o="colours.accent"></code>
+          </div>
+        </div>
+        <div class="type">
+          <div>
+            <p class="spec-serif">Aa</p>
+            <p>
+              <b>Libre Caslon.</b> The face of founding documents. It gives every word the weight of an oath.
+            </p>
+          </div>
+          <div>
+            <p class="spec-sans">Aa</p>
+            <p>
+              <b>Public Sans.</b> Built for public services. Plain facts that anyone can read on any phone.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block split" id="letterhead">
+        <div>
+          <h2>Letterhead</h2>
+          <p class="why">The first letter to constituents sets the tone for four years.</p>
+        </div>
+        <div class="sheet">
+          <div class="sheet-head">
+            <div class="m" data-mark></div>
+            <div>
+              <b><span data-o="title"></span> <span data-o="name"></span></b>
+              <small data-o="chamber"></small>
+            </div>
+          </div>
+          <div class="sheet-body">
+            <p class="date">20 January 2027</p>
+            <p>Dear neighbours,</p>
+            <p>
+              Thank you for the trust you placed in me on <span data-o="elected"></span>. In the coming weeks
+              I will visit every town in <span data-o="place"></span> to listen before the work begins.
+            </p>
+            <p>
+              Every project this office takes on will be tracked in public, from approval to the day it opens.
+            </p>
+            <p class="close">Yours in service,</p>
+            <p class="sig" data-o="name"></p>
+            <p class="small" data-o="role"></p>
+          </div>
+          <div class="sheet-foot">
+            <span>Constituency office, <span data-o="office.address"></span></span>
+            <span data-o="assembly"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="social">
+        <h2>Social</h2>
+        <div class="social">
+          <div class="banner" data-photo="hero">
+            <div class="avatar big-av"><div data-mark="var(--paper)"></div></div>
+          </div>
+          <div class="profile">
+            <b><span data-o="title"></span> <span data-o="name"></span></b>
+            <span data-o="role"></span>
+            <p data-o="promise"></p>
+          </div>
+          <div class="avs">
+            <div class="avatar"><div data-mark="var(--paper)"></div></div>
+            <div class="avatar sm"><div data-mark="var(--paper)"></div></div>
+            <div class="avatar xs"><div data-mark="var(--paper)"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" id="site">
+        <div class="site-head">
+          <div>
+            <h2>Constituency website</h2>
+            <p class="why">Every project, its budget and its stage, open to anyone with a phone.</p>
+          </div>
+          <a class="go" href="site.html">Open the website</a>
+        </div>
+        <a class="frame" href="site.html" aria-label="Open the constituency website">
+          <iframe src="site.html" title="Constituency website preview" loading="lazy" tabindex="-1"></iframe>
+        </a>
+      </section>
+
+      <section class="block" id="tour">
+        <h2>Thank-you tour</h2>
+        <p class="why">Merch people keep after the tour has moved on to the next town.</p>
+        <div class="merch">
+          <figure class="tee">
+            <img data-photo="tee" alt="Thank-you tour T-shirt" />
+            <div class="print">
+              <div class="pm" data-mark="var(--paper)"></div>
+              <b>Thank you</b>
+              <span data-o="place"></span>
+            </div>
+          </figure>
+          <figure class="poster">
+            <div class="poster-top">
+              <div class="pm" data-mark="var(--paper)"></div>
+              <span>Thank-you tour</span>
+            </div>
+            <h3>Thank you,<br /><span data-o="place"></span>.</h3>
+            <div class="poster-photo" data-photo="people"></div>
+            <ol id="poster-stops"></ol>
+            <p class="poster-foot"><span data-o="title"></span> <span data-o="name"></span></p>
+          </figure>
+        </div>
+      </section>
+
+      <section class="block" id="book">
+        <div class="site-head">
+          <div>
+            <h2>Swearing-in book</h2>
+            <p class="why">
+              Cloth bound, foil stamped and made to be kept, from the studio behind the ABUAD medical
+              yearbooks.
+            </p>
+          </div>
+          <button class="go" id="open-book" type="button" aria-pressed="false">Open the book</button>
+        </div>
+        <div class="stage">
+          <div class="book" id="book-el">
+            <div class="right-page">
+              <div class="ribbon"></div>
+              <p class="folio-top" data-o="assembly"></p>
+              <h3>The day we took the oath</h3>
+              <p>
+                <span data-o="swornIn"></span>. The doors of the chamber open, and the people of
+                <span data-o="place"></span> take their seat.
+              </p>
+              <p class="dedication">For everyone who queued in the sun to vote.</p>
+              <p class="folio">3</p>
+            </div>
+            <div class="leaf">
+              <div class="face front">
+                <div class="foil" data-mark="var(--accent)"></div>
+                <p class="cv-title">Sworn In</p>
+                <p class="cv-name"><span data-o="title"></span> <span data-o="name"></span></p>
+                <p class="cv-date" data-o="swornIn"></p>
+              </div>
+              <div class="face back" data-photo="hero">
+                <p class="caption">The National Assembly, Abuja</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>
+        The designs shown are early concepts, and we'll refine them with you to suit your taste and brand.
+      </p>
+      <p>
+        Sample office for demonstration. Designed by <a href="https://dznd.studio">DZND</a>. Photos from
+        Wikimedia Commons.
+      </p>
+    </footer>
+
+    <script src="office.js"></script>
+    <script src="apply.js"></script>
+    <script>
+      (function () {
+        const O = window.OFFICE;
+        const ol = document.getElementById("poster-stops");
+        O.tour.forEach(([d, t]) => {
+          const li = document.createElement("li");
+          const b = document.createElement("b");
+          b.textContent = d;
+          li.append(b, document.createTextNode(t));
+          ol.append(li);
+        });
+        const book = document.getElementById("book-el");
+        const btn = document.getElementById("open-book");
+        const toggle = () => {
+          const open = book.classList.toggle("open");
+          btn.textContent = open ? "Close the book" : "Open the book";
+          btn.setAttribute("aria-pressed", String(open));
+        };
+        btn.addEventListener("click", toggle);
+        const frame = document.querySelector(".frame");
+        const fit = () => frame.style.setProperty("--s", frame.clientWidth / 1440);
+        fit();
+        addEventListener("resize", fit);
+        book.addEventListener("click", toggle);
+      })();
+    </script>
+  </body>
+</html>
