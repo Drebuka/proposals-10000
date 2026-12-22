@@ -1,0 +1,1444 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dear NIPOST. A tribute concept by DZND</title>
+    <meta
+      name="description"
+      content="An unofficial tribute concept by DZND: the NIPOST dove, yellow and stamp, redrawn with love. Not commissioned by or affiliated with the Nigerian Postal Service."
+    />
+    <meta name="robots" content="noindex" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&family=Overpass+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --yellow: #f6c318;
+        --navy: #1c2463;
+        --paper: #f3eee3;
+        --ink: #14183f;
+        --green: #7fa98c;
+        --clay: #8c5a4b;
+        --sans: "Overpass", system-ui, sans-serif;
+        --mono: "Overpass Mono", ui-monospace, monospace;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 18px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      a {
+        color: inherit;
+      }
+      .wrap {
+        width: min(1180px, 100% - 48px);
+        margin-inline: auto;
+      }
+
+      /* notice */
+      .notice {
+        background: var(--navy);
+        color: #fff;
+        font-size: 13px;
+        letter-spacing: 0.02em;
+        padding: 10px 0;
+        text-align: center;
+      }
+      .notice strong {
+        color: var(--yellow);
+        font-weight: 600;
+      }
+
+      /* hero */
+      .hero {
+        padding: 72px 0 96px;
+      }
+      .hero .wrap {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 56px;
+        align-items: center;
+      }
+      .hero h1 {
+        font-weight: 900;
+        font-size: clamp(64px, 10vw, 148px);
+        line-height: 0.88;
+        letter-spacing: -0.03em;
+        color: var(--navy);
+      }
+      .hero p {
+        margin-top: 28px;
+        font-size: clamp(19px, 1.8vw, 24px);
+        max-width: 30ch;
+      }
+      .hero-mark {
+        justify-self: center;
+        width: min(440px, 80vw);
+      }
+      .hero-mark svg {
+        width: 100%;
+        height: auto;
+        overflow: visible;
+      }
+      .wing {
+        transform-box: view-box;
+        transform-origin: 100px 120px;
+        animation: flap 2.6s cubic-bezier(0.4, 0, 0.2, 1) 0.4s both;
+      }
+      @keyframes flap {
+        0% {
+          transform: rotate(26deg) scaleY(0.2);
+          opacity: 0;
+        }
+        45% {
+          opacity: 1;
+        }
+        60% {
+          transform: rotate(-6deg);
+        }
+        100% {
+          transform: rotate(0);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .wing {
+          animation: none;
+        }
+      }
+
+      /* shared section heads */
+      section {
+        padding: 96px 0;
+      }
+      .label {
+        font-family: var(--mono);
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--navy);
+        opacity: 0.7;
+        margin-bottom: 18px;
+      }
+      h2 {
+        font-weight: 900;
+        font-size: clamp(36px, 5vw, 64px);
+        line-height: 0.95;
+        letter-spacing: -0.02em;
+        color: var(--navy);
+        max-width: 16ch;
+      }
+      .lede {
+        margin-top: 20px;
+        max-width: 46ch;
+        font-size: 20px;
+      }
+
+      /* kept: photo with slider */
+      .kept {
+        background: var(--navy);
+        color: #fff;
+      }
+      .kept h2,
+      .kept .label {
+        color: #fff;
+      }
+      .kept .label {
+        opacity: 0.6;
+      }
+      .compare {
+        position: relative;
+        margin-top: 48px;
+        aspect-ratio: 1000/666;
+        overflow: hidden;
+        border-radius: 2px;
+        user-select: none;
+        touch-action: pan-y;
+      }
+      .compare img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .compare .after {
+        position: absolute;
+        inset: 0;
+        clip-path: inset(0 0 0 var(--cut, 50%));
+      }
+      .newsign {
+        position: absolute;
+        left: 3.4%;
+        top: 39.9%;
+        width: 17.4%;
+        height: 22.6%;
+        background: var(--navy);
+        display: grid;
+        grid-template-rows: 62% 38%;
+        padding: 4%;
+        box-shadow: 0 0 0 2px #0d1238;
+        transform: perspective(600px) rotateY(3deg);
+      }
+      .newsign svg {
+        height: 100%;
+        width: auto;
+        justify-self: start;
+      }
+      .newsign span {
+        color: #fff;
+        font-weight: 900;
+        font-size: clamp(9px, 1.7vw, 22px);
+        line-height: 1;
+        align-self: end;
+        letter-spacing: 0.01em;
+      }
+      .newsign span b {
+        display: block;
+        font-weight: 600;
+        font-size: 0.55em;
+        color: var(--yellow);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        margin-top: 0.35em;
+      }
+      .handle {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: var(--cut, 50%);
+        width: 2px;
+        background: var(--yellow);
+        transform: translateX(-1px);
+        pointer-events: none;
+      }
+      .handle::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 44px;
+        height: 44px;
+        margin: -22px 0 0 -22px;
+        border-radius: 50%;
+        background: var(--yellow);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      }
+      .compare input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: ew-resize;
+      }
+      .compare-cap {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 14px;
+        font-family: var(--mono);
+        font-size: 13px;
+        opacity: 0.75;
+      }
+
+      /* mark */
+      .mark-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 56px;
+        margin-top: 56px;
+        align-items: center;
+      }
+      .mark-big {
+        background: #fff;
+        padding: 9%;
+        display: grid;
+        place-items: center;
+      }
+      .mark-big svg {
+        width: 100%;
+        max-width: 420px;
+        height: auto;
+      }
+      .notes p {
+        padding: 18px 0;
+        border-top: 1px solid rgba(28, 36, 99, 0.18);
+        font-size: 19px;
+      }
+      .notes p:last-child {
+        border-bottom: 1px solid rgba(28, 36, 99, 0.18);
+      }
+      .notes b {
+        color: var(--navy);
+      }
+      .lockups {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1fr;
+        gap: 16px;
+        margin-top: 56px;
+      }
+      .lockups > div {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        padding: 44px 24px;
+        min-height: 200px;
+      }
+      .lk-a {
+        background: #fff;
+      }
+      .lk-b {
+        background: var(--navy);
+      }
+      .lk-c {
+        background: var(--yellow);
+      }
+      .lockup svg {
+        width: 84px;
+        height: 84px;
+        flex: none;
+      }
+      .word {
+        font-weight: 900;
+        font-size: 44px;
+        line-height: 0.9;
+        letter-spacing: -0.01em;
+        color: var(--navy);
+      }
+      .word small {
+        display: block;
+        font-weight: 600;
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-top: 8px;
+      }
+      .lk-b .word {
+        color: #fff;
+      }
+      .lk-b .word small {
+        color: var(--yellow);
+      }
+
+      /* type and colour */
+      .type {
+        background: #fff;
+      }
+      .specimen {
+        margin-top: 48px;
+        font-weight: 900;
+        font-size: clamp(88px, 17vw, 240px);
+        line-height: 0.85;
+        letter-spacing: -0.03em;
+        color: var(--navy);
+      }
+      .type-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 56px;
+        margin-top: 40px;
+        align-items: end;
+      }
+      .type-row p {
+        font-size: 20px;
+        max-width: 38ch;
+      }
+      .postcode {
+        font-family: var(--mono);
+        font-weight: 600;
+        font-size: clamp(28px, 3.6vw, 46px);
+        color: var(--navy);
+        letter-spacing: 0.04em;
+      }
+      .postcode-cap {
+        font-family: var(--mono);
+        font-size: 13px;
+        opacity: 0.6;
+        margin-top: 8px;
+      }
+      .swatches {
+        display: grid;
+        grid-template-columns: 2fr 1.4fr 1fr;
+        margin-top: 72px;
+        min-height: 240px;
+      }
+      .swatches div {
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+      }
+      .swatches b {
+        font-size: 22px;
+        font-weight: 800;
+      }
+      .swatches code {
+        font-family: var(--mono);
+        font-size: 14px;
+        opacity: 0.75;
+      }
+      .sw-y {
+        background: var(--yellow);
+        color: var(--navy);
+      }
+      .sw-n {
+        background: var(--navy);
+        color: #fff;
+      }
+      .sw-p {
+        background: var(--paper);
+        color: var(--navy);
+        box-shadow: inset 0 0 0 1px rgba(28, 36, 99, 0.15);
+      }
+
+      /* pattern */
+      .pattern-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-top: 48px;
+      }
+      .pattern-grid figure {
+        margin: 0;
+      }
+      .pattern-grid img {
+        width: 100%;
+        aspect-ratio: 1040/468;
+        object-fit: cover;
+      }
+      .pat {
+        aspect-ratio: 1040/468;
+        width: 100%;
+        display: block;
+      }
+      figcaption {
+        font-family: var(--mono);
+        font-size: 13px;
+        opacity: 0.65;
+        margin-top: 10px;
+      }
+      .pat-toggle {
+        margin-top: 18px;
+        display: flex;
+        gap: 24px;
+        font-family: var(--mono);
+        font-size: 13px;
+      }
+      .pat-toggle button {
+        background: none;
+        border: 0;
+        border-bottom: 2px solid transparent;
+        padding: 4px 0;
+        font: inherit;
+        color: var(--navy);
+        cursor: pointer;
+        opacity: 0.6;
+      }
+      .pat-toggle button[aria-pressed="true"] {
+        opacity: 1;
+        border-color: var(--navy);
+      }
+
+      /* stamps */
+      .stamps-sec {
+        background: var(--yellow);
+      }
+      .stamps {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 28px;
+        margin-top: 56px;
+      }
+      .stamp {
+        position: relative;
+        background: #fff;
+        padding: 10px;
+        cursor: pointer;
+        margin: 0;
+        -webkit-mask:
+          linear-gradient(#000 0 0) content-box,
+          radial-gradient(circle 6px, #0000 97%, #000) -8px -8px/16px 16px round;
+        mask:
+          linear-gradient(#000 0 0) content-box,
+          radial-gradient(circle 6px, #0000 97%, #000) -8px -8px/16px 16px round;
+      }
+      .stamp-in {
+        border: 1px solid rgba(28, 36, 99, 0.2);
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        height: 100%;
+      }
+      .stamp img {
+        aspect-ratio: 4/5;
+        object-fit: cover;
+        width: 100%;
+      }
+      .stamp-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 8px;
+      }
+      .stamp-meta b {
+        font-weight: 900;
+        font-size: 26px;
+        color: var(--navy);
+        line-height: 1;
+      }
+      .stamp-meta span {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--navy);
+        text-align: right;
+        line-height: 1.2;
+      }
+      .stamp-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .stamp-top svg {
+        width: 26px;
+        height: 26px;
+      }
+      .stamp-top span {
+        font-weight: 800;
+        font-size: 13px;
+        letter-spacing: 0.14em;
+        color: var(--navy);
+      }
+      .postmark {
+        position: absolute;
+        right: 8px;
+        top: 24%;
+        width: 58%;
+        opacity: 0;
+        transform: rotate(-14deg) scale(1.3);
+        transition:
+          opacity 0.25s,
+          transform 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+        pointer-events: none;
+      }
+      .stamp.cancelled .postmark {
+        opacity: 0.88;
+        transform: rotate(-14deg) scale(1);
+      }
+      .stamps-cap {
+        margin-top: 22px;
+        font-family: var(--mono);
+        font-size: 13px;
+        color: var(--navy);
+        opacity: 0.75;
+      }
+
+      /* mail */
+      .mail-grid {
+        display: grid;
+        grid-template-columns: 1.25fr 1fr;
+        gap: 28px;
+        margin-top: 56px;
+        align-items: start;
+      }
+      .envelope {
+        background: #fbf8f1;
+        aspect-ratio: 22/11;
+        position: relative;
+        padding: 5%;
+        box-shadow:
+          0 1px 0 rgba(0, 0, 0, 0.05),
+          0 20px 40px -24px rgba(20, 24, 63, 0.35);
+      }
+      .env-from {
+        font-size: 13px;
+        line-height: 1.35;
+        color: var(--navy);
+      }
+      .env-stamp {
+        position: absolute;
+        right: 5%;
+        top: 8%;
+        width: 15%;
+      }
+      .env-pm {
+        position: absolute;
+        right: 15%;
+        top: 9%;
+        width: 24%;
+        opacity: 0.8;
+        transform: rotate(-8deg);
+      }
+      .env-to {
+        position: absolute;
+        left: 38%;
+        top: 44%;
+        font-size: clamp(13px, 1.5vw, 18px);
+        line-height: 1.35;
+        color: var(--ink);
+      }
+      .env-to b {
+        font-weight: 800;
+      }
+      .env-to .pc {
+        font-family: var(--mono);
+        font-weight: 600;
+        color: var(--navy);
+        letter-spacing: 0.06em;
+        margin-top: 6px;
+        display: block;
+      }
+      .env-band {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 6%;
+        background: repeating-linear-gradient(
+          90deg,
+          var(--navy) 0 28px,
+          var(--yellow) 28px 56px
+        );
+      }
+      .label-card {
+        background: #fff;
+        border: 2px solid var(--navy);
+      }
+      .lc-head {
+        background: var(--navy);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 16px;
+      }
+      .lc-head svg {
+        width: 34px;
+        height: 34px;
+      }
+      .lc-head b {
+        font-weight: 900;
+        font-size: 22px;
+        line-height: 1;
+      }
+      .lc-head small {
+        display: block;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        color: var(--yellow);
+        text-transform: uppercase;
+      }
+      .lc-row {
+        padding: 14px 16px;
+        border-bottom: 1px solid rgba(28, 36, 99, 0.15);
+      }
+      .lc-row:last-child {
+        border: 0;
+      }
+      .lc-k {
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        opacity: 0.6;
+      }
+      .lc-v {
+        font-weight: 700;
+        font-size: 17px;
+        color: var(--navy);
+      }
+      .lc-v.mono {
+        font-family: var(--mono);
+        font-weight: 600;
+        letter-spacing: 0.05em;
+      }
+      .barcode {
+        height: 56px;
+        width: 100%;
+        margin-top: 8px;
+      }
+
+      /* tracking */
+      .track-sec {
+        background: var(--navy);
+        color: #fff;
+      }
+      .track-sec h2,
+      .track-sec .label {
+        color: #fff;
+      }
+      .track-grid {
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        gap: 56px;
+        align-items: center;
+        margin-top: 24px;
+      }
+      .phone {
+        background: var(--paper);
+        color: var(--ink);
+        border-radius: 34px;
+        padding: 22px 22px 26px;
+        box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.6);
+        border: 8px solid #0b0f2e;
+      }
+      .ph-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .ph-top svg {
+        width: 36px;
+        height: 36px;
+      }
+      .ph-top span {
+        font-family: var(--mono);
+        font-size: 12px;
+        opacity: 0.6;
+      }
+      .ph-code {
+        margin-top: 22px;
+        font-family: var(--mono);
+        font-size: 12px;
+        opacity: 0.6;
+      }
+      .ph-num {
+        font-family: var(--mono);
+        font-weight: 600;
+        font-size: 22px;
+        color: var(--navy);
+        letter-spacing: 0.04em;
+      }
+      .ph-eta {
+        margin-top: 18px;
+        background: var(--yellow);
+        padding: 16px;
+        color: var(--navy);
+      }
+      .ph-eta b {
+        font-size: 26px;
+        font-weight: 900;
+        display: block;
+        line-height: 1;
+      }
+      .steps {
+        list-style: none;
+        margin-top: 18px;
+      }
+      .steps li {
+        display: grid;
+        grid-template-columns: 22px 1fr auto;
+        gap: 12px;
+        align-items: start;
+        padding: 10px 0;
+        font-size: 15px;
+        position: relative;
+      }
+      .steps li::before {
+        content: "";
+        width: 12px;
+        height: 12px;
+        border: 2px solid var(--navy);
+        border-radius: 50%;
+        margin-top: 5px;
+        background: var(--paper);
+      }
+      .steps li.done::before {
+        background: var(--navy);
+      }
+      .steps li.now::before {
+        background: var(--yellow);
+      }
+      .steps time {
+        font-family: var(--mono);
+        font-size: 12px;
+        opacity: 0.6;
+        margin-top: 3px;
+      }
+      .steps li:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        left: 7px;
+        top: 27px;
+        bottom: -7px;
+        width: 2px;
+        background: rgba(28, 36, 99, 0.25);
+      }
+
+      /* story */
+      .story p {
+        font-size: clamp(20px, 2vw, 26px);
+        line-height: 1.45;
+        max-width: 34ch;
+        margin-top: 22px;
+      }
+      .story p:first-of-type {
+        margin-top: 36px;
+      }
+
+      /* sign-off */
+      .signoff {
+        background: var(--yellow);
+        color: var(--navy);
+        padding: 96px 0 48px;
+      }
+      .signoff .with {
+        font-weight: 900;
+        font-size: clamp(48px, 7vw, 96px);
+        line-height: 0.92;
+        letter-spacing: -0.02em;
+      }
+      .signoff .with span {
+        display: block;
+      }
+      .signoff .who {
+        margin-top: 24px;
+        font-size: 19px;
+      }
+      .signoff .who a {
+        font-weight: 800;
+      }
+      .credits {
+        margin-top: 72px;
+        padding-top: 22px;
+        border-top: 1px solid rgba(28, 36, 99, 0.3);
+        font-family: var(--mono);
+        font-size: 12px;
+        line-height: 1.7;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+      .credits a {
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+
+      @media (max-width: 880px) {
+        body {
+          font-size: 17px;
+        }
+        section {
+          padding: 72px 0;
+        }
+        .hero {
+          padding: 48px 0 64px;
+        }
+        .hero .wrap,
+        .mark-grid,
+        .type-row,
+        .pattern-grid,
+        .mail-grid,
+        .track-grid,
+        .credits {
+          grid-template-columns: 1fr;
+        }
+        .hero-mark {
+          width: min(320px, 76vw);
+          order: -1;
+        }
+        .lockups {
+          grid-template-columns: 1fr;
+        }
+        .stamps {
+          grid-template-columns: 1fr 1fr;
+          gap: 18px;
+        }
+        .swatches {
+          grid-template-columns: 1fr;
+          min-height: 0;
+        }
+        .swatches div {
+          min-height: 120px;
+        }
+        .phone {
+          max-width: 360px;
+        }
+        .env-to {
+          left: 30%;
+          top: 40%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <path
+          id="dove-body"
+          d="M24 126 L50 121 C68 115 90 112 110 114 C126 115 138 108 146 96 C152 84 170 80 178 92 C180 95 181 98 180 100 L190 104 L178 107 C174 126 154 142 124 144 C100 146 76 141 58 136 L28 148 L36 135 Z"
+        />
+        <path
+          id="dove-wing"
+          d="M100 122 C96 88 78 54 46 36 C60 36 74 40 86 46 C110 58 128 80 140 104 C130 116 116 122 100 122 Z"
+        />
+        <symbol id="stamp-y" viewBox="0 0 200 200">
+          <path class="perf" fill="#F6C318" d="" />
+          <use href="#dove-body" fill="#fff" />
+          <use href="#dove-wing" fill="#fff" />
+        </symbol>
+        <symbol id="stamp-n" viewBox="0 0 200 200">
+          <path class="perf" fill="#1C2463" d="" />
+          <use href="#dove-body" fill="#fff" />
+          <use href="#dove-wing" fill="#F6C318" />
+        </symbol>
+        <symbol id="postmark" viewBox="0 0 240 120">
+          <g fill="none" stroke="#1C2463" stroke-width="3">
+            <circle cx="60" cy="60" r="50" />
+            <circle cx="60" cy="60" r="38" />
+            <path
+              d="M118 30 H236 M118 48 H236 M118 66 H236 M118 84 H236"
+              stroke-width="4"
+            />
+          </g>
+          <text
+            x="60"
+            y="56"
+            text-anchor="middle"
+            font-family="Overpass Mono, monospace"
+            font-weight="600"
+            font-size="15"
+            fill="#1C2463"
+          >
+            ABUJA
+          </text>
+          <text
+            x="60"
+            y="74"
+            text-anchor="middle"
+            font-family="Overpass Mono, monospace"
+            font-size="11"
+            fill="#1C2463"
+          >
+            22 DEC 26
+          </text>
+        </symbol>
+      </defs>
+    </svg>
+
+    <div class="notice">
+      An unofficial tribute concept by DZND.
+      <strong
+        >Not commissioned by or affiliated with the Nigerian Postal
+        Service.</strong
+      >
+    </div>
+
+    <header class="hero">
+      <div class="wrap">
+        <div>
+          <h1>Dear<br />NIPOST,</h1>
+          <p>
+            The dove has carried Nigeria's letters since 1985. We redrew it,
+            with love.
+          </p>
+        </div>
+        <div class="hero-mark">
+          <svg
+            viewBox="0 0 200 200"
+            role="img"
+            aria-label="The redrawn NIPOST stamp and dove"
+          >
+            <path class="perf" fill="#F6C318" d="" />
+            <use href="#dove-body" fill="#fff" />
+            <use class="wing" href="#dove-wing" fill="#fff" />
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <section class="kept">
+      <div class="wrap">
+        <div class="label">What we kept</div>
+        <h2>The dove, the yellow, the stamp.</h2>
+        <p class="lede">
+          Everyone already knows them. So we kept all three and drew them again,
+          cleaner, for the next forty years.
+        </p>
+        <div class="compare" style="--cut: 50%">
+          <img
+            src="img/uromi.jpg"
+            alt="NIPOST post office sign with the dove, Uromi, Edo State"
+            width="1000"
+            height="666"
+          />
+          <div class="after">
+            <img src="img/uromi.jpg" alt="" width="1000" height="666" />
+            <div class="newsign" aria-hidden="true">
+              <svg viewBox="0 0 200 200"><use href="#stamp-y" /></svg>
+              <span>NIPOST<b>Post Office</b></span>
+            </div>
+          </div>
+          <div class="handle"></div>
+          <input
+            type="range"
+            min="0"
+            max="100"
+            value="50"
+            aria-label="Compare today's sign with the concept"
+          />
+        </div>
+        <div class="compare-cap">
+          <span>Uromi, Edo, today</span
+          ><span>The same corner, in the concept</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="label">The mark</div>
+        <h2>A stamp you can read from across the road.</h2>
+        <div class="mark-grid">
+          <div class="mark-big">
+            <svg
+              viewBox="0 0 200 200"
+              role="img"
+              aria-label="NIPOST stamp mark"
+            >
+              <use href="#stamp-y" />
+            </svg>
+          </div>
+          <div class="notes">
+            <p>
+              <b>Upright and perforated.</b> The stamp stands straight, and its
+              edge says post at any size, down to a favicon.
+            </p>
+            <p>
+              <b>One body, one wing.</b> The dove flies right, toward the
+              address, in two shapes that never break apart.
+            </p>
+            <p><b>White on yellow.</b> As it has always been on the signs.</p>
+          </div>
+        </div>
+        <div class="lockups">
+          <div class="lk-a lockup">
+            <svg viewBox="0 0 200 200"><use href="#stamp-y" /></svg>
+            <div class="word">NIPOST<small>Nigerian Postal Service</small></div>
+          </div>
+          <div class="lk-b lockup">
+            <svg viewBox="0 0 200 200"><use href="#stamp-n" /></svg>
+            <div class="word">NIPOST</div>
+          </div>
+          <div class="lk-c lockup">
+            <svg viewBox="0 0 200 200" style="width: 110px; height: 110px">
+              <path class="perf" fill="#fff" d="" />
+              <use href="#dove-body" fill="#1C2463" />
+              <use href="#dove-wing" fill="#1C2463" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="type">
+      <div class="wrap">
+        <div class="label">Lettering and colour</div>
+        <h2>Set in the lettering of the road.</h2>
+        <div class="specimen">NIPOST</div>
+        <div class="type-row">
+          <p>
+            Overpass grew out of highway signs. The post travels by road, so the
+            name is set the way a road sign would set it: heavy, open, readable
+            at speed.
+          </p>
+          <div>
+            <div class="postcode">FC 02 A09 DB 09</div>
+            <div class="postcode-cap">
+              The new building postcode, in Overpass Mono
+            </div>
+          </div>
+        </div>
+        <div class="swatches">
+          <div class="sw-y"><b>Stamp yellow</b><code>#F6C318</code></div>
+          <div class="sw-n"><b>Ink navy</b><code>#1C2463</code></div>
+          <div class="sw-p"><b>Envelope</b><code>#F3EEE3</code></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="label">The Marina pattern</div>
+        <h2>Borrowed from the General Post Office.</h2>
+        <p class="lede">
+          The crosses on the Marina facade in Lagos have been there for decades.
+          They became the pattern for wrapping, uniforms and screens.
+        </p>
+        <div class="pattern-grid">
+          <figure>
+            <img
+              src="img/gpo-marina.jpg"
+              alt="Facade of the General Post Office, Marina, Lagos, with interlocking crosses"
+              width="1040"
+              height="468"
+              loading="lazy"
+            />
+            <figcaption>General Post Office, Marina, Lagos</figcaption>
+          </figure>
+          <figure>
+            <svg
+              class="pat"
+              id="pat"
+              viewBox="0 0 1040 468"
+              preserveAspectRatio="xMidYMid slice"
+              role="img"
+              aria-label="Pattern of interlocking crosses"
+            ></svg>
+            <figcaption>The Marina pattern</figcaption>
+          </figure>
+        </div>
+        <div class="pat-toggle" role="group" aria-label="Pattern colours">
+          <button type="button" data-set="brand" aria-pressed="true">
+            Yellow and navy
+          </button>
+          <button type="button" data-set="marina" aria-pressed="false">
+            Marina colours
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="stamps-sec">
+      <div class="wrap">
+        <div class="label">Stamps</div>
+        <h2>Post offices of Nigeria.</h2>
+        <div class="stamps">
+          <figure class="stamp">
+            <div class="stamp-in">
+              <div class="stamp-top">
+                <span>NIGERIA</span
+                ><svg viewBox="0 0 200 200"><use href="#stamp-y" /></svg>
+              </div>
+              <img
+                src="img/gpo-marina.jpg"
+                alt="General Post Office, Marina, Lagos"
+                style="object-position: 30% 50%"
+                loading="lazy"
+              />
+              <div class="stamp-meta">
+                <b>₦50</b><span>Marina<br />Lagos</span>
+              </div>
+            </div>
+            <svg class="postmark" viewBox="0 0 240 120">
+              <use href="#postmark" />
+            </svg>
+          </figure>
+          <figure class="stamp">
+            <div class="stamp-in">
+              <div class="stamp-top">
+                <span>NIGERIA</span
+                ><svg viewBox="0 0 200 200"><use href="#stamp-y" /></svg>
+              </div>
+              <img
+                src="img/uromi.jpg"
+                alt="Post office sign, Uromi, Edo State"
+                style="object-position: 8% 50%"
+                loading="lazy"
+              />
+              <div class="stamp-meta">
+                <b>₦100</b><span>Uromi<br />Edo</span>
+              </div>
+            </div>
+            <svg class="postmark" viewBox="0 0 240 120">
+              <use href="#postmark" />
+            </svg>
+          </figure>
+          <figure class="stamp">
+            <div class="stamp-in">
+              <div class="stamp-top">
+                <span>NIGERIA</span
+                ><svg viewBox="0 0 200 200"><use href="#stamp-y" /></svg>
+              </div>
+              <img
+                src="img/kano.jpg"
+                alt="Post office with breeze-block walls, Kano State"
+                style="object-position: 40% 50%"
+                loading="lazy"
+              />
+              <div class="stamp-meta">
+                <b>₦150</b><span>Kano<br />State</span>
+              </div>
+            </div>
+            <svg class="postmark" viewBox="0 0 240 120">
+              <use href="#postmark" />
+            </svg>
+          </figure>
+          <figure class="stamp">
+            <div class="stamp-in">
+              <div class="stamp-top">
+                <span>NIGERIA</span
+                ><svg viewBox="0 0 200 200"><use href="#stamp-y" /></svg>
+              </div>
+              <img
+                src="img/ichi.jpg"
+                alt="Arched windows of Ichi post office, Nnewi, Anambra State"
+                style="object-position: 30% 50%"
+                loading="lazy"
+              />
+              <div class="stamp-meta">
+                <b>₦200</b><span>Ichi, Nnewi<br />Anambra</span>
+              </div>
+            </div>
+            <svg class="postmark" viewBox="0 0 240 120">
+              <use href="#postmark" />
+            </svg>
+          </figure>
+        </div>
+        <p class="stamps-cap">Tap a stamp to postmark it.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="label">On the move</div>
+        <h2>Envelopes and parcels.</h2>
+        <div class="mail-grid">
+          <div class="envelope">
+            <div class="env-from">From DZND<br />Abuja</div>
+            <svg class="env-pm" viewBox="0 0 240 120">
+              <use href="#postmark" />
+            </svg>
+            <svg class="env-stamp" viewBox="0 0 200 200">
+              <use href="#stamp-y" />
+            </svg>
+            <div class="env-to">
+              <b>To everyone at NIPOST</b><br />Abubakar Musa Argungu House<br />Plot
+              1279 Muhammadu Buhari Way<br />Garki, Abuja<span class="pc"
+                >900001</span
+              >
+            </div>
+            <div class="env-band"></div>
+          </div>
+          <div class="label-card">
+            <div class="lc-head">
+              <svg viewBox="0 0 200 200"><use href="#stamp-y" /></svg>
+              <div><b>NIPOST</b><small>Parcel</small></div>
+            </div>
+            <div class="lc-row">
+              <div class="lc-k">Deliver to postcode</div>
+              <div class="lc-v mono">FC 02 A09 DB 09</div>
+            </div>
+            <div class="lc-row">
+              <div class="lc-k">Service</div>
+              <div class="lc-v">Next day, Abuja</div>
+            </div>
+            <div class="lc-row">
+              <div class="lc-k">Tracking</div>
+              <div class="lc-v mono">NP 2612 2204 18NG</div>
+              <svg
+                class="barcode"
+                id="barcode"
+                viewBox="0 0 300 56"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              ></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="track-sec">
+      <div class="wrap track-grid">
+        <div>
+          <div class="label">Tracking</div>
+          <h2>Down to the building.</h2>
+          <p class="lede">
+            The new postcode points to a single building. Tracking can follow
+            the parcel all the way there.
+          </p>
+        </div>
+        <div class="phone">
+          <div class="ph-top">
+            <svg viewBox="0 0 200 200"><use href="#stamp-y" /></svg
+            ><span>Track</span>
+          </div>
+          <div class="ph-code">NP 2612 2204 18NG</div>
+          <div class="ph-num">FC 02 A09 DB 09</div>
+          <div class="ph-eta"><b>Today, by 4 pm</b>Out with your rider</div>
+          <ol class="steps">
+            <li class="done"><span>Accepted, Garki</span><time>08:10</time></li>
+            <li class="done">
+              <span>Sorted, Abuja hub</span><time>10:45</time>
+            </li>
+            <li class="now"><span>Out for delivery</span><time>12:30</time></li>
+            <li><span>Delivered to the building</span><time></time></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="story">
+      <div class="wrap">
+        <div class="label">Why we made this</div>
+        <h2>A letter back.</h2>
+        <p>
+          Most of us posted our first letter under that dove. It stood outside
+          post offices in every state, on yellow, long before we knew what a
+          brand was.
+        </p>
+        <p>
+          With the new building postcode, NIPOST is finding every address in the
+          country. We wanted to give the dove the same care: keep everything
+          people love, and make it ready for screens, parcels and signs for
+          decades to come.
+        </p>
+      </div>
+    </section>
+
+    <footer class="signoff">
+      <div class="wrap">
+        <div class="with"><span>With love,</span><span>DZND.</span></div>
+        <p class="who">
+          A design and technology company in Abuja.
+          <a href="https://dznd.studio" target="_blank" rel="noopener"
+            >dznd.studio</a
+          >
+        </p>
+        <div class="credits">
+          <div>
+            An unofficial tribute concept. Not commissioned by, endorsed by or
+            affiliated with the Nigerian Postal Service. NIPOST and its marks
+            belong to the Nigerian Postal Service.
+          </div>
+          <div>
+            Photographs from Wikimedia Commons, CC BY-SA 4.0: General Post
+            Office, Marina by Teshaisha; Uromi by MediaMOF; Kano State by
+            Sabiu001; Ichi, Nnewi by Ugoch Nma. Cropped.
+            <a
+              href="https://creativecommons.org/licenses/by-sa/4.0/"
+              target="_blank"
+              rel="noopener"
+              >Licence</a
+            >
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (() => {
+        // Perforated stamp outline: square with semicircle bites along each edge.
+        const perfPath = (x, y, s, n, r) => {
+          const step = s / n;
+          let d = `M${x + r} ${y}`;
+          for (let i = 0; i < n; i++) {
+            const cx = x + step * (i + 0.5);
+            d += ` L${cx - r} ${y} A${r} ${r} 0 0 0 ${cx + r} ${y}`;
+          }
+          d += ` L${x + s} ${y}`;
+          for (let i = 0; i < n; i++) {
+            const cy = y + step * (i + 0.5);
+            d += ` L${x + s} ${cy - r} A${r} ${r} 0 0 0 ${x + s} ${cy + r}`;
+          }
+          d += ` L${x + s} ${y + s}`;
+          for (let i = n - 1; i >= 0; i--) {
+            const cx = x + step * (i + 0.5);
+            d += ` L${cx + r} ${y + s} A${r} ${r} 0 0 0 ${cx - r} ${y + s}`;
+          }
+          d += ` L${x} ${y + s}`;
+          for (let i = n - 1; i >= 0; i--) {
+            const cy = y + step * (i + 0.5);
+            d += ` L${x} ${cy + r} A${r} ${r} 0 0 0 ${x} ${cy - r}`;
+          }
+          return d + " Z";
+        };
+        const d = perfPath(10, 10, 180, 11, 5.4);
+        document
+          .querySelectorAll("path.perf")
+          .forEach((p) => p.setAttribute("d", d));
+
+        // Before and after slider.
+        const cmp = document.querySelector(".compare");
+        cmp
+          .querySelector("input")
+          .addEventListener("input", (e) =>
+            cmp.style.setProperty("--cut", e.target.value + "%"),
+          );
+
+        // Marina pattern: plus-shaped crosses tile the plane on the lattice (2,1) and (-1,2).
+        const pat = document.getElementById("pat");
+        const sets = {
+          brand: ["#1C2463", "#F6C318", "#F3EEE3", "#3A4389", "#F9DC7A"],
+          marina: ["#7FA98C", "#8C5A4B", "#EDEAE0", "#C9D8C6", "#5E3B31"],
+        };
+        const u = 26;
+        const drawPattern = (set) => {
+          const cols = sets[set];
+          let out = `<rect width="1040" height="468" fill="${set === "brand" ? "#14183F" : "#1d1d1b"}"/>`;
+          for (let i = -20; i < 40; i++) {
+            for (let j = -20; j < 40; j++) {
+              const cx = (2 * i - j) * u,
+                cy = (i + 2 * j) * u;
+              if (
+                cx < -3 * u ||
+                cx > 1040 + 3 * u ||
+                cy < -3 * u ||
+                cy > 468 + 3 * u
+              )
+                continue;
+              const c = cols[(((i + 3 * j) % 5) + 5) % 5];
+              const g = 2;
+              out += `<path fill="${c}" d="M${cx - u / 2 + g} ${cy - 1.5 * u + g}h${u - 2 * g}v${u}h${u}v${u - 2 * g}h-${u}v${u}h-${u - 2 * g}v-${u}h-${u}v-${u - 2 * g}h${u}z"/>`;
+            }
+          }
+          pat.innerHTML = out;
+        };
+        drawPattern("brand");
+        document.querySelectorAll(".pat-toggle button").forEach((b) =>
+          b.addEventListener("click", () => {
+            document
+              .querySelectorAll(".pat-toggle button")
+              .forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+            drawPattern(b.dataset.set);
+          }),
+        );
+
+        // Postmark a stamp on tap.
+        document
+          .querySelectorAll(".stamp")
+          .forEach((s) =>
+            s.addEventListener("click", () => s.classList.toggle("cancelled")),
+          );
+
+        // Barcode from the tracking number.
+        const bc = document.getElementById("barcode");
+        const code = "NP2612220418NG";
+        let x = 0,
+          bars = "";
+        for (const ch of code) {
+          const v = ch.charCodeAt(0);
+          for (let k = 0; k < 4; k++) {
+            const w = 1 + ((v >> k) & 1) * 2;
+            if (k % 2 === 0)
+              bars += `<rect x="${x}" y="0" width="${w * 1.6}" height="56" fill="#14183F"/>`;
+            x += w * 1.6 + 1.2;
+          }
+        }
+        bc.setAttribute("viewBox", `0 0 ${x} 56`);
+        bc.innerHTML = bars;
+      })();
+    </script>
+  </body>
+</html>
