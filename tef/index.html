@@ -1,0 +1,1515 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Founder Starter Kit, a concept for the Tony Elumelu Foundation</title>
+    <meta
+      name="description"
+      content="A concept by DZND: every founder the Tony Elumelu Foundation backs receives a finished brand and a one-page website."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Marcellus&family=Public+Sans:wght@400;500;600;700&family=Young+Serif&family=Bodoni+Moda:ital,wght@0,500;0,700;1,500&family=Archivo:wght@500;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #f6f1e8;
+        --paper2: #efe8dc;
+        --card: #fffdf9;
+        --ink: #221e1c;
+        --mut: #6a625a;
+        --line: #dcd3c5;
+        --red: #e3090c;
+        --red2: #b80508;
+        --serif: "Marcellus", Georgia, serif;
+        --sans: "Public Sans", system-ui, sans-serif;
+        /* founder brand, set from script */
+        --b1: #8c3b1e;
+        --b2: #e8a33d;
+        --b3: #2a1e16;
+        --b4: #f6eedf;
+        --bf: "Young Serif", Georgia, serif;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font: 400 16px/1.6 var(--sans);
+        -webkit-font-smoothing: antialiased;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      a {
+        color: inherit;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 2px solid var(--red);
+        outline-offset: 3px;
+      }
+      .wrap {
+        width: min(1180px, 100% - 48px);
+        margin-inline: auto;
+      }
+
+      /* header */
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 22px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .top img {
+        height: 34px;
+        width: auto;
+      }
+      .top p {
+        margin: 0;
+        font: 400 15px/1.2 var(--serif);
+        letter-spacing: 0.04em;
+        text-align: right;
+      }
+      .top p span {
+        display: block;
+        font: 500 12px/1.6 var(--sans);
+        color: var(--mut);
+        letter-spacing: 0;
+      }
+
+      /* opening */
+      .open {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 56px;
+        align-items: center;
+        padding: 64px 0 72px;
+      }
+      h1,
+      h2 {
+        font-family: var(--serif);
+        font-weight: 400;
+        line-height: 1.06;
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(42px, 6vw, 78px);
+        letter-spacing: -0.01em;
+      }
+      h1 em {
+        font-style: normal;
+        color: var(--red);
+      }
+      .lede {
+        max-width: 34em;
+        margin: 26px 0 34px;
+        font-size: 18px;
+        color: var(--mut);
+      }
+      .go {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        border: 0;
+        background: var(--ink);
+        color: var(--paper);
+        padding: 15px 24px;
+        border-radius: 3px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition: background 0.2s;
+      }
+      .go:hover {
+        background: var(--red2);
+      }
+      .go svg {
+        width: 18px;
+        height: 18px;
+      }
+      .photo {
+        position: relative;
+      }
+      .photo img {
+        width: 100%;
+        aspect-ratio: 4/5;
+        object-fit: cover;
+        object-position: 50% 30%;
+        border-radius: 2px;
+      }
+      .photo figcaption {
+        margin-top: 10px;
+        font-size: 13px;
+        color: var(--mut);
+      }
+
+      /* the parcel */
+      .parcel {
+        background: var(--paper2);
+        border-block: 1px solid var(--line);
+        padding: 80px 0 96px;
+      }
+      .parcel h2 {
+        font-size: clamp(30px, 4vw, 48px);
+        max-width: 16em;
+      }
+      .parcel .sub {
+        margin: 14px 0 44px;
+        color: var(--mut);
+        max-width: 38em;
+      }
+      .stage {
+        position: relative;
+        min-height: 560px;
+      }
+      .envelope {
+        position: relative;
+        width: min(720px, 100%);
+        aspect-ratio: 16/10;
+        margin: 10px auto 0;
+        perspective: 1400px;
+        transition:
+          transform 0.9s cubic-bezier(0.6, 0, 0.3, 1),
+          opacity 0.6s 0.5s;
+      }
+      .env-body {
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(155deg, transparent 49.6%, #d9cdb8 49.8%, #e7dcc8 50.4%, transparent 50.6%),
+          linear-gradient(25deg, transparent 49.6%, #d9cdb8 49.8%, #e7dcc8 50.4%, transparent 50.6%), #ece2d0;
+        border-radius: 4px;
+        box-shadow:
+          0 30px 60px -30px rgba(60, 40, 20, 0.45),
+          0 1px 0 #fff inset;
+      }
+      .env-flap {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 58%;
+        background: #e4d8c2;
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+        transform-origin: top;
+        transition: transform 0.7s cubic-bezier(0.6, 0, 0.3, 1);
+        z-index: 2;
+        filter: drop-shadow(0 6px 6px rgba(80, 50, 20, 0.15));
+      }
+      .seal {
+        position: absolute;
+        left: 50%;
+        top: 58%;
+        width: 92px;
+        height: 92px;
+        margin: -46px 0 0 -46px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, #ff3b2f, var(--red) 45%, #9d0306);
+        box-shadow:
+          0 6px 14px rgba(120, 0, 0, 0.35),
+          inset 0 -4px 8px rgba(0, 0, 0, 0.25);
+        display: grid;
+        place-items: center;
+        z-index: 3;
+        border: 0;
+        cursor: pointer;
+        transition:
+          transform 0.4s,
+          opacity 0.3s;
+      }
+      .seal img {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        filter: grayscale(1) brightness(1.9) contrast(0.8);
+        mix-blend-mode: screen;
+        opacity: 0.85;
+      }
+      .seal:hover {
+        transform: scale(1.05) rotate(-6deg);
+      }
+      .label {
+        position: absolute;
+        left: 7%;
+        bottom: 9%;
+        z-index: 1;
+        background: var(--card);
+        padding: 14px 18px;
+        border-radius: 2px;
+        box-shadow: 0 2px 0 rgba(0, 0, 0, 0.04);
+        font-size: 13px;
+        line-height: 1.5;
+        transform: rotate(-1.5deg);
+        max-width: 62%;
+      }
+      .label b {
+        display: block;
+        font: 400 19px/1.25 var(--serif);
+      }
+      .label small {
+        color: var(--mut);
+      }
+      .stamp {
+        position: absolute;
+        right: 6%;
+        top: 8%;
+        z-index: 1;
+        width: 74px;
+        height: 88px;
+        background: var(--card);
+        padding: 5px;
+        transform: rotate(3deg);
+        mask: radial-gradient(circle 3px at 3px 3px, transparent 98%, #000) -3px -3px / 8px 8px;
+        -webkit-mask: radial-gradient(circle 3px at 3px 3px, transparent 98%, #000) -3px -3px / 8px 8px;
+      }
+      .stamp div {
+        width: 100%;
+        height: 100%;
+        background: var(--red);
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font: 400 11px/1.15 var(--serif);
+        text-align: center;
+        letter-spacing: 0.08em;
+      }
+      .hint {
+        text-align: center;
+        margin-top: 22px;
+        font-size: 14px;
+        color: var(--mut);
+      }
+      .stage.opened .env-flap {
+        transform: rotateX(178deg);
+      }
+      .stage.opened .seal {
+        opacity: 0;
+        transform: scale(0.6);
+      }
+      .stage.opened .envelope {
+        transform: translateY(40px) scale(0.92);
+        opacity: 0;
+        pointer-events: none;
+      }
+      .stage.opened .hint {
+        display: none;
+      }
+      .kit {
+        display: none;
+      }
+      .stage.shown .envelope {
+        display: none;
+      }
+      .stage.shown .kit {
+        display: grid;
+        animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(60px);
+        }
+      }
+
+      /* the kit */
+      .kit {
+        grid-template-columns: 300px 1fr;
+        gap: 28px;
+        align-items: start;
+      }
+      .slip {
+        position: sticky;
+        top: 20px;
+        background: var(--card);
+        padding: 26px 24px 30px;
+        border-radius: 2px;
+        box-shadow: 0 18px 40px -28px rgba(60, 40, 20, 0.5);
+      }
+      .slip::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -8px;
+        height: 8px;
+        background: radial-gradient(circle 5px at 50% 0, var(--card) 98%, transparent) 0 0 / 14px 8px repeat-x;
+      }
+      .slip h3 {
+        margin: 0 0 4px;
+        font: 400 22px/1.2 var(--serif);
+      }
+      .slip .from {
+        margin: 0 0 20px;
+        font-size: 13px;
+        color: var(--mut);
+      }
+      .field {
+        display: block;
+        margin-bottom: 16px;
+      }
+      .field span {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--mut);
+        margin-bottom: 6px;
+      }
+      .field input,
+      .field select {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 3px;
+        background: #fff;
+      }
+      .sector {
+        border: 0;
+        padding: 0;
+        margin: 0 0 16px;
+      }
+      .sector legend {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--mut);
+        margin-bottom: 6px;
+      }
+      .sector label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 7px 0;
+        border-bottom: 1px solid var(--paper2);
+        cursor: pointer;
+        font-size: 15px;
+      }
+      .sector input {
+        accent-color: var(--red);
+      }
+      .again {
+        width: 100%;
+        margin-top: 4px;
+        padding: 11px;
+        border: 1px solid var(--ink);
+        background: transparent;
+        border-radius: 3px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .again:hover {
+        background: var(--ink);
+        color: var(--card);
+      }
+      .contents {
+        margin: 24px 0 0;
+        padding: 18px 0 0;
+        border-top: 1px dashed var(--line);
+        list-style: none;
+        font-size: 14px;
+      }
+      .contents li {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 5px 0;
+      }
+      .contents li::after {
+        content: "\2713";
+        color: var(--red);
+        font-weight: 700;
+      }
+      .made {
+        margin: 16px 0 0;
+        font-size: 12.5px;
+        color: var(--mut);
+      }
+
+      .sheet {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 22px;
+      }
+      .panel {
+        background: var(--card);
+        border-radius: 2px;
+        padding: 24px;
+        box-shadow: 0 18px 40px -30px rgba(60, 40, 20, 0.45);
+      }
+      .panel > h4 {
+        margin: 0 0 16px;
+        font: 600 12px/1 var(--sans);
+        color: var(--mut);
+      }
+      .logo-big {
+        display: grid;
+        place-items: center;
+        min-height: 200px;
+        background: var(--b4);
+        border-radius: 2px;
+        transition: background 0.4s;
+      }
+      .lockup {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: var(--b3);
+      }
+      .mark {
+        flex: none;
+        width: 56px;
+        height: 56px;
+        display: grid;
+        place-items: center;
+        background: var(--b1);
+        color: var(--b4);
+        font: 400 30px/1 var(--bf);
+        transition:
+          background 0.4s,
+          border-radius 0.4s;
+      }
+      .word {
+        font: 400 34px/1 var(--bf);
+        letter-spacing: -0.01em;
+      }
+      .word small {
+        display: block;
+        margin-top: 6px;
+        font: 500 11px/1 var(--sans);
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--b1);
+      }
+      [data-sector="food"] .mark {
+        border-radius: 50%;
+      }
+      [data-sector="fashion"] .mark {
+        border-radius: 0;
+        background: transparent;
+        color: var(--b1);
+        box-shadow: inset 0 0 0 1.5px var(--b1);
+        font-style: italic;
+      }
+      [data-sector="fashion"] .word {
+        font-style: italic;
+        font-weight: 500;
+      }
+      [data-sector="tech"] .mark {
+        border-radius: 14px;
+      }
+      [data-sector="tech"] .word {
+        font-weight: 800;
+        letter-spacing: -0.03em;
+      }
+      .logo-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 10px;
+        margin-top: 10px;
+      }
+      .logo-row div {
+        display: grid;
+        place-items: center;
+        height: 78px;
+        border-radius: 2px;
+      }
+      .logo-row .mark {
+        width: 38px;
+        height: 38px;
+        font-size: 20px;
+      }
+      .on-b1 {
+        background: var(--b1);
+      }
+      .on-b1 .mark {
+        background: var(--b4);
+        color: var(--b1);
+      }
+      .on-b3 {
+        background: var(--b3);
+      }
+      .on-b2 {
+        background: var(--b2);
+      }
+      .on-b2 .mark {
+        background: var(--b3);
+        color: var(--b2);
+      }
+      [data-sector="fashion"] .on-b1 .mark,
+      [data-sector="fashion"] .on-b2 .mark,
+      [data-sector="fashion"] .on-b3 .mark {
+        background: transparent;
+        box-shadow: inset 0 0 0 1.5px currentColor;
+      }
+      [data-sector="fashion"] .on-b1 .mark,
+      [data-sector="fashion"] .on-b3 .mark {
+        color: var(--b4);
+      }
+      [data-sector="fashion"] .on-b2 .mark {
+        color: var(--b3);
+      }
+
+      .swatches {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+      }
+      .sw {
+        font-size: 12px;
+        line-height: 1.35;
+      }
+      .sw i {
+        display: block;
+        height: 64px;
+        border-radius: 2px;
+        margin-bottom: 8px;
+        box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06);
+        transition: background 0.4s;
+      }
+      .sw b {
+        display: block;
+        font-weight: 600;
+      }
+      .sw span {
+        color: var(--mut);
+        font-variant-numeric: tabular-nums;
+      }
+      .type {
+        margin-top: 22px;
+        padding-top: 18px;
+        border-top: 1px solid var(--paper2);
+      }
+      .type .d {
+        font: 400 40px/1.05 var(--bf);
+        color: var(--b3);
+      }
+      [data-sector="fashion"] .type .d {
+        font-style: italic;
+      }
+      [data-sector="tech"] .type .d {
+        font-weight: 800;
+        letter-spacing: -0.03em;
+      }
+      .type p {
+        margin: 8px 0 0;
+        font-size: 14px;
+        color: var(--mut);
+      }
+
+      /* card */
+      .card-wrap {
+        perspective: 1000px;
+        cursor: pointer;
+        border: 0;
+        background: none;
+        padding: 0;
+        width: 100%;
+        display: block;
+      }
+      .bcard {
+        display: block;
+        position: relative;
+        aspect-ratio: 85/55;
+        transform-style: preserve-3d;
+        transition: transform 0.8s cubic-bezier(0.5, 0, 0.2, 1);
+      }
+      .card-wrap[aria-pressed="true"] .bcard {
+        transform: rotateY(180deg);
+      }
+      .face {
+        position: absolute;
+        inset: 0;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        border-radius: 6px;
+        box-shadow: 0 14px 30px -18px rgba(0, 0, 0, 0.45);
+        padding: 22px;
+        display: flex;
+        text-align: left;
+      }
+      .face.front {
+        background: var(--b1);
+        align-items: center;
+        justify-content: center;
+      }
+      .face.front .lockup {
+        color: var(--b4);
+      }
+      .face.front .mark {
+        background: var(--b4);
+        color: var(--b1);
+        width: 44px;
+        height: 44px;
+        font-size: 24px;
+      }
+      .face.front .word {
+        font-size: 26px;
+      }
+      .face.front .word small {
+        color: var(--b2);
+      }
+      [data-sector="fashion"] .face.front .mark {
+        background: transparent;
+        color: var(--b4);
+        box-shadow: inset 0 0 0 1.5px var(--b4);
+      }
+      .face.back {
+        background: var(--b4);
+        color: var(--b3);
+        transform: rotateY(180deg);
+        flex-direction: column;
+        justify-content: space-between;
+        font-size: 13px;
+      }
+      .face.back b {
+        display: block;
+        font: 400 20px/1.2 var(--bf);
+      }
+      .face.back > span {
+        display: block;
+      }
+      .face.back .rule {
+        height: 3px;
+        width: 40px;
+        background: var(--b2);
+      }
+      .flip-note {
+        margin: 10px 0 0;
+        font-size: 12.5px;
+        color: var(--mut);
+      }
+
+      /* phone */
+      .phone {
+        width: 100%;
+        max-width: 300px;
+        margin: 0 auto;
+        background: #151312;
+        border-radius: 38px;
+        padding: 11px;
+        box-shadow: 0 30px 50px -30px rgba(0, 0, 0, 0.6);
+      }
+      .screen {
+        height: 560px;
+        border-radius: 28px;
+        overflow: hidden auto;
+        background: var(--b4);
+        color: var(--b3);
+        scrollbar-width: none;
+      }
+      .screen::-webkit-scrollbar {
+        display: none;
+      }
+      .s-nav {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 30px 18px 12px;
+        background: var(--b4);
+      }
+      .s-nav .lockup {
+        gap: 8px;
+      }
+      .s-nav .mark {
+        width: 26px;
+        height: 26px;
+        font-size: 14px;
+      }
+      .s-nav .word {
+        font-size: 16px;
+      }
+      .s-nav .word small {
+        display: none;
+      }
+      .s-nav i {
+        width: 18px;
+        height: 10px;
+        border-block: 2px solid var(--b3);
+      }
+      .s-hero {
+        position: relative;
+        height: 250px;
+        overflow: hidden;
+      }
+      .s-hero img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .s-hero .app {
+        position: absolute;
+        inset: 0;
+        background: var(--b1);
+        display: grid;
+        place-items: center;
+      }
+      .app-card {
+        width: 70%;
+        background: #fff;
+        border-radius: 14px;
+        padding: 14px;
+        color: #1b1b1b;
+        font-size: 11px;
+        box-shadow: 0 20px 30px -16px rgba(0, 0, 0, 0.5);
+      }
+      .app-card b {
+        display: block;
+        font:
+          800 22px/1.2 "Archivo",
+          sans-serif;
+        margin: 2px 0 10px;
+      }
+      .bars {
+        display: flex;
+        align-items: end;
+        gap: 6px;
+        height: 54px;
+      }
+      .bars span {
+        flex: 1;
+        background: var(--b2);
+        border-radius: 3px 3px 0 0;
+      }
+      .s-body {
+        padding: 20px 18px 8px;
+      }
+      .s-body h5 {
+        margin: 0;
+        font: 400 26px/1.12 var(--bf);
+      }
+      [data-sector="fashion"] .s-body h5 {
+        font-style: italic;
+      }
+      [data-sector="tech"] .s-body h5 {
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .s-body p {
+        margin: 10px 0 16px;
+        font-size: 13px;
+        line-height: 1.5;
+        opacity: 0.8;
+      }
+      .s-btn {
+        display: block;
+        text-align: center;
+        background: var(--b1);
+        color: var(--b4);
+        padding: 12px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .s-list {
+        margin: 18px 0 0;
+        padding: 0;
+        list-style: none;
+        font-size: 13px;
+      }
+      .s-list li {
+        padding: 11px 0;
+        border-top: 1px solid color-mix(in srgb, var(--b3) 14%, transparent);
+        display: flex;
+        justify-content: space-between;
+      }
+      .s-list li span {
+        opacity: 0.6;
+      }
+      .s-foot {
+        margin-top: 18px;
+        padding: 18px;
+        background: var(--b3);
+        color: var(--b4);
+        font-size: 12px;
+        line-height: 1.6;
+      }
+      .domain {
+        margin: 14px 0 0;
+        text-align: center;
+        font-size: 13px;
+        color: var(--mut);
+      }
+      .domain b {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .reset {
+        margin: 26px auto 0;
+        display: block;
+        background: none;
+        border: 0;
+        color: var(--mut);
+        font-size: 14px;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        cursor: pointer;
+      }
+
+      /* the pilot */
+      .pilot {
+        padding: 88px 0;
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 56px;
+        align-items: center;
+      }
+      .pilot h2 {
+        font-size: clamp(30px, 4vw, 46px);
+      }
+      .pilot p {
+        color: var(--mut);
+        max-width: 32em;
+      }
+      .board {
+        background: var(--card);
+        padding: 26px;
+        border-radius: 2px;
+        box-shadow: 0 18px 40px -30px rgba(60, 40, 20, 0.45);
+      }
+      .envs {
+        display: grid;
+        grid-template-columns: repeat(10, 1fr);
+        gap: 7px;
+      }
+      .envs span {
+        aspect-ratio: 16/11;
+        border-radius: 2px;
+        background: var(--paper2);
+        position: relative;
+        overflow: hidden;
+        transition: background 0.35s;
+      }
+      .envs span::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(150deg, transparent 48%, rgba(0, 0, 0, 0.12) 49%, transparent 51%),
+          linear-gradient(30deg, transparent 48%, rgba(0, 0, 0, 0.12) 49%, transparent 51%);
+        background-size: 100% 120%;
+        background-repeat: no-repeat;
+      }
+      .envs span.done {
+        background: var(--red);
+      }
+      .envs span.done::before {
+        background:
+          linear-gradient(150deg, transparent 48%, rgba(255, 255, 255, 0.35) 49%, transparent 51%),
+          linear-gradient(30deg, transparent 48%, rgba(255, 255, 255, 0.35) 49%, transparent 51%);
+        background-size: 100% 120%;
+        background-repeat: no-repeat;
+      }
+      .envs span.prog {
+        background: #f0b6aa;
+      }
+      .week {
+        margin-top: 22px;
+      }
+      .week label {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .week input {
+        width: 100%;
+        accent-color: var(--red);
+        margin: 10px 0 0;
+      }
+      .readout {
+        margin: 18px 0 0;
+        font-size: 15px;
+        min-height: 3.2em;
+      }
+      .key {
+        display: flex;
+        gap: 18px;
+        margin-top: 12px;
+        font-size: 12px;
+        color: var(--mut);
+      }
+      .key i {
+        display: inline-block;
+        width: 14px;
+        height: 10px;
+        border-radius: 2px;
+        margin-right: 6px;
+        vertical-align: -1px;
+      }
+
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 34px 0 48px;
+        font-size: 13px;
+        color: var(--mut);
+        display: flex;
+        justify-content: space-between;
+        gap: 30px;
+        flex-wrap: wrap;
+      }
+      footer p {
+        margin: 0;
+        max-width: 46em;
+      }
+      footer b {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      @media (max-width: 980px) {
+        .open,
+        .pilot {
+          grid-template-columns: 1fr;
+          gap: 36px;
+        }
+        .kit {
+          grid-template-columns: 1fr;
+        }
+        .slip {
+          position: static;
+        }
+        .sheet {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 560px) {
+        .wrap {
+          width: calc(100% - 32px);
+        }
+        .top img {
+          height: 26px;
+        }
+        .label {
+          max-width: 80%;
+          padding: 10px 12px;
+        }
+        .label b {
+          font-size: 15px;
+        }
+        .stamp {
+          width: 52px;
+          height: 62px;
+        }
+        .seal {
+          width: 70px;
+          height: 70px;
+          margin: -35px 0 0 -35px;
+        }
+        .seal img {
+          width: 44px;
+          height: 44px;
+        }
+        .stage {
+          min-height: 320px;
+        }
+        .word {
+          font-size: 26px;
+        }
+        .swatches {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .envs {
+          grid-template-columns: repeat(8, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="wrap top">
+      <img src="img/tef-logo-ink.png" alt="The Tony Elumelu Foundation" width="800" height="159" />
+      <p>Founder Starter Kit<span>made with DZND</span></p>
+    </header>
+
+    <main>
+      <section class="wrap open">
+        <div>
+          <h1>Seed capital, and a <em>brand</em> to carry it.</h1>
+          <p class="lede">
+            Every Nigerian founder the Foundation backs receives a finished identity and a live one-page website, made
+            for their business by DZND within ten working days.
+          </p>
+          <a class="go" href="#kit" id="toKit">
+            Open a founder's kit
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 5v14M5 12l7 7 7-7" />
+            </svg>
+          </a>
+        </div>
+        <figure class="photo" style="margin: 0">
+          <img
+            src="img/tef-founders.jpg"
+            alt="Tony Elumelu Foundation entrepreneurs celebrating, one holding a Foundation gift bag"
+            width="948"
+            height="1267"
+          />
+          <figcaption>Tony Elumelu Foundation entrepreneurs. Photograph from the Foundation.</figcaption>
+        </figure>
+      </section>
+
+      <section class="parcel" id="kit">
+        <div class="wrap">
+          <h2>It arrives as part of the gift.</h2>
+          <p class="sub">Type a business and choose its field. The kit below is what that founder would open.</p>
+
+          <div class="stage" id="stage">
+            <div class="envelope">
+              <div class="env-body"></div>
+              <div class="env-flap"></div>
+              <div class="stamp" aria-hidden="true">
+                <div>TEF<br />2026</div>
+              </div>
+              <div class="label">
+                <small>For</small>
+                <b data-name>Oka House</b>
+                <small data-city-line>Ibadan, Oyo State</small>
+              </div>
+              <button type="button" class="seal" id="seal" aria-label="Break the seal and open the kit">
+                <img src="img/tef-globe.png" alt="" />
+              </button>
+            </div>
+            <p class="hint">Break the seal to open it.</p>
+
+            <div class="kit" id="kitBody" data-sector="food">
+              <aside class="slip">
+                <h3>Packing slip</h3>
+                <p class="from">From the Tony Elumelu Foundation</p>
+                <label class="field">
+                  <span>Business name</span>
+                  <input type="text" id="biz" value="Oka House" maxlength="22" autocomplete="off" />
+                </label>
+                <fieldset class="sector" id="sector">
+                  <legend>Field</legend>
+                  <label><input type="radio" name="sector" value="food" checked /> Food and farming</label>
+                  <label><input type="radio" name="sector" value="fashion" /> Fashion and tailoring</label>
+                  <label><input type="radio" name="sector" value="tech" /> Technology</label>
+                </fieldset>
+                <label class="field">
+                  <span>City</span>
+                  <select id="city">
+                    <option>Ibadan</option>
+                    <option>Aba</option>
+                    <option>Abuja</option>
+                    <option>Lagos</option>
+                    <option>Kano</option>
+                    <option>Enugu</option>
+                    <option>Port Harcourt</option>
+                  </select>
+                </label>
+                <button class="again" id="again" type="button">Show another direction</button>
+                <ul class="contents">
+                  <li>Logo, in every format</li>
+                  <li>Colours and type</li>
+                  <li>Business card, print ready</li>
+                  <li>One-page website, live</li>
+                  <li>Domain and first year of hosting</li>
+                  <li>Social profile set</li>
+                </ul>
+                <p class="made">Made by DZND for <span data-name>Oka House</span>.</p>
+              </aside>
+
+              <div class="sheet">
+                <div style="display: grid; gap: 22px">
+                  <div class="panel">
+                    <h4>Logo</h4>
+                    <div class="logo-big">
+                      <div class="lockup">
+                        <span class="mark" data-initial>O</span>
+                        <span class="word"><span data-name>Oka House</span><small data-tag>Grains, Ibadan</small></span>
+                      </div>
+                    </div>
+                    <div class="logo-row" aria-hidden="true">
+                      <div class="on-b1"><span class="mark" data-initial>O</span></div>
+                      <div class="on-b2"><span class="mark" data-initial>O</span></div>
+                      <div class="on-b3"><span class="mark" data-initial>O</span></div>
+                    </div>
+                  </div>
+                  <div class="panel">
+                    <h4>Colours and type</h4>
+                    <div class="swatches" id="swatches"></div>
+                    <div class="type">
+                      <div class="d" data-name>Oka House</div>
+                      <p id="typeNote">Young Serif for headings, Public Sans for text.</p>
+                    </div>
+                  </div>
+                  <div class="panel">
+                    <h4>Business card</h4>
+                    <button
+                      type="button"
+                      class="card-wrap"
+                      id="card"
+                      aria-pressed="false"
+                      aria-label="Flip the business card"
+                    >
+                      <span class="bcard">
+                        <span class="face front">
+                          <span class="lockup">
+                            <span class="mark" data-initial>O</span>
+                            <span class="word"
+                              ><span data-name>Oka House</span><small data-tag>Grains, Ibadan</small></span
+                            >
+                          </span>
+                        </span>
+                        <span class="face back">
+                          <span>
+                            <b>Adaeze Okafor</b>
+                            Founder
+                          </span>
+                          <span class="rule"></span>
+                          <span>
+                            +234 800 000 0000<br />
+                            <span data-domain>okahouse.com.ng</span><br />
+                            <span data-city>Ibadan</span>, Nigeria
+                          </span>
+                        </span>
+                      </span>
+                    </button>
+                    <p class="flip-note">Tap the card to turn it over.</p>
+                  </div>
+                </div>
+
+                <div class="panel">
+                  <h4>Website</h4>
+                  <div class="phone">
+                    <div class="screen">
+                      <div class="s-nav">
+                        <div class="lockup">
+                          <span class="mark" data-initial>O</span>
+                          <span class="word"><span data-name>Oka House</span></span>
+                        </div>
+                        <i aria-hidden="true"></i>
+                      </div>
+                      <div class="s-hero" id="hero"></div>
+                      <div class="s-body">
+                        <h5 id="headline">Clean grains, weighed fairly.</h5>
+                        <p id="blurb"></p>
+                        <span class="s-btn" id="cta"></span>
+                        <ul class="s-list" id="offer"></ul>
+                      </div>
+                      <div class="s-foot">
+                        <b data-name>Oka House</b><br />
+                        <span data-city>Ibadan</span>, Nigeria<br />
+                        <span data-domain>okahouse.com.ng</span>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="domain">Live at <b data-domain>okahouse.com.ng</b></p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="reset" id="reseal" hidden>Seal it again</button>
+        </div>
+      </section>
+
+      <section class="wrap pilot">
+        <div>
+          <h2>Starting with Nigerian founders.</h2>
+          <p>
+            A pilot with Nigerian founders from the 2026 cohort. Each envelope is one founder's kit. The Foundation sees
+            every kit as it is delivered, and gets a short report at the end of each week.
+          </p>
+        </div>
+        <div class="board">
+          <div class="envs" id="envs" aria-hidden="true"></div>
+          <div class="week">
+            <label for="wk"><span>Pilot week</span><span id="wkOut">Week 5 of 8</span></label>
+            <input type="range" id="wk" min="1" max="8" value="5" />
+          </div>
+          <p class="readout" id="readout"></p>
+          <div class="key">
+            <span><i style="background: var(--red)"></i>Delivered</span>
+            <span><i style="background: #f0b6aa"></i>In the studio</span>
+            <span><i style="background: var(--paper2)"></i>Waiting</span>
+          </div>
+        </div>
+      </section>
+
+      <footer class="wrap">
+        <p>
+          <b>A concept by DZND Limited for the Tony Elumelu Foundation.</b> The founders, names and figures in it are
+          samples. The designs shown are early concepts, and we'll refine them with you to suit your taste and brand.
+        </p>
+        <p>
+          Market photograph by Tunde Buremo and tailoring photograph by Oyemike Princewill, on Unsplash.
+          <a href="https://dznd.studio">dznd.studio</a>
+        </p>
+      </footer>
+    </main>
+
+    <script>
+      (() => {
+        const BRANDS = {
+          food: {
+            font: '"Young Serif", Georgia, serif',
+            fontNote: "Young Serif for headings, Public Sans for text.",
+            tag: "Grains",
+            sample: "Oka House",
+            dirs: [
+              [
+                ["Sorghum", "#8C3B1E"],
+                ["Maize", "#E8A33D"],
+                ["Kola", "#2A1E16"],
+                ["Husk", "#F6EEDF"],
+              ],
+              [
+                ["Leaf", "#2F5D3A"],
+                ["Millet", "#D9B44A"],
+                ["Soil", "#1F2A1F"],
+                ["Chaff", "#F3EFE2"],
+              ],
+              [
+                ["Pepper", "#B4441F"],
+                ["Palm oil", "#F1A93B"],
+                ["Iron pot", "#2B1A12"],
+                ["Garri", "#FBF4E8"],
+              ],
+            ],
+            headline: (c) => `Clean grains, weighed fairly, delivered across ${c}.`,
+            blurb: "Rice, beans, maize and millet, sorted and bagged the same day. Order by the bag or by the mudu.",
+            cta: "Order on WhatsApp",
+            offer: [
+              ["Ofada rice", "50 kg"],
+              ["Brown beans", "25 kg"],
+              ["Yellow maize", "Mudu"],
+            ],
+            photo: "img/grains.jpg",
+            alt: "A trader scooping grains from sacks at Bodija Market, Ibadan",
+          },
+          fashion: {
+            font: '"Bodoni Moda", Georgia, serif',
+            fontNote: "Bodoni Moda for headings, Public Sans for text.",
+            tag: "Tailors",
+            sample: "Ade Stitch",
+            dirs: [
+              [
+                ["Adire", "#1B2A4A"],
+                ["Thread", "#C9A227"],
+                ["Night", "#12161F"],
+                ["Linen", "#F4F1EA"],
+              ],
+              [
+                ["Wine", "#6B1E3A"],
+                ["Blush", "#D9A68A"],
+                ["Ebony", "#1E1216"],
+                ["Calico", "#F8F1EC"],
+              ],
+              [
+                ["Teal", "#0F3D3E"],
+                ["Ankara", "#E07A3F"],
+                ["Ink", "#0E1A1A"],
+                ["Cotton", "#F2EEE6"],
+              ],
+            ],
+            headline: (c) => `Made to measure in ${c}.`,
+            blurb: "Native wear, suits and wedding fits, cut for you and finished on time. Fittings by appointment.",
+            cta: "Book a fitting",
+            offer: [
+              ["Agbada and kaftans", "2 weeks"],
+              ["Suits", "3 weeks"],
+              ["Wedding fits", "Ask us"],
+            ],
+            photo: "img/tailor.jpg",
+            alt: "A tailor cutting thread with scissors in his workshop",
+          },
+          tech: {
+            font: '"Archivo", system-ui, sans-serif',
+            fontNote: "Archivo for headings, Public Sans for text.",
+            tag: "Software",
+            sample: "Ledgerly",
+            dirs: [
+              [
+                ["Cobalt", "#1645D6"],
+                ["Signal", "#12B886"],
+                ["Night", "#0E1325"],
+                ["Cloud", "#F4F6FB"],
+              ],
+              [
+                ["Carbon", "#141414"],
+                ["Flare", "#F25C05"],
+                ["Graphite", "#1F1F1F"],
+                ["Chalk", "#F3F1EC"],
+              ],
+              [
+                ["Violet", "#5B2EE5"],
+                ["Sun", "#FFC53D"],
+                ["Deep", "#140F2A"],
+                ["Mist", "#F6F4FF"],
+              ],
+            ],
+            headline: () => "Bookkeeping for market traders.",
+            blurb: "Record sales by voice or tap, see what you made today, and send a clean statement to your bank.",
+            cta: "Get early access",
+            offer: [
+              ["Daily sales", "Free"],
+              ["Stock alerts", "Free"],
+              ["Bank statements", "Pro"],
+            ],
+          },
+        };
+        const STATES = {
+          Ibadan: "Oyo State",
+          Aba: "Abia State",
+          Abuja: "Federal Capital Territory",
+          Lagos: "Lagos State",
+          Kano: "Kano State",
+          Enugu: "Enugu State",
+          "Port Harcourt": "Rivers State",
+        };
+
+        const $ = (s, r = document) => r.querySelector(s);
+        const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+        const root = document.documentElement;
+        const kit = $("#kitBody");
+        const biz = $("#biz");
+        const city = $("#city");
+        let sector = "food";
+        let dir = 0;
+        let touched = false;
+
+        const clean = (s) => s.replace(/\s+/g, " ").trim();
+        const slug = (s) =>
+          s
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[^a-z0-9]/g, "") || "yourbusiness";
+
+        function render() {
+          const b = BRANDS[sector];
+          const name = clean(biz.value) || b.sample;
+          const c = city.value;
+          const pal = b.dirs[dir];
+          pal.forEach(([, hex], i) => root.style.setProperty(`--b${i + 1}`, hex));
+          root.style.setProperty("--bf", b.font);
+          kit.dataset.sector = sector;
+
+          $$("[data-name]").forEach((el) => (el.textContent = name));
+          $$("[data-initial]").forEach((el) => (el.textContent = name.charAt(0).toUpperCase()));
+          $$("[data-tag]").forEach((el) => (el.textContent = `${b.tag}, ${c}`));
+          $$("[data-city]").forEach((el) => (el.textContent = c));
+          $$("[data-domain]").forEach((el) => (el.textContent = `${slug(name)}.com.ng`));
+          $("[data-city-line]").textContent = `${c}, ${STATES[c]}`;
+          $("#typeNote").textContent = b.fontNote;
+
+          $("#swatches").innerHTML = pal
+            .map(([n, hex]) => `<div class="sw"><i style="background:${hex}"></i><b>${n}</b><span>${hex}</span></div>`)
+            .join("");
+
+          const hero = $("#hero");
+          if (b.photo) {
+            hero.innerHTML = `<img src="${b.photo}" alt="${b.alt}" loading="lazy" />`;
+          } else {
+            const bars = [38, 52, 44, 70, 62, 88, 76].map((h) => `<span style="height:${h}%"></span>`).join("");
+            hero.innerHTML = `<div class="app"><div class="app-card">Today's sales<b>&#8358;184,500</b><div class="bars">${bars}</div></div></div>`;
+          }
+          $("#headline").textContent = b.headline(c);
+          $("#blurb").textContent = b.blurb;
+          $("#cta").textContent = b.cta;
+          $("#offer").innerHTML = b.offer.map(([a, z]) => `<li>${a}<span>${z}</span></li>`).join("");
+        }
+
+        $$('#sector input[name="sector"]').forEach((r) =>
+          r.addEventListener("change", () => {
+            sector = r.value;
+            dir = 0;
+            if (!touched) biz.value = BRANDS[sector].sample;
+            render();
+          }),
+        );
+        biz.addEventListener("input", () => {
+          touched = true;
+          render();
+        });
+        city.addEventListener("change", render);
+        $("#again").addEventListener("click", () => {
+          dir = (dir + 1) % BRANDS[sector].dirs.length;
+          render();
+        });
+        $("#card").addEventListener("click", (e) => {
+          const t = e.currentTarget;
+          t.setAttribute("aria-pressed", t.getAttribute("aria-pressed") === "true" ? "false" : "true");
+        });
+
+        // the envelope
+        const stage = $("#stage");
+        const reseal = $("#reseal");
+        const reduce = !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+        function openKit() {
+          if (stage.classList.contains("opened")) return;
+          stage.classList.add("opened");
+          setTimeout(
+            () => {
+              stage.classList.add("shown");
+              reseal.hidden = false;
+              biz.focus({ preventScroll: true });
+            },
+            reduce ? 0 : 900,
+          );
+        }
+        $("#seal").addEventListener("click", openKit);
+        $("#toKit").addEventListener("click", () => setTimeout(openKit, reduce ? 0 : 700));
+        reseal.addEventListener("click", () => {
+          stage.classList.remove("opened", "shown");
+          reseal.hidden = true;
+          $("#kit").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+        });
+
+        // the pilot board: sample delivery plan, 50 kits over 8 weeks
+        const envs = $("#envs");
+        envs.innerHTML = Array.from({ length: 50 }, () => "<span></span>").join("");
+        const cells = $$("span", envs);
+        const plan = [0, 3, 10, 18, 26, 34, 42, 50]; // delivered by end of each week
+        const wk = $("#wk");
+        function pilot() {
+          const w = +wk.value;
+          const done = plan[w - 1];
+          const prog = w < 8 ? Math.min(50, plan[w] + 2) : 50;
+          cells.forEach((c, i) => {
+            c.className = i < done ? "done" : i < prog ? "prog" : "";
+          });
+          $("#wkOut").textContent = `Week ${w} of 8`;
+          $("#readout").textContent =
+            w === 1
+              ? "Founders confirmed, briefs collected and the first kits started."
+              : w === 8
+                ? "All fifty kits delivered and every website live. The final report goes to the Foundation."
+                : `${done} kits delivered and ${prog - done} in the studio. Each took nine working days on average.`;
+        }
+        wk.addEventListener("input", pilot);
+
+        render();
+        pilot();
+      })();
+    </script>
+  </body>
+</html>
