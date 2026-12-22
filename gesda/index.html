@@ -871,10 +871,9 @@
       }
       .foot {
         display: grid;
-        grid-template-columns: minmax(0, 1.2fr) repeat(
-            2,
-            minmax(0, 1fr)
-          ) minmax(0, 1.3fr);
+        grid-template-columns:
+          minmax(0, 1.2fr) repeat(2, minmax(0, 1fr))
+          minmax(0, 1.3fr);
         gap: 36px;
       }
       footer img {
@@ -1669,26 +1668,27 @@
           p.setAttribute("stroke", t[2]);
           p.setAttribute("stroke-linecap", "round");
           p.setAttribute("fill", "none");
-          const inner = document.createElementNS(NS, "path");
-          inner.setAttribute("d", arc(a0 + 6, a1 - 6, R - 40));
-          inner.setAttribute("stroke", t[2]);
-          inner.setAttribute("stroke-opacity", ".35");
-          inner.setAttribute("stroke-width", "2");
-          inner.setAttribute("fill", "none");
-          g.append(hit, p, inner);
+          g.append(hit, p);
           t[4].forEach((_, k) => {
             const a =
               a0 + 8 + ((a1 - a0 - 16) * k) / Math.max(1, t[4].length - 1);
-            const rr = R - 40 - ((k * 23) % 3) * 30;
-            const x = C + rr * Math.cos(((a - 90) * Math.PI) / 180),
-              y = C + rr * Math.sin(((a - 90) * Math.PI) / 180);
-            const c = document.createElementNS(NS, "circle");
-            c.setAttribute("cx", x);
-            c.setAttribute("cy", y);
-            c.setAttribute("r", 6);
-            c.setAttribute("fill", t[2]);
-            c.setAttribute("class", "node");
-            g.append(c);
+            const r0 = R - 34,
+              r1 = R - 34 - (18 + ((k * 23) % 3) * 16);
+            const pt = (r) => [
+              C + r * Math.cos(((a - 90) * Math.PI) / 180),
+              C + r * Math.sin(((a - 90) * Math.PI) / 180),
+            ];
+            const [x0, y0] = pt(r0),
+              [x1, y1] = pt(r1);
+            const tk = document.createElementNS(NS, "line");
+            tk.setAttribute("x1", x0);
+            tk.setAttribute("y1", y0);
+            tk.setAttribute("x2", x1);
+            tk.setAttribute("y2", y1);
+            tk.setAttribute("stroke", t[2]);
+            tk.setAttribute("stroke-width", 3);
+            tk.setAttribute("stroke-linecap", "round");
+            g.append(tk);
           });
           g.addEventListener("click", () => pickTrend(i));
           ring.append(g);
@@ -1800,7 +1800,7 @@
         const imgs = {};
         progs.forEach(([, , src]) => {
           if (!imgs[src]) {
-            imgs[src] = el("img", { src, alt: "", loading: "lazy" });
+            imgs[src] = el("img", { src, alt: "" });
             fig.append(imgs[src]);
           }
         });
