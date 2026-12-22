@@ -924,21 +924,14 @@
         content: "";
         position: absolute;
         inset: 0;
-        background:
-          linear-gradient(150deg, transparent 48%, rgba(0, 0, 0, 0.12) 49%, transparent 51%),
-          linear-gradient(30deg, transparent 48%, rgba(0, 0, 0, 0.12) 49%, transparent 51%);
-        background-size: 100% 120%;
-        background-repeat: no-repeat;
+        background: rgba(80, 50, 20, 0.1);
+        clip-path: polygon(0 0, 100% 0, 50% 58%);
       }
       .envs span.done {
         background: var(--red);
       }
       .envs span.done::before {
-        background:
-          linear-gradient(150deg, transparent 48%, rgba(255, 255, 255, 0.35) 49%, transparent 51%),
-          linear-gradient(30deg, transparent 48%, rgba(255, 255, 255, 0.35) 49%, transparent 51%);
-        background-size: 100% 120%;
-        background-repeat: no-repeat;
+        background: rgba(255, 255, 255, 0.24);
       }
       .envs span.prog {
         background: #f0b6aa;
