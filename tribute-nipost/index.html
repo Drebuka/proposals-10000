@@ -129,15 +129,6 @@
       section {
         padding: 96px 0;
       }
-      .label {
-        font-family: var(--mono);
-        font-size: 13px;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--navy);
-        opacity: 0.7;
-        margin-bottom: 18px;
-      }
       h2 {
         font-weight: 900;
         font-size: clamp(36px, 5vw, 64px);
@@ -157,12 +148,8 @@
         background: var(--navy);
         color: #fff;
       }
-      .kept h2,
-      .kept .label {
+      .kept h2 {
         color: #fff;
-      }
-      .kept .label {
-        opacity: 0.6;
       }
       .compare {
         position: relative;
@@ -181,7 +168,7 @@
       .compare .after {
         position: absolute;
         inset: 0;
-        clip-path: inset(0 0 0 var(--cut, 50%));
+        clip-path: inset(0 calc(100% - var(--cut, 60%)) 0 0);
       }
       .newsign {
         position: absolute;
@@ -683,8 +670,7 @@
         background: var(--navy);
         color: #fff;
       }
-      .track-sec h2,
-      .track-sec .label {
+      .track-sec h2 {
         color: #fff;
       }
       .track-grid {
@@ -969,13 +955,12 @@
 
     <section class="kept">
       <div class="wrap">
-        <div class="label">What we kept</div>
         <h2>The dove, the yellow, the stamp.</h2>
         <p class="lede">
           Everyone already knows them. So we kept all three and drew them again,
           cleaner, for the next forty years.
         </p>
-        <div class="compare" style="--cut: 50%">
+        <div class="compare" style="--cut: 60%">
           <img
             src="img/uromi.jpg"
             alt="NIPOST post office sign with the dove, Uromi, Edo State"
@@ -994,20 +979,19 @@
             type="range"
             min="0"
             max="100"
-            value="50"
+            value="60"
             aria-label="Compare today's sign with the concept"
           />
         </div>
         <div class="compare-cap">
-          <span>Uromi, Edo, today</span
-          ><span>The same corner, in the concept</span>
+          <span>The same corner, in the concept</span
+          ><span>Uromi, Edo, today</span>
         </div>
       </div>
     </section>
 
     <section>
       <div class="wrap">
-        <div class="label">The mark</div>
         <h2>A stamp you can read from across the road.</h2>
         <div class="mark-grid">
           <div class="mark-big">
@@ -1053,7 +1037,6 @@
 
     <section class="type">
       <div class="wrap">
-        <div class="label">Lettering and colour</div>
         <h2>Set in the lettering of the road.</h2>
         <div class="specimen">NIPOST</div>
         <div class="type-row">
@@ -1079,7 +1062,6 @@
 
     <section>
       <div class="wrap">
-        <div class="label">The Marina pattern</div>
         <h2>Borrowed from the General Post Office.</h2>
         <p class="lede">
           The crosses on the Marina facade in Lagos have been there for decades.
@@ -1092,7 +1074,6 @@
               alt="Facade of the General Post Office, Marina, Lagos, with interlocking crosses"
               width="1040"
               height="468"
-              loading="lazy"
             />
             <figcaption>General Post Office, Marina, Lagos</figcaption>
           </figure>
@@ -1121,7 +1102,6 @@
 
     <section class="stamps-sec">
       <div class="wrap">
-        <div class="label">Stamps</div>
         <h2>Post offices of Nigeria.</h2>
         <div class="stamps">
           <figure class="stamp">
@@ -1134,7 +1114,6 @@
                 src="img/gpo-marina.jpg"
                 alt="General Post Office, Marina, Lagos"
                 style="object-position: 30% 50%"
-                loading="lazy"
               />
               <div class="stamp-meta">
                 <b>₦50</b><span>Marina<br />Lagos</span>
@@ -1154,7 +1133,6 @@
                 src="img/uromi.jpg"
                 alt="Post office sign, Uromi, Edo State"
                 style="object-position: 8% 50%"
-                loading="lazy"
               />
               <div class="stamp-meta">
                 <b>₦100</b><span>Uromi<br />Edo</span>
@@ -1174,7 +1152,6 @@
                 src="img/kano.jpg"
                 alt="Post office with breeze-block walls, Kano State"
                 style="object-position: 40% 50%"
-                loading="lazy"
               />
               <div class="stamp-meta">
                 <b>₦150</b><span>Kano<br />State</span>
@@ -1194,7 +1171,6 @@
                 src="img/ichi.jpg"
                 alt="Arched windows of Ichi post office, Nnewi, Anambra State"
                 style="object-position: 30% 50%"
-                loading="lazy"
               />
               <div class="stamp-meta">
                 <b>₦200</b><span>Ichi, Nnewi<br />Anambra</span>
@@ -1211,7 +1187,6 @@
 
     <section>
       <div class="wrap">
-        <div class="label">On the move</div>
         <h2>Envelopes and parcels.</h2>
         <div class="mail-grid">
           <div class="envelope">
@@ -1262,7 +1237,6 @@
     <section class="track-sec">
       <div class="wrap track-grid">
         <div>
-          <div class="label">Tracking</div>
           <h2>Down to the building.</h2>
           <p class="lede">
             The new postcode points to a single building. Tracking can follow
@@ -1291,7 +1265,6 @@
 
     <section class="story">
       <div class="wrap">
-        <div class="label">Why we made this</div>
         <h2>A letter back.</h2>
         <p>
           Most of us posted our first letter under that dove. It stood outside
