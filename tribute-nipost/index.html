@@ -45,6 +45,7 @@
       img {
         display: block;
         max-width: 100%;
+        height: auto;
       }
       a {
         color: inherit;
@@ -177,33 +178,32 @@
         width: 17.4%;
         height: 22.6%;
         background: var(--navy);
-        display: grid;
-        grid-template-rows: 62% 38%;
-        padding: 4%;
+        container-type: size;
+        padding: 7cqh 8cqw;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
         box-shadow: 0 0 0 2px #0d1238;
-        transform: perspective(600px) rotateY(3deg);
       }
       .newsign svg {
-        height: 100%;
-        width: auto;
-        justify-self: start;
+        height: 46cqh;
+        width: 46cqh;
       }
       .newsign span {
         color: #fff;
         font-weight: 900;
-        font-size: clamp(9px, 1.7vw, 22px);
-        line-height: 1;
-        align-self: end;
+        font-size: 19cqw;
+        line-height: 0.9;
         letter-spacing: 0.01em;
       }
       .newsign span b {
         display: block;
         font-weight: 600;
-        font-size: 0.55em;
+        font-size: 0.42em;
         color: var(--yellow);
-        letter-spacing: 0.06em;
+        letter-spacing: 0.08em;
         text-transform: uppercase;
-        margin-top: 0.35em;
+        margin-top: 0.4em;
       }
       .handle {
         position: absolute;
@@ -883,11 +883,6 @@
           <use href="#dove-body" fill="#fff" />
           <use href="#dove-wing" fill="#fff" />
         </symbol>
-        <symbol id="stamp-n" viewBox="0 0 200 200">
-          <path class="perf" fill="#1C2463" d="" />
-          <use href="#dove-body" fill="#fff" />
-          <use href="#dove-wing" fill="#F6C318" />
-        </symbol>
         <symbol id="postmark" viewBox="0 0 240 120">
           <g fill="none" stroke="#1C2463" stroke-width="3">
             <circle cx="60" cy="60" r="50" />
@@ -1021,7 +1016,7 @@
             <div class="word">NIPOST<small>Nigerian Postal Service</small></div>
           </div>
           <div class="lk-b lockup">
-            <svg viewBox="0 0 200 200"><use href="#stamp-n" /></svg>
+            <svg viewBox="0 0 200 200"><use href="#stamp-y" /></svg>
             <div class="word">NIPOST</div>
           </div>
           <div class="lk-c lockup">
@@ -1353,13 +1348,13 @@
         // Marina pattern: plus-shaped crosses tile the plane on the lattice (2,1) and (-1,2).
         const pat = document.getElementById("pat");
         const sets = {
-          brand: ["#1C2463", "#F6C318", "#F3EEE3", "#3A4389", "#F9DC7A"],
-          marina: ["#7FA98C", "#8C5A4B", "#EDEAE0", "#C9D8C6", "#5E3B31"],
+          brand: ["#F6C318", "#F3EEE3", "#2E3780", "#F3EEE3", "#F9DC7A"],
+          marina: ["#7FA98C", "#EDEAE0", "#8C5A4B", "#EDEAE0", "#C9D8C6"],
         };
-        const u = 26;
+        const u = 34;
         const drawPattern = (set) => {
           const cols = sets[set];
-          let out = `<rect width="1040" height="468" fill="${set === "brand" ? "#14183F" : "#1d1d1b"}"/>`;
+          let out = `<rect width="1040" height="468" fill="${set === "brand" ? "#1C2463" : "#2B2522"}"/>`;
           for (let i = -20; i < 40; i++) {
             for (let j = -20; j < 40; j++) {
               const cx = (2 * i - j) * u,
