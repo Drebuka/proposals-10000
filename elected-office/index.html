@@ -11,7 +11,7 @@
       href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="kit.css?v=3" />
+    <link rel="stylesheet" href="kit.css?v=4" />
   </head>
   <body>
     <header class="cover">
@@ -92,6 +92,14 @@
         <div>
           <h2>Letterhead</h2>
           <p class="why">The first letter to constituents sets the tone for four years.</p>
+          <div class="slip">
+            <div class="m" data-mark></div>
+            <div>
+              <p class="slip-w">With compliments</p>
+              <p><span data-o="title"></span> <span data-o="name"></span></p>
+              <small data-o="office.address"></small>
+            </div>
+          </div>
         </div>
         <div class="sheet">
           <div class="sheet-head">
@@ -150,7 +158,13 @@
           <a class="go" href="site.html">Open the website</a>
         </div>
         <a class="frame" href="site.html" aria-label="Open the constituency website">
-          <iframe src="site.html" title="Constituency website preview" loading="lazy" tabindex="-1"></iframe>
+          <iframe
+            scrolling="no"
+            src="site.html"
+            title="Constituency website preview"
+            loading="lazy"
+            tabindex="-1"
+          ></iframe>
         </a>
       </section>
 
@@ -160,8 +174,8 @@
         <div class="merch">
           <figure class="tee">
             <img data-photo="tee" alt="Thank-you tour T-shirt" />
-            <div class="print">
-              <div class="pm" data-mark="var(--paper)"></div>
+            <div class="print" aria-hidden="true">
+              <div class="pm" data-mark></div>
               <b>Thank you</b>
               <span data-o="place"></span>
             </div>
@@ -229,8 +243,8 @@
       </p>
     </footer>
 
-    <script src="office.js?v=3"></script>
-    <script src="apply.js?v=3"></script>
+    <script src="office.js?v=4"></script>
+    <script src="apply.js?v=4"></script>
     <script>
       (function () {
         const O = window.OFFICE;
