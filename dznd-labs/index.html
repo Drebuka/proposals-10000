@@ -1,0 +1,1013 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DZND Labs redesign</title>
+    <meta
+      name="claude:search"
+      content="A redesign mock-up of the Labs page on the DZND website. Visitors pick a product from a list and its real screens light up on a dark workbench in that product's own colour, then try the eventOS door scanner and tilt DZND PLAY cards. A studio product page, like a hardware maker's catalogue."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #101115;
+        --ink: #ecedf0;
+        --dim: #8b8e98;
+        --line: rgb(255 255 255 / 0.12);
+        --tint: #5b6cf0;
+        --wide: "wdth" 118;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        scroll-padding-top: 72px;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.55 Archivo,
+          "Helvetica Neue",
+          Arial,
+          sans-serif;
+        overflow-x: clip;
+      }
+      a {
+        color: inherit;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      .wrap {
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 0 clamp(16px, 4vw, 48px);
+      }
+
+      /* nav, as on dznd.studio */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgb(16 17 21 / 0.86);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      header .wrap {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        height: 64px;
+      }
+      header img {
+        height: 20px;
+        filter: invert(1);
+      }
+      nav {
+        display: flex;
+        gap: clamp(14px, 2.4vw, 32px);
+        margin-left: auto;
+        font-size: 14px;
+        color: var(--dim);
+      }
+      nav a {
+        text-decoration: none;
+      }
+      nav a:hover,
+      nav a[aria-current] {
+        color: var(--ink);
+      }
+      @media (max-width: 760px) {
+        nav a:not([aria-current]):not(:last-child) {
+          display: none;
+        }
+      }
+
+      /* the bench */
+      .bench {
+        position: relative;
+        isolation: isolate;
+        padding: clamp(28px, 5vw, 64px) 0 clamp(40px, 6vw, 88px);
+      }
+      .bench::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: radial-gradient(
+            60% 70% at var(--gx, 70%) var(--gy, 40%),
+            color-mix(in oklab, var(--tint) 38%, transparent),
+            transparent 70%
+          ),
+          linear-gradient(
+            180deg,
+            color-mix(in oklab, var(--tint) 14%, var(--bg)),
+            var(--bg) 85%
+          );
+        transition: background 0.6s;
+      }
+      .head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 8px 24px;
+        margin-bottom: clamp(24px, 4vw, 48px);
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(40px, 6vw, 72px);
+        line-height: 1;
+        font-weight: 700;
+        font-variation-settings: "wdth" 125;
+        letter-spacing: -0.02em;
+      }
+      .head p {
+        margin: 0;
+        color: var(--dim);
+        font-size: 17px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: clamp(24px, 4vw, 64px);
+        align-items: start;
+      }
+      .list h2 {
+        margin: 28px 0 6px;
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--dim);
+      }
+      .list h2:first-child {
+        margin-top: 0;
+      }
+      .list ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .list button {
+        display: block;
+        width: 100%;
+        padding: 4px 0;
+        border: 0;
+        background: none;
+        color: rgb(236 237 240 / 0.34);
+        font: inherit;
+        font-size: clamp(24px, 2.6vw, 36px);
+        line-height: 1.12;
+        font-weight: 600;
+        font-variation-settings: var(--wide);
+        letter-spacing: -0.015em;
+        text-align: left;
+        cursor: pointer;
+        transition:
+          color 0.2s,
+          transform 0.25s;
+      }
+      .list button:hover {
+        color: rgb(236 237 240 / 0.7);
+      }
+      .list button[aria-selected="true"] {
+        color: var(--ink);
+        transform: translateX(10px);
+      }
+      .list button:focus-visible {
+        outline: 2px solid var(--tint);
+        outline-offset: 4px;
+      }
+
+      .stage {
+        position: sticky;
+        top: 88px;
+      }
+      .rig {
+        position: relative;
+        perspective: 1400px;
+        aspect-ratio: 16 / 11;
+      }
+      .tilt {
+        position: absolute;
+        inset: 0;
+        transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+        transform-style: preserve-3d;
+        transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      .screen {
+        position: absolute;
+        inset: 0 8% 6% 0;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #000;
+        box-shadow:
+          0 40px 80px -30px rgb(0 0 0 / 0.8),
+          0 0 0 1px rgb(255 255 255 / 0.1);
+      }
+      .bar {
+        height: 26px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0 12px;
+        background: #1b1c21;
+        font-size: 11px;
+        color: var(--dim);
+      }
+      .bar i {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #34363e;
+        box-shadow:
+          14px 0 #34363e,
+          28px 0 #34363e;
+        margin-right: 28px;
+      }
+      .screen img {
+        width: 100%;
+        height: calc(100% - 26px);
+        object-fit: cover;
+        object-position: top;
+      }
+      .phone {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: 23%;
+        aspect-ratio: 9 / 19.5;
+        border-radius: 22px;
+        padding: 5px;
+        background: #0b0b0d;
+        box-shadow:
+          0 30px 60px -20px rgb(0 0 0 / 0.9),
+          0 0 0 1px rgb(255 255 255 / 0.14);
+        transform: translateZ(40px);
+      }
+      .phone img {
+        width: 100%;
+        height: 100%;
+        border-radius: 18px;
+        object-fit: cover;
+        object-position: top;
+      }
+      .swap {
+        animation: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(14px) scale(0.985);
+        }
+      }
+      .about {
+        margin-top: 28px;
+        max-width: 560px;
+      }
+      .about h3 {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 600;
+      }
+      .about p {
+        margin: 8px 0 16px;
+        color: #c3c5cc;
+      }
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 28px;
+        font-size: 15px;
+      }
+      .links a {
+        text-decoration: none;
+        border-bottom: 1px solid color-mix(in oklab, var(--tint) 70%, white);
+        padding-bottom: 2px;
+      }
+      .links span {
+        color: var(--dim);
+      }
+
+      /* below the bench */
+      section.room {
+        border-top: 1px solid var(--line);
+        padding: clamp(56px, 8vw, 120px) 0;
+      }
+      .split {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: clamp(24px, 5vw, 80px);
+        align-items: center;
+      }
+      .room h2 {
+        margin: 0 0 14px;
+        font-size: clamp(32px, 4.4vw, 52px);
+        line-height: 1.05;
+        font-weight: 700;
+        font-variation-settings: "wdth" 120;
+        letter-spacing: -0.02em;
+      }
+      .room p {
+        margin: 0 0 20px;
+        color: #c3c5cc;
+        max-width: 460px;
+      }
+
+      /* eventOS at the door */
+      .door {
+        --tint: #5b6cf0;
+      }
+      .states {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 8px 0 24px;
+      }
+      .states button {
+        min-height: 44px;
+        padding: 0 16px;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--dim);
+        font: inherit;
+        font-size: 15px;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          color 0.2s,
+          border-color 0.2s;
+      }
+      .states button[aria-pressed="true"] {
+        background: var(--c);
+        border-color: var(--c);
+        color: #fff;
+      }
+      .states button:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 2px;
+      }
+      .scanner {
+        justify-self: center;
+        width: min(380px, 100%);
+        border-radius: 28px;
+        padding: 8px;
+        background: #0b0b0d;
+        box-shadow:
+          0 0 0 1px rgb(255 255 255 / 0.14),
+          0 0 120px -20px var(--c, #1e6b4e);
+        transition: box-shadow 0.4s;
+      }
+      .scanner img {
+        border-radius: 22px;
+      }
+
+      /* PLAY cards */
+      .play {
+        --tint: #d4a03a;
+        background: radial-gradient(
+          70% 60% at 70% 50%,
+          rgb(212 160 58 / 0.16),
+          transparent 70%
+        );
+      }
+      .hand {
+        display: flex;
+        justify-content: center;
+        gap: 0;
+        perspective: 1000px;
+        padding: 20px 0;
+      }
+      .card {
+        width: 32%;
+        max-width: 230px;
+        margin: 0 -2%;
+        border-radius: 12px;
+        transform: rotate(var(--r)) translateY(var(--y));
+        transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+        cursor: grab;
+        position: relative;
+        touch-action: pan-y;
+      }
+      .card img {
+        border-radius: 12px;
+        box-shadow: 0 30px 50px -20px rgb(0 0 0 / 0.9);
+        pointer-events: none;
+      }
+      .card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 12px;
+        background: radial-gradient(
+          circle at var(--sx, 50%) var(--sy, 50%),
+          rgb(255 255 255 / 0.35),
+          transparent 45%
+        );
+        mix-blend-mode: overlay;
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .card:hover {
+        z-index: 2;
+      }
+      .card:hover::after {
+        opacity: 1;
+      }
+
+      /* Living Pages */
+      .living {
+        --tint: #4b78c4;
+      }
+      .living img {
+        border-radius: 8px;
+        max-height: 620px;
+        margin-left: auto;
+      }
+
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 40px 0 56px;
+        color: var(--dim);
+        font-size: 14px;
+      }
+      footer .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      @media (max-width: 900px) {
+        .grid,
+        .split {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .stage {
+          position: static;
+          order: -1;
+        }
+        .list {
+          display: flex;
+          gap: 4px 20px;
+          overflow-x: auto;
+          scroll-snap-type: x mandatory;
+          padding-bottom: 8px;
+        }
+        .list h2 {
+          display: none;
+        }
+        .list ul {
+          display: contents;
+        }
+        .list li {
+          flex: none;
+          scroll-snap-align: start;
+        }
+        .list button {
+          font-size: 22px;
+          white-space: nowrap;
+        }
+        .list button[aria-selected="true"] {
+          transform: none;
+        }
+        .living img {
+          margin: 0 auto;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+        .tilt {
+          transform: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a href="https://dznd.studio/" aria-label="DZND home"
+          ><img src="img/wordmark.svg" alt="DZND"
+        /></a>
+        <nav aria-label="Primary">
+          <a href="https://dznd.studio/studio">Studio</a>
+          <a href="https://dznd.studio/services">Services</a>
+          <a href="https://dznd.studio/labs" aria-current="page">Labs</a>
+          <a href="https://dznd.studio/objects">Objects</a>
+          <a href="https://dznd.studio/dzn-doc">DZN.doc</a>
+          <a href="https://dznd.studio/about">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="bench" id="bench">
+        <div class="wrap">
+          <div class="head">
+            <h1>Labs</h1>
+            <p>The product and technology arm of DZND.</p>
+          </div>
+          <div class="grid">
+            <div
+              class="list"
+              role="tablist"
+              aria-label="What Labs has built"
+              aria-orientation="vertical"
+            ></div>
+            <div class="stage" id="stage" role="tabpanel" aria-live="polite">
+              <div class="rig" id="rig">
+                <div class="tilt">
+                  <div class="screen">
+                    <div class="bar"><i></i><span id="url"></span></div>
+                    <img id="shot" alt="" />
+                  </div>
+                  <div class="phone" id="phone"><img id="pshot" alt="" /></div>
+                </div>
+              </div>
+              <div class="about">
+                <h3 id="kicker"></h3>
+                <p id="summary"></p>
+                <div class="links" id="links"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="room door">
+        <div class="wrap split">
+          <div>
+            <h2>eventOS at the door</h2>
+            <p>
+              Validate tickets, manage entrances and monitor attendance without
+              losing visibility when the crowd arrives. Scan a ticket and see
+              what the steward sees.
+            </p>
+            <div class="states" id="states"></div>
+            <div class="links">
+              <a href="https://dznd.studio/labs/eventos">Open the case study</a>
+              <a href="https://eventos.ng">eventos.ng</a>
+            </div>
+          </div>
+          <div class="scanner" id="scanner">
+            <img
+              id="scan"
+              src="img/scan-valid.webp"
+              alt="eventOS scanner: valid"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="room play">
+        <div class="wrap split">
+          <div>
+            <h2>DZND PLAY</h2>
+            <p>
+              DZND’s own arcade: original games on one shelf of 8-bit
+              cartridges, cards to collect in a Binder, and one player across
+              all of it.
+            </p>
+            <div class="links">
+              <a href="https://dznd.studio/?play">Play now</a>
+              <a href="https://dznd.studio/labs/dznd-play"
+                >Open the case study</a
+              >
+            </div>
+          </div>
+          <div class="hand" id="hand"></div>
+        </div>
+      </section>
+
+      <section class="room living">
+        <div class="wrap split">
+          <div>
+            <h2>Living Pages</h2>
+            <p>
+              A way for a printed page to carry moving media. Point a phone’s
+              browser at the page and the image on it starts to play, with no
+              app to install.
+            </p>
+            <div class="links">
+              <a href="https://dznd.studio/ar/living-memories/"
+                >Open Living Memories</a
+              >
+              <a href="https://dznd.studio/labs/living-pages"
+                >Open the case study</a
+              >
+            </div>
+          </div>
+          <img
+            src="img/living.webp"
+            alt="Living Pages: a printed book whose pages carry moving media"
+            loading="lazy"
+          />
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>The client hands it over. DZND handles it.</span>
+        <span>© 2026 DZND</span>
+      </div>
+    </footer>
+
+    <script>
+      {
+        const S = "https://dznd.studio";
+        const works = [
+          {
+            id: "eventos",
+            g: 0,
+            name: "eventOS",
+            tint: "#5b6cf0",
+            shot: "eventos-home",
+            phone: "eventos-phone",
+            url: "eventos.ng",
+            kicker: "Event operating system",
+            summary:
+              "DZND Labs’ event platform. It carries one event from setup and ticket sales, through the door on the night, to the audience work afterwards, and lets partner websites sell tickets through it.",
+            state: "Live",
+            live: "https://eventos.ng",
+            case: "/labs/eventos",
+          },
+          {
+            id: "dznd-play",
+            g: 0,
+            name: "DZND PLAY",
+            tint: "#d4a03a",
+            shot: "play-holder",
+            phone: "play-pack",
+            url: "dznd.studio/play",
+            kicker: "The house’s arcade",
+            summary:
+              "Original games on one shelf of 8-bit cartridges, cards to collect in a Binder, a community to talk, trade and duel in, and one player across all of it.",
+            state: "Live",
+            live: S + "/?play",
+            case: "/labs/dznd-play",
+          },
+          {
+            id: "living-pages",
+            g: 0,
+            name: "Living Pages",
+            tint: "#4b78c4",
+            shot: "living",
+            url: "dznd.studio/ar/living-memories",
+            kicker: "Augmented reality publishing",
+            summary:
+              "A way for a printed page to carry moving media. Point a phone’s browser at the page and the image on it starts to play, with no app to install.",
+            state: "Prototype",
+            live: S + "/ar/living-memories/",
+            case: "/labs/living-pages",
+            fit: "contain",
+            lt: "Open Living Memories",
+          },
+          {
+            id: "xcrotrust",
+            g: 1,
+            name: "XcroTrust",
+            tint: "#22a58a",
+            shot: "xcro-home",
+            phone: "xcro-phone",
+            url: "xcrotrust.com",
+            kicker: "Escrow payments",
+            summary:
+              "Escrow for Nigerian buyers and sellers. The buyer’s money is held by a licensed custody partner until the seller delivers and the buyer confirms. DZND took the product from the XcroPay name to a working V1.",
+            state: "Live",
+            live: "https://xcrotrust.com",
+            case: "/studio/xcrotrust",
+          },
+          {
+            id: "nutriflux",
+            g: 1,
+            name: "Nutriflux",
+            tint: "#7ab032",
+            shot: "nutri-home",
+            phone: "nutri-phone",
+            url: "nutriflux.org",
+            kicker: "AI nutrition companion",
+            summary:
+              "An AI nutrition companion for Nigerian users. DZND designed the brand and its mascot, Kiro, built the iOS and Android app with its API, and made the public website.",
+            state: "Live",
+            live: "https://nutriflux.org",
+            case: "/studio/nutriflux",
+          },
+          {
+            id: "brightside-website",
+            g: 1,
+            name: "Brightside",
+            tint: "#e0447f",
+            shot: "bright-home",
+            phone: "bright-phone",
+            url: "brightsidecorp.shop",
+            kicker: "Ordering site, photo booth and events",
+            summary:
+              "Built for a Lagos cocktail brand that sells by DM: an order builder that writes the WhatsApp message, a photo booth, a quiz, a pinboard, and an events page that reads from eventOS.",
+            state: "Live",
+            live: "https://brightsidecorp.shop",
+            case: "/labs/brightside-website",
+          },
+          {
+            id: "elmina-ar",
+            g: 1,
+            name: "Elmina, in AR",
+            tint: "#c9a86a",
+            shot: "elmina-home",
+            phone: "elmina-phone",
+            url: "drebuka.github.io/show",
+            kicker: "3D viewer and AR placement on the web",
+            summary:
+              "An exhibition’s model of Elmina Castle, on the web: turned on any screen, read in three story layers, then placed on a table or at walking size through a phone’s camera, with no app to install.",
+            state: "Live",
+            live: "https://drebuka.github.io/show",
+            case: "/labs/elmina-ar",
+          },
+          {
+            id: "kilogbede-records",
+            g: 1,
+            name: "Kilogbede Records",
+            tint: "#3f6fb0",
+            shot: "krl-home",
+            url: "Kilogbede Records",
+            kicker: "Label platform and commerce",
+            summary:
+              "The home of MAVO and the KRL roster, and the systems behind it: the label website, a store on its own domain, and ticketing through eventOS, all run from one admin.",
+            state: "Kept in the Museum",
+            case: "/studio/kilogbede-records",
+          },
+          {
+            id: "same-house-records",
+            g: 1,
+            name: "Same House Records",
+            tint: "#da1336",
+            shot: "shr-home",
+            phone: "shr-phone",
+            url: "samehouserecords.com",
+            kicker: "Label identity and website",
+            summary:
+              "Different sounds. Same house. An independent Nigerian label giving original voices room to become themselves.",
+            state: "Live",
+            live: "https://samehouserecords.com",
+            case: "/studio/same-house-records",
+          },
+          {
+            id: "mofe-live",
+            g: 1,
+            name: "MOFE.live",
+            tint: "#a7774f",
+            shot: "mofe-home",
+            url: "mofe.live",
+            kicker: "Release campaign site",
+            summary:
+              "A campaign site for MOFE, MAVO’s single on Kilogbede Records. The release, the story behind it and a merch drop, in one place.",
+            state: "Live",
+            case: "/studio/mofe-live",
+          },
+          {
+            id: "kilos-kubicle",
+            g: 1,
+            name: "Kilo’s Kubicle",
+            tint: "#c8893a",
+            shot: "kubicle-home",
+            url: "Kilo’s Kubicle",
+            kicker: "E-commerce website",
+            summary:
+              "Kilogbede Records’ standalone merchandise storefront and commerce experience.",
+            state: "Kept in the Museum",
+            case: "/studio/kilos-kubicle",
+          },
+          {
+            id: "peyn",
+            g: 1,
+            name: "PEYN",
+            tint: "#e0a526",
+            shot: "peyn-home",
+            phone: "peyn-phone",
+            url: "PEYN",
+            kicker: "Token launch site",
+            summary:
+              "A launch site for the PEYN token. It puts what buyers check first, the contract, the trading pair and the whitepaper, within one tap.",
+            state: "Kept in the Museum",
+            case: "/studio/peyn",
+          },
+        ];
+        const groups = [
+          "DZND makes its own products.",
+          "DZND builds for its clients.",
+        ];
+        const $ = (i) => document.getElementById(i);
+        const list = document.querySelector(".list");
+        const bench = $("bench");
+        const esc = (s) =>
+          s.replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+
+        list.innerHTML = groups
+          .map(
+            (h, g) =>
+              `<h2>${h}</h2><ul>${works
+                .filter((w) => w.g === g)
+                .map(
+                  (w) =>
+                    `<li><button role="tab" id="t-${w.id}" aria-controls="stage" aria-selected="false" data-id="${w.id}">${esc(w.name)}</button></li>`,
+                )
+                .join("")}</ul>`,
+          )
+          .join("");
+        const tabs = [...list.querySelectorAll("button")];
+
+        // warm the cache so a switch never waits
+        works.forEach((w) =>
+          [w.shot, w.phone]
+            .filter(Boolean)
+            .forEach((s) => (new Image().src = `img/${s}.webp`)),
+        );
+
+        let cur = null;
+        function show(id, focus) {
+          const w = works.find((x) => x.id === id) || works[0];
+          if (cur === w.id) return;
+          cur = w.id;
+          tabs.forEach((t) => {
+            const on = t.dataset.id === w.id;
+            t.setAttribute("aria-selected", on);
+            t.tabIndex = on ? 0 : -1;
+            if (on && focus) t.focus();
+            if (on && innerWidth <= 900)
+              t.scrollIntoView({
+                block: "nearest",
+                inline: "center",
+                behavior: "smooth",
+              });
+          });
+          bench.style.setProperty("--tint", w.tint);
+          document
+            .querySelector(".stage")
+            .setAttribute("aria-labelledby", "t-" + w.id);
+          const shot = $("shot");
+          shot.src = `img/${w.shot}.webp`;
+          shot.alt = `${w.name}, ${w.kicker.toLowerCase()}`;
+          shot.style.objectFit = w.fit || "cover";
+          $("url").textContent = w.url;
+          const ph = $("phone");
+          ph.hidden = !w.phone;
+          if (w.phone) {
+            $("pshot").src = `img/${w.phone}.webp`;
+            $("pshot").alt = `${w.name} on a phone`;
+          }
+          $("kicker").textContent = w.kicker;
+          $("summary").textContent = w.summary;
+          $("links").innerHTML =
+            `<a href="${S}${w.case}">Open the case study</a>` +
+            (w.live
+              ? `<a href="${w.live}">${esc(w.lt || w.state + " at " + w.url)}</a>`
+              : `<span>${w.state}</span>`);
+          for (const el of [$("rig"), document.querySelector(".about")]) {
+            el.classList.remove("swap");
+            void el.offsetWidth;
+            el.classList.add("swap");
+          }
+          if (location.hash.slice(1) !== w.id)
+            history.replaceState(null, "", "#" + w.id);
+        }
+
+        list.addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (b) show(b.dataset.id);
+        });
+        // a fine pointer previews on hover, as a product shelf does
+        if (matchMedia("(hover: hover)").matches)
+          list.addEventListener("pointerover", (e) => {
+            const b = e.target.closest("button");
+            if (b) show(b.dataset.id);
+          });
+        list.addEventListener("keydown", (e) => {
+          const i = tabs.findIndex((t) => t.dataset.id === cur);
+          const k = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[
+            e.key
+          ];
+          if (k) {
+            e.preventDefault();
+            show(tabs[(i + k + tabs.length) % tabs.length].dataset.id, true);
+          }
+          if (e.key === "Home" || e.key === "End") {
+            e.preventDefault();
+            show(tabs[e.key === "Home" ? 0 : tabs.length - 1].dataset.id, true);
+          }
+        });
+
+        // the screen leans toward the pointer, and the light follows it
+        const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const rig = $("rig");
+        if (!calm && matchMedia("(hover: hover)").matches) {
+          bench.addEventListener("pointermove", (e) => {
+            const r = rig.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width - 0.5;
+            const y = (e.clientY - r.top) / r.height - 0.5;
+            rig.style.setProperty("--ry", (x * 7).toFixed(2) + "deg");
+            rig.style.setProperty("--rx", (-y * 5).toFixed(2) + "deg");
+            const b = bench.getBoundingClientRect();
+            bench.style.setProperty(
+              "--gx",
+              (((e.clientX - b.left) / b.width) * 100).toFixed(1) + "%",
+            );
+            bench.style.setProperty(
+              "--gy",
+              (((e.clientY - b.top) / b.height) * 100).toFixed(1) + "%",
+            );
+          });
+          bench.addEventListener("pointerleave", () => {
+            rig.style.setProperty("--ry", "0deg");
+            rig.style.setProperty("--rx", "0deg");
+          });
+        }
+
+        const start = location.hash.slice(1);
+        show(works.some((w) => w.id === start) ? start : "eventos");
+        addEventListener("hashchange", () => show(location.hash.slice(1)));
+
+        // eventOS scanner states, as the steward's phone shows them
+        const states = [
+          { k: "valid", label: "Valid", c: "#1e6b4e" },
+          { k: "used", label: "Already used", c: "#d68123" },
+          { k: "wrong", label: "Wrong event", c: "#e7482c" },
+          { k: "review", label: "Needs a look", c: "#5a398a" },
+        ];
+        const st = $("states");
+        st.innerHTML = states
+          .map(
+            (s, i) =>
+              `<button type="button" aria-pressed="${i === 0}" data-k="${s.k}" style="--c:${s.c}">${s.label}</button>`,
+          )
+          .join("");
+        states.forEach((s) => (new Image().src = `img/scan-${s.k}.webp`));
+        $("scanner").style.setProperty("--c", states[0].c);
+        st.addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (!b) return;
+          const s = states.find((x) => x.k === b.dataset.k);
+          st.querySelectorAll("button").forEach((x) =>
+            x.setAttribute("aria-pressed", x === b),
+          );
+          $("scan").src = `img/scan-${s.k}.webp`;
+          $("scan").alt = `eventOS scanner: ${s.label.toLowerCase()}`;
+          $("scanner").style.setProperty("--c", s.c);
+        });
+
+        // PLAY cards lean toward the pointer and catch the light
+        const cards = [
+          {
+            f: "card-market",
+            alt: "General Market, a DZND PLAY card",
+            r: -8,
+            y: 18,
+          },
+          {
+            f: "card-grace",
+            alt: "Amazing Grace, a DZND PLAY card",
+            r: 0,
+            y: 0,
+          },
+          { f: "card-switch", alt: "Switch Am, a DZND PLAY card", r: 8, y: 18 },
+        ];
+        const hand = $("hand");
+        hand.innerHTML = cards
+          .map(
+            (c) =>
+              `<div class="card" style="--r:${c.r}deg;--y:${c.y}px"><img src="img/${c.f}.webp" alt="${c.alt}" loading="lazy" /></div>`,
+          )
+          .join("");
+        if (!calm)
+          hand.querySelectorAll(".card").forEach((el, i) => {
+            el.addEventListener("pointermove", (e) => {
+              const r = el.getBoundingClientRect();
+              const x = (e.clientX - r.left) / r.width;
+              const y = (e.clientY - r.top) / r.height;
+              el.style.setProperty("--sx", x * 100 + "%");
+              el.style.setProperty("--sy", y * 100 + "%");
+              el.style.transform = `translateY(-24px) rotateY(${(x - 0.5) * 22}deg) rotateX(${(0.5 - y) * 18}deg) scale(1.06)`;
+            });
+            el.addEventListener(
+              "pointerleave",
+              () => (el.style.transform = ""),
+            );
+          });
+      }
+    </script>
+  </body>
+</html>
