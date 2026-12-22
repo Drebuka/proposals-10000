@@ -25,9 +25,9 @@ window.OFFICE = {
   },
 
   photos: {
-    hero: "img/assembly.jpg",
+    hero: "img/national-assembly.jpg",
     people: "img/townhall.jpg",
-    tee: "img/tee.jpg",
+    tee: "img/tee-print.jpg",
   },
 
   office: {
