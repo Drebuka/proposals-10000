@@ -1818,12 +1818,6 @@
     </dialog>
 
     <script>
-      window.addEventListener("error", (e) => {
-        const c = document.querySelector(".concept .wrap");
-        if (c) c.textContent += " | ERR " + e.message + " @" + e.lineno + ":" + e.colno;
-      });
-    </script>
-    <script>
       (() => {
         const START = 2026;
         const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -2389,6 +2383,8 @@
         let dragging = false;
         track.addEventListener("pointerdown", (e) => {
           stopPlay();
+          cancelAnimationFrame(anim);
+          clearTimeout(settle);
           dragging = true;
           track.classList.add("dragging");
           track.setPointerCapture(e.pointerId);
@@ -2408,7 +2404,6 @@
         track.addEventListener("pointerup", end);
         track.addEventListener("pointercancel", end);
         thumb.addEventListener("keydown", (e) => {
-          document.querySelector(".concept .wrap").dataset.k = e.key;
           const map = {
             ArrowRight: 1,
             ArrowUp: 1,
@@ -2427,7 +2422,8 @@
           animateTo(Math.max(0, Math.min(10, to)));
         });
 
-        let anim = null;
+        let anim = null,
+          settle = null;
         const animateTo = (to, ms = 420) => {
           cancelAnimationFrame(anim);
           if (reduce) return render(to);
@@ -2440,6 +2436,11 @@
             if (k < 1) anim = requestAnimationFrame(stepf);
           };
           anim = requestAnimationFrame(stepf);
+          clearTimeout(settle);
+          settle = setTimeout(() => {
+            cancelAnimationFrame(anim);
+            render(to);
+          }, ms + 80);
         };
 
         let playTimer = null;
