@@ -569,6 +569,15 @@
         top: 46px;
         color: #fff;
       }
+      .tick.first label {
+        left: 0;
+        transform: none;
+      }
+      .tick.last label {
+        left: auto;
+        right: 0;
+        transform: none;
+      }
       .thumb {
         position: absolute;
         top: 8px;
@@ -2262,9 +2271,10 @@
           tk.className = "tick" + (y % 5 === 0 ? " major" : "");
           tk.style.left = y * 10 + "%";
           const lb = document.createElement("label");
-          lb.textContent =
-            y === 0 ? "Today" : y % 5 === 0 ? `${START + y}` : `${START + y}`;
+          lb.textContent = y === 0 ? "Today" : `${START + y}`;
           if (y % 5) lb.className = "minor";
+          if (y === 0) tk.classList.add("first");
+          if (y === 10) tk.classList.add("last");
           tk.append(lb);
           track.append(tk);
         }
