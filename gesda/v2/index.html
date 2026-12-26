@@ -597,8 +597,8 @@
         content: attr(data-label);
         position: absolute;
         bottom: 58px;
-        left: 50%;
-        transform: translateX(-50%);
+        left: 2px;
+        transform: translateX(calc(var(--b, 0.5) * -100%));
         background: #fff;
         color: var(--plum);
         font: 700 13px var(--head);
@@ -2308,6 +2308,7 @@
           const step = Math.round(value);
           const pct = value * 10;
           thumb.style.left = pct + "%";
+          thumb.style.setProperty("--b", (value / 10).toFixed(3));
           done.style.width = pct + "%";
           done.style.setProperty("--w", track.clientWidth + "px");
           const yr = START + step;
