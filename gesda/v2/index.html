@@ -250,7 +250,7 @@
         height: min(84vh, 760px);
         min-height: 520px;
         color: #fff;
-        overflow: hidden;
+        overflow: clip;
         background: var(--plum-deep);
       }
       .slide {
@@ -425,7 +425,7 @@
       .ahead {
         position: relative;
         color: #fff;
-        overflow: hidden;
+        overflow: clip;
         isolation: isolate;
       }
       .sky {
@@ -462,20 +462,14 @@
         content: "";
         position: absolute;
         z-index: 2;
-        left: 50%;
-        width: 140vmax;
-        height: 70vmax;
-        transform: translate(-50%, var(--sun, 60%));
-        bottom: 0;
-        border-radius: 50%;
+        inset: 0;
         background: radial-gradient(
-          closest-side,
+          ellipse 70% 55% at 50% var(--sun, 130%),
           #ffd9a8cc 0%,
-          #f0932966 30%,
+          #f0932966 32%,
           #3e909c22 62%,
-          transparent 72%
+          transparent 75%
         );
-        transition: transform 0.6s ease;
       }
       .ahead-head {
         padding: 96px 0 0;
@@ -548,6 +542,7 @@
         background-size: var(--w, 1000px) 100%;
       }
       .tick {
+        pointer-events: none;
         position: absolute;
         top: 22px;
         width: 2px;
@@ -587,6 +582,7 @@
           0 6px 18px #0006;
         cursor: grab;
         outline: none;
+        z-index: 2;
       }
       .thumb::before {
         content: attr(data-label);
@@ -710,7 +706,7 @@
         background: rgb(20 8 31 / 0.8);
       }
       .ms {
-        opacity: calc(0.2 + var(--k, 0) * 0.8);
+        opacity: calc(0.34 + var(--k, 0) * 0.66);
         transform: translateY(calc((1 - var(--k, 0)) * 6px));
       }
       .ms small {
@@ -938,7 +934,7 @@
         min-height: 620px;
         display: flex;
         align-items: end;
-        overflow: hidden;
+        overflow: clip;
       }
       .week > img {
         position: absolute;
@@ -1491,9 +1487,9 @@
             <div>
               <h2 id="ahead-title">Look ahead</h2>
               <p>
-                Drag through the next ten years and watch the Radar's
-                anticipated breakthroughs arrive, one field at a time. A
-                possible future, not a forecast.
+                Drag through the next ten years and watch the breakthroughs the
+                Radar anticipates come into focus. A possible future, not a
+                forecast.
               </p>
             </div>
             <div class="year" aria-live="polite">
@@ -1536,9 +1532,10 @@
             Every headline comes from a brief in the
             <a href="https://radar.gesda.global/" target="_blank" rel="noopener"
               >GESDA Science Breakthrough Radar</a
-            >, which anticipates breakthroughs at 5, 10 and 25 years. Each topic
-            reaches its 5-year headline in 2031 and its 10-year headline in
-            2036; the years between show progress towards the next one.
+            >, which anticipates breakthroughs at 5, 10 and 25 years. Here the
+            5-year headlines land in 2031 and the 10-year headlines in 2036, and
+            the years between show the way there. Select a field to read both of
+            its briefs.
           </p>
         </div>
       </section>
@@ -2244,7 +2241,7 @@
           return `
           <button class="field" data-f="${fi}" style="--c:${f.c}" aria-haspopup="dialog">
             <span class="fname">${esc(f.name)}<i>Briefs</i></span>
-            <span class="topic-name">${esc(t.name)}, ${esc(a[0].toLowerCase())}</span>
+            <span class="topic-name">${esc(t.name)}: ${esc(a[0])}</span>
             <span class="meter" aria-hidden="true"><b></b></span>
             <span class="ms m5"><small>${START + 5}</small><p>${esc(a[1])}</p></span>
             <span class="ms m10"><small>${START + 10}</small><p>${esc(a[2])}</p></span>
@@ -2317,7 +2314,7 @@
           ahead.style.setProperty("--top", s.top.join(" "));
           ahead.style.setProperty("--mid", s.mid.join(" "));
           ahead.style.setProperty("--low", s.low.join(" "));
-          sky.style.setProperty("--sun", `${lerp(62, 18, value / 10)}%`);
+          sky.style.setProperty("--sun", `${lerp(135, 82, value / 10)}%`);
           sky.style.setProperty(
             "--sat",
             lerp(0.35, 1.05, value / 10).toFixed(2),
