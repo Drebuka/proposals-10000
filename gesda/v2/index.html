@@ -1818,6 +1818,12 @@
     </dialog>
 
     <script>
+      window.addEventListener("error", (e) => {
+        const c = document.querySelector(".concept .wrap");
+        if (c) c.textContent += " | ERR " + e.message + " @" + e.lineno + ":" + e.colno;
+      });
+    </script>
+    <script>
       (() => {
         const START = 2026;
         const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -2402,6 +2408,7 @@
         track.addEventListener("pointerup", end);
         track.addEventListener("pointercancel", end);
         thumb.addEventListener("keydown", (e) => {
+          document.querySelector(".concept .wrap").dataset.k = e.key;
           const map = {
             ArrowRight: 1,
             ArrowUp: 1,
