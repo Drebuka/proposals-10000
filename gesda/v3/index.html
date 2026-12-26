@@ -1,0 +1,2501 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GESDA | Geneva Science and Diplomacy Anticipator</title>
+    <meta
+      name="description"
+      content="Concept for the new gesda.global by DZND: one website for GESDA's programmes, with a look-ahead through the next ten years drawn from the Science Breakthrough Radar."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --plum: #410866;
+        --plum-deep: #1f0435;
+        --teal: #3e909c;
+        --ink: #14081f;
+        --soft: #5b5266;
+        --line: #e7e3ec;
+        --wash: #f6f4f9;
+        --grad: linear-gradient(90deg, #6a1fa3 0%, #3e909c 100%);
+        --machine: #8e5a8a;
+        --human: #41afd2;
+        --bio: #5fa592;
+        --planet: #f09329;
+        --social: #d6603c;
+        --head: "Sora", system-ui, sans-serif;
+        --body: "Public Sans", system-ui, sans-serif;
+        --max: 1280px;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      section[id] {
+        scroll-margin-top: 76px;
+      }
+      body {
+        margin: 0;
+        background: #fff;
+        color: var(--ink);
+        font: 17px/1.6 var(--body);
+        overflow-x: clip;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      a {
+        color: inherit;
+      }
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: var(--head);
+        margin: 0;
+        letter-spacing: -0.02em;
+        line-height: 1.08;
+      }
+      .wrap {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 0 28px;
+      }
+      .skip {
+        position: absolute;
+        left: -999px;
+      }
+      .skip:focus {
+        left: 12px;
+        top: 12px;
+        z-index: 99;
+        background: #fff;
+        padding: 10px 14px;
+      }
+      :focus-visible {
+        outline: 3px solid var(--teal);
+        outline-offset: 3px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 48px;
+        padding: 0 24px;
+        border-radius: 999px;
+        border: 0;
+        background: var(--grad);
+        color: #fff;
+        font: 600 16px var(--head);
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+      .btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 10px 24px #41086640;
+      }
+      .btn.ghost {
+        background: transparent;
+        color: inherit;
+        box-shadow: inset 0 0 0 1.5px currentColor;
+      }
+      .link {
+        font: 600 16px var(--head);
+        text-decoration: none;
+        background: linear-gradient(currentColor, currentColor) 0 100% / 100%
+          2px no-repeat;
+        padding-bottom: 3px;
+      }
+      .link:hover {
+        background-size: 0 2px;
+        background-position: 100% 100%;
+        transition: background-size 0.3s;
+      }
+
+      /* concept strip */
+      .concept {
+        background: var(--plum-deep);
+        color: #d9cfe6;
+        font-size: 13px;
+        padding: 7px 0;
+      }
+
+      /* header */
+      header.site {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: #fffffff2;
+        backdrop-filter: saturate(1.4) blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        height: 76px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        text-decoration: none;
+        flex: none;
+      }
+      .brand img {
+        height: 40px;
+        width: auto;
+      }
+      .brand span {
+        font-size: 12.5px;
+        line-height: 1.25;
+        color: var(--soft);
+        border-left: 1px solid var(--line);
+        padding-left: 14px;
+      }
+      nav.main {
+        display: flex;
+        gap: 28px;
+        margin-left: auto;
+      }
+      nav.main a {
+        font: 600 15.5px var(--head);
+        text-decoration: none;
+        padding: 6px 0;
+        position: relative;
+      }
+      nav.main a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 100%;
+        bottom: 0;
+        height: 2px;
+        background: var(--grad);
+        transition: right 0.25s;
+      }
+      nav.main a:hover::after {
+        right: 0;
+      }
+      .bar .btn {
+        min-height: 42px;
+        padding: 0 18px;
+        font-size: 14.5px;
+      }
+      .lang {
+        font: 600 14px var(--head);
+        color: var(--soft);
+        text-decoration: none;
+      }
+      .menu-btn {
+        display: none;
+        margin-left: auto;
+        width: 48px;
+        height: 48px;
+        border: 0;
+        background: none;
+        cursor: pointer;
+        position: relative;
+      }
+      .menu-btn i,
+      .menu-btn i::before,
+      .menu-btn i::after {
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        height: 2px;
+        background: var(--ink);
+        content: "";
+        transition: transform 0.25s;
+      }
+      .menu-btn i {
+        top: 23px;
+      }
+      .menu-btn i::before {
+        top: -7px;
+        left: 0;
+        right: 0;
+      }
+      .menu-btn i::after {
+        top: 7px;
+        left: 0;
+        right: 0;
+      }
+      .menu-btn[aria-expanded="true"] i {
+        background: transparent;
+      }
+      .menu-btn[aria-expanded="true"] i::before {
+        transform: translateY(7px) rotate(45deg);
+      }
+      .menu-btn[aria-expanded="true"] i::after {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+
+      /* hero */
+      .hero {
+        position: relative;
+        height: min(84vh, 760px);
+        min-height: 520px;
+        color: #fff;
+        overflow: clip;
+        background: var(--plum-deep);
+      }
+      .slide {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 1s ease;
+        pointer-events: none;
+      }
+      .slide.on {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .slide img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: scale(1.06);
+        transition: transform 7s ease-out;
+      }
+      .slide.on img {
+        transform: scale(1);
+      }
+      .slide::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(90deg, #22053bf0 0%, #41086699 45%, #3e909c22 100%),
+          linear-gradient(0deg, #14081fb0 0%, transparent 45%);
+      }
+      .slide .copy {
+        position: absolute;
+        z-index: 2;
+        left: 0;
+        right: 0;
+        bottom: 110px;
+      }
+      .eyebrow {
+        font: 600 14px var(--head);
+        letter-spacing: 0.04em;
+        color: #cfeef2;
+        margin: 0 0 14px;
+      }
+      .slide h1,
+      .slide h2 {
+        font-size: clamp(40px, 6.4vw, 86px);
+        font-weight: 800;
+        max-width: 13ch;
+      }
+      .slide p.sub {
+        font-size: clamp(18px, 1.6vw, 21px);
+        max-width: 34em;
+        margin: 18px 0 30px;
+        color: #f1ebf7;
+      }
+      .slide .btn {
+        background: #fff;
+        color: var(--plum);
+      }
+      .hero-ui {
+        position: absolute;
+        z-index: 3;
+        left: 0;
+        right: 0;
+        bottom: 34px;
+      }
+      .hero-ui .wrap {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .dots {
+        display: flex;
+        gap: 10px;
+        flex: 1;
+        max-width: 420px;
+      }
+      .dots button {
+        flex: 1;
+        height: 28px;
+        border: 0;
+        background: none;
+        padding: 0;
+        cursor: pointer;
+        position: relative;
+        text-align: left;
+        color: #fff;
+        font: 500 12.5px var(--body);
+      }
+      .dots button::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 3px;
+        background: #ffffff55;
+        border-radius: 3px;
+      }
+      .dots button span.fill {
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 3px;
+        width: 0;
+        background: #fff;
+        border-radius: 3px;
+      }
+      .dots button span.t {
+        position: absolute;
+        top: 9px;
+        left: 0;
+        opacity: 0.85;
+        white-space: nowrap;
+      }
+      .round {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        border: 1.5px solid #ffffff99;
+        background: #ffffff14;
+        color: #fff;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        flex: none;
+      }
+      .round:hover {
+        background: #ffffff30;
+      }
+      .round svg {
+        width: 18px;
+        height: 18px;
+      }
+      .credit {
+        margin-left: auto;
+        font-size: 12.5px;
+        opacity: 0.8;
+      }
+
+      /* mission */
+      .mission {
+        padding: 110px 0 90px;
+      }
+      .mission .wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+        gap: 64px;
+        align-items: end;
+      }
+      .mission h2 {
+        font-size: clamp(32px, 3.8vw, 54px);
+        font-weight: 700;
+      }
+      .mission h2 em {
+        font-style: normal;
+        background: var(--grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .mission p {
+        color: var(--soft);
+        font-size: 19px;
+        margin: 0 0 22px;
+      }
+
+      /* look ahead */
+      .ahead {
+        position: relative;
+        color: #fff;
+        overflow: clip;
+        isolation: isolate;
+        scroll-margin-top: 76px;
+      }
+      .sky {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+      }
+      .sky img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: saturate(var(--sat, 0.5));
+        transform: scale(var(--zoom, 1.12));
+        transition:
+          filter 0.6s,
+          transform 0.6s;
+      }
+      .sky::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: linear-gradient(
+          180deg,
+          rgb(var(--top)) 0%,
+          rgb(var(--mid) / 0.86) 52%,
+          rgb(var(--low) / 0.9) 100%
+        );
+        transition: background 0.5s;
+      }
+      .sky::after {
+        content: "";
+        position: absolute;
+        z-index: 2;
+        inset: 0;
+        background: radial-gradient(
+          ellipse 70% 55% at 50% var(--sun, 130%),
+          #ffd9a8cc 0%,
+          #f0932966 32%,
+          #3e909c22 62%,
+          transparent 75%
+        );
+      }
+      .stage {
+        min-height: min(calc(100svh - 76px), 860px);
+        display: flex;
+        flex-direction: column;
+        padding-top: 48px;
+        padding-bottom: 28px;
+        gap: 24px;
+      }
+      .stage-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+      .stage-top h2 {
+        font-size: clamp(28px, 3vw, 40px);
+        font-weight: 800;
+      }
+      .stage-top p {
+        margin: 0;
+        color: #efe8f6;
+        font-size: 16px;
+      }
+      .stage-main {
+        flex: 1;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: clamp(28px, 5vw, 80px);
+        align-items: center;
+      }
+      .year {
+        font-family: var(--head);
+      }
+      .year b {
+        display: block;
+        font-size: clamp(72px, 10vw, 150px);
+        line-height: 0.86;
+        font-weight: 800;
+        letter-spacing: -0.05em;
+        font-variant-numeric: tabular-nums;
+      }
+      .year span {
+        display: block;
+        margin-top: 12px;
+        font-size: 16px;
+        font-weight: 600;
+        color: #f6efe2;
+      }
+      .pred {
+        border-left: 4px solid var(--c, #fff);
+        padding: 6px 0 6px clamp(20px, 3vw, 40px);
+        max-width: 40rem;
+        transition: border-color 0.4s;
+      }
+      .pred.swap > * {
+        animation: swap-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      }
+      .pred.swap > :nth-child(2) {
+        animation-delay: 0.04s;
+      }
+      .pred.swap > :nth-child(3) {
+        animation-delay: 0.08s;
+      }
+      .pred.swap > :nth-child(n + 4) {
+        animation-delay: 0.12s;
+      }
+      .pred.back.swap > * {
+        animation-name: swap-back;
+      }
+      @keyframes swap-in {
+        from {
+          opacity: 0;
+          transform: translateX(28px);
+        }
+      }
+      @keyframes swap-back {
+        from {
+          opacity: 0;
+          transform: translateX(-28px);
+        }
+      }
+      .pred-field {
+        margin: 0;
+        font: 700 15px var(--head);
+        color: var(--c, #fff);
+        filter: brightness(1.4) saturate(1.1);
+      }
+      .pred-topic {
+        margin: 6px 0 0;
+        font: 600 15px var(--head);
+        color: #ffffffb8;
+      }
+      .pred-line {
+        margin: 18px 0 0;
+        font-size: clamp(28px, 3.3vw, 48px);
+        line-height: 1.08;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        text-wrap: balance;
+      }
+      .pred-foot {
+        margin-top: 22px;
+        display: flex;
+        gap: 22px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .pred-when {
+        font: 600 15px var(--head);
+        color: #fff;
+      }
+      .pred-more {
+        background: none;
+        border: 0;
+        padding: 6px 0;
+        color: #fff;
+        font: 600 15px var(--head);
+        border-bottom: 2px solid #ffffff80;
+        cursor: pointer;
+      }
+      .pred-more:hover,
+      .pred-more:focus-visible {
+        border-color: #fff;
+      }
+      .pred-more[hidden] {
+        display: none;
+      }
+
+      .scrub {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 28px;
+        align-items: start;
+      }
+      .scrub .btn {
+        background: #fff;
+        color: var(--plum);
+        min-height: 44px;
+        margin-top: 10px;
+        white-space: nowrap;
+      }
+      .track {
+        position: relative;
+        height: 84px;
+        cursor: pointer;
+        touch-action: none;
+        user-select: none;
+      }
+      .track .rail,
+      .track .done {
+        position: absolute;
+        left: 0;
+        top: 30px;
+        height: 4px;
+        border-radius: 4px;
+      }
+      .track .rail {
+        right: 0;
+        background: #ffffff40;
+      }
+      .track .done {
+        background: linear-gradient(
+          90deg,
+          #8e5a8a,
+          #41afd2,
+          #5fa592,
+          #f09329,
+          #d6603c,
+          #8e5a8a,
+          #41afd2,
+          #5fa592,
+          #f09329,
+          #d6603c
+        );
+        background-size: var(--w, 1000px) 100%;
+      }
+      .tick {
+        position: absolute;
+        top: 18px;
+        width: 4px;
+        height: 28px;
+        margin-left: -2px;
+        border-radius: 2px;
+        background: var(--c, #ffffff90);
+        filter: brightness(1.3);
+        opacity: 0.55;
+        pointer-events: none;
+        transition:
+          opacity 0.25s,
+          transform 0.25s;
+      }
+      .tick.passed {
+        opacity: 1;
+      }
+      .tick.on {
+        transform: scaleY(1.35);
+      }
+      .tick span {
+        position: absolute;
+        top: 40px;
+        left: 50%;
+        transform: translateX(-50%);
+        font: 600 13px var(--head);
+        color: #ffffffcc;
+        white-space: nowrap;
+        pointer-events: none;
+      }
+      .tick.major span {
+        color: #fff;
+      }
+      .tick.first span {
+        left: 0;
+        transform: none;
+      }
+      .tick.last span {
+        left: auto;
+        right: 0;
+        transform: none;
+      }
+      .thumb {
+        position: absolute;
+        top: 6px;
+        width: 8px;
+        height: 52px;
+        margin-left: -4px;
+        background: #fff;
+        border-radius: 6px;
+        box-shadow:
+          0 0 0 6px #ffffff2e,
+          0 6px 18px #0006;
+        cursor: grab;
+        outline: none;
+        z-index: 2;
+      }
+      .thumb.nudge {
+        animation: nudge 1.6s ease-in-out 0.6s 2;
+      }
+      @keyframes nudge {
+        0%,
+        100% {
+          transform: none;
+        }
+        40% {
+          transform: translateX(26px);
+        }
+      }
+      .thumb:focus-visible {
+        box-shadow:
+          0 0 0 6px #ffffff70,
+          0 0 0 9px var(--teal);
+      }
+      .track.dragging .thumb {
+        cursor: grabbing;
+      }
+      .source {
+        margin: 0;
+        font-size: 14px;
+        color: #efe8f6;
+      }
+      .source a {
+        color: #fff;
+      }
+
+      /* drawer */
+      dialog.brief {
+        border: 0;
+        padding: 0;
+        width: min(560px, 100vw);
+        max-width: 100vw;
+        height: 100dvh;
+        max-height: 100dvh;
+        margin: 0 0 0 auto;
+        color: var(--ink);
+        box-shadow: -20px 0 60px #0004;
+      }
+      dialog.brief::backdrop {
+        background: #14081f99;
+      }
+      dialog.brief[open] {
+        animation: slidein 0.35s ease;
+      }
+      @keyframes slidein {
+        from {
+          transform: translateX(40px);
+          opacity: 0;
+        }
+      }
+      .brief-in {
+        padding: 30px 32px 40px;
+      }
+      .brief-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: start;
+        gap: 16px;
+        border-top: 6px solid var(--c);
+        padding-top: 22px;
+        margin: -30px -32px 0;
+        padding-left: 32px;
+        padding-right: 20px;
+      }
+      .brief-top small {
+        font: 600 13px var(--head);
+        color: var(--c);
+        filter: brightness(0.8);
+      }
+      .brief-top h3 {
+        font-size: 30px;
+        margin-top: 6px;
+      }
+      .close {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: #fff;
+        cursor: pointer;
+        font-size: 22px;
+        flex: none;
+      }
+      .brief-in > p {
+        color: var(--soft);
+        margin: 16px 0 26px;
+      }
+      .tname {
+        font-size: 21px;
+        margin: 26px 0 4px;
+      }
+      .more {
+        margin: 14px 0 8px;
+      }
+      .area {
+        padding: 18px 0;
+        border-top: 1px solid var(--line);
+      }
+      .area h4 {
+        font-size: 15px;
+        margin-bottom: 10px;
+      }
+      .area dl {
+        display: grid;
+        grid-template-columns: 74px minmax(0, 1fr);
+        gap: 6px 12px;
+        margin: 0;
+      }
+      .area dt {
+        font: 600 13px var(--head);
+        color: var(--soft);
+        padding-top: 2px;
+      }
+      .area dd {
+        margin: 0;
+        font-size: 15.5px;
+        line-height: 1.45;
+      }
+      .area dd.reached {
+        font-weight: 600;
+      }
+
+      /* programmes */
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 24px;
+        margin-bottom: 40px;
+      }
+      .section-head h2 {
+        font-size: clamp(32px, 3.6vw, 50px);
+        font-weight: 800;
+      }
+      .section-head p {
+        color: var(--soft);
+        max-width: 30em;
+        margin: 12px 0 0;
+      }
+      .programmes {
+        padding: 110px 0 60px;
+      }
+      .mag {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 44px 28px;
+      }
+      .story {
+        text-decoration: none;
+        display: block;
+      }
+      .story .pic {
+        overflow: hidden;
+        border-radius: 18px;
+        aspect-ratio: 4 / 3;
+        background: var(--wash);
+      }
+      .story img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.7s ease;
+      }
+      .story:hover img {
+        transform: scale(1.045);
+      }
+      .story small {
+        display: block;
+        font: 600 13px var(--head);
+        color: var(--teal);
+        margin: 18px 0 8px;
+      }
+      .story h3 {
+        font-size: 24px;
+        font-weight: 700;
+      }
+      .story p {
+        color: var(--soft);
+        margin: 10px 0 0;
+      }
+      .s-a {
+        grid-column: span 7;
+      }
+      .s-a .pic {
+        aspect-ratio: 16 / 11;
+      }
+      .s-a h3 {
+        font-size: 32px;
+      }
+      .s-b {
+        grid-column: span 5;
+      }
+      .s-b .pic {
+        aspect-ratio: 1 / 1;
+      }
+      .s-c,
+      .s-d,
+      .s-e {
+        grid-column: span 4;
+      }
+
+      /* week feature */
+      .week {
+        position: relative;
+        color: #fff;
+        margin: 70px 0 0;
+        min-height: 620px;
+        display: flex;
+        align-items: end;
+        overflow: clip;
+      }
+      .week > img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .week::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: linear-gradient(
+          0deg,
+          #1f0435f2 0%,
+          #41086699 50%,
+          #3e909c33 100%
+        );
+      }
+      .week .wrap {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        padding-bottom: 72px;
+      }
+      .week h2 {
+        font-size: clamp(38px, 5.4vw, 76px);
+        font-weight: 800;
+        max-width: 12ch;
+      }
+      .facts {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 28px;
+        margin: 40px 0 34px;
+        padding-top: 26px;
+        border-top: 1px solid #ffffff4d;
+        max-width: 980px;
+      }
+      .facts dt {
+        font: 600 13px var(--head);
+        color: #cfeef2;
+        margin-bottom: 6px;
+      }
+      .facts dd {
+        margin: 0;
+        font: 600 18px/1.35 var(--head);
+      }
+      .week .btn {
+        background: #fff;
+        color: var(--plum);
+      }
+
+      /* news */
+      .news {
+        padding: 110px 0;
+      }
+      .news-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        gap: 44px;
+      }
+      .news-lead .pic {
+        aspect-ratio: 16 / 10;
+      }
+      .news-lead h3 {
+        font-size: clamp(26px, 2.6vw, 36px);
+      }
+      .news-list {
+        display: grid;
+        gap: 26px;
+        align-content: start;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 150px minmax(0, 1fr);
+        gap: 20px;
+        text-decoration: none;
+        align-items: start;
+      }
+      .row .pic {
+        aspect-ratio: 1 / 1;
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      .row img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s;
+      }
+      .row:hover img {
+        transform: scale(1.06);
+      }
+      .row time,
+      .news-lead time {
+        display: block;
+        font: 600 13px var(--head);
+        color: var(--teal);
+        margin: 4px 0 8px;
+      }
+      .news-lead time {
+        margin-top: 18px;
+      }
+      .row h3 {
+        font-size: 19px;
+        font-weight: 600;
+        line-height: 1.3;
+      }
+
+      /* communities */
+      .forums {
+        background: var(--wash);
+        padding: 96px 0;
+      }
+      .forum-row {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 32px;
+      }
+      .forum-row h3 {
+        font-size: 22px;
+        font-weight: 700;
+      }
+      .forum-row p {
+        margin: 10px 0 0;
+        color: var(--soft);
+      }
+      .forum-row p b {
+        display: block;
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      /* footer */
+      footer {
+        background: var(--plum-deep);
+        color: #d9cfe6;
+        padding: 80px 0 34px;
+        font-size: 15px;
+      }
+      .foot {
+        display: grid;
+        grid-template-columns:
+          minmax(0, 1.2fr) repeat(2, minmax(0, 0.8fr))
+          minmax(0, 1.3fr);
+        gap: 40px;
+      }
+      .foot img {
+        height: 44px;
+        width: auto;
+        margin-bottom: 20px;
+      }
+      .foot h4 {
+        font-size: 14px;
+        color: #fff;
+        margin-bottom: 14px;
+      }
+      .foot ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 9px;
+      }
+      .foot a {
+        text-decoration: none;
+      }
+      .foot a:hover {
+        color: #fff;
+      }
+      .news-form {
+        display: flex;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .news-form input {
+        flex: 1;
+        min-height: 48px;
+        border-radius: 999px;
+        border: 1px solid #ffffff40;
+        background: #ffffff10;
+        color: #fff;
+        padding: 0 18px;
+        font: inherit;
+      }
+      .news-form input::placeholder {
+        color: #cdbfe0;
+      }
+      .news-form .btn {
+        flex: none;
+      }
+      .form-note {
+        font-size: 13px;
+        margin-top: 10px;
+        min-height: 1.4em;
+      }
+      .legal {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-top: 60px;
+        padding-top: 24px;
+        border-top: 1px solid #ffffff26;
+        font-size: 13.5px;
+      }
+
+      /* reveal */
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.8s ease,
+          transform 0.8s ease;
+      }
+      .reveal.in {
+        opacity: 1;
+        transform: none;
+      }
+
+      @media (max-width: 1100px) {
+        nav.main {
+          gap: 20px;
+        }
+        .brand span {
+          display: none;
+        }
+      }
+      @media (max-width: 900px) {
+        nav.main,
+        .bar .btn,
+        .lang {
+          display: none;
+        }
+        .menu-btn {
+          display: block;
+        }
+        header.site.open nav.main {
+          display: grid;
+          position: absolute;
+          top: 76px;
+          left: 0;
+          right: 0;
+          background: #fff;
+          padding: 10px 28px 26px;
+          gap: 4px;
+          border-bottom: 1px solid var(--line);
+        }
+        header.site.open nav.main a {
+          font-size: 20px;
+          padding: 12px 0;
+        }
+        .mission .wrap,
+        .news-grid,
+        .stage-main {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .stage-main {
+          align-content: center;
+          gap: 22px;
+        }
+        .mag {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 44px;
+        }
+        .s-a,
+        .s-b,
+        .s-c,
+        .s-d,
+        .s-e {
+          grid-column: auto;
+        }
+        .s-b .pic {
+          aspect-ratio: 4 / 3;
+        }
+        .forum-row,
+        .facts {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .foot {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 760px) {
+        .tick span.minor {
+          display: none;
+        }
+        .scrub {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 6px;
+        }
+        .scrub .btn {
+          order: 2;
+          justify-self: start;
+          margin-top: 0;
+        }
+      }
+      @media (max-width: 560px) {
+        .wrap {
+          padding: 0 20px;
+        }
+        .hero {
+          min-height: 600px;
+        }
+        .slide .copy {
+          bottom: 104px;
+        }
+        .credit {
+          display: none;
+        }
+        .dots button span.t {
+          display: none;
+        }
+        .row {
+          grid-template-columns: 96px minmax(0, 1fr);
+        }
+        .facts,
+        .forum-row,
+        .foot {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .news-form {
+          flex-direction: column;
+        }
+        .mission {
+          padding: 72px 0 56px;
+        }
+        .stage {
+          padding-top: 32px;
+          gap: 18px;
+        }
+        .pred-line {
+          font-size: 26px;
+        }
+        .brief-in {
+          padding: 26px 22px 40px;
+        }
+        .brief-top {
+          margin: -26px -22px 0;
+          padding-left: 22px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
+          animation: none !important;
+          scroll-behavior: auto !important;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="concept">
+      <div class="wrap">
+        Concept by DZND for the new gesda.global. Words and photos from GESDA
+        and the Science Breakthrough Radar.
+      </div>
+    </div>
+
+    <header class="site" id="top">
+      <div class="wrap bar">
+        <a class="brand" href="#top" aria-label="GESDA home">
+          <img
+            src="../img/gesda-logo-dark.png"
+            alt="gesda"
+            width="88"
+            height="40"
+          />
+          <span>Geneva Science<br />and Diplomacy Anticipator</span>
+        </a>
+        <nav class="main" id="nav" aria-label="Main">
+          <a href="#ahead">Anticipation</a>
+          <a href="#programmes">What we do</a>
+          <a href="#news">News and events</a>
+          <a href="#communities">About us</a>
+        </nav>
+        <a class="lang" href="#top" lang="fr" aria-label="Version française"
+          >FR</a
+        >
+        <a class="btn" href="#ahead">Science Breakthrough Radar</a>
+        <button
+          class="menu-btn"
+          aria-expanded="false"
+          aria-controls="nav"
+          aria-label="Menu"
+        >
+          <i></i>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section
+        class="hero"
+        aria-roledescription="carousel"
+        aria-label="Highlights"
+      >
+        <div class="slide on" aria-roledescription="slide" aria-label="1 of 3">
+          <img
+            src="../img/sdw-graduates.jpg"
+            alt="Participants of Geneva Science Diplomacy Week celebrating with their certificates"
+          />
+          <div class="copy wrap">
+            <p class="eyebrow">Sixth edition, 14 to 18 June 2027</p>
+            <h1>Geneva Science Diplomacy Week</h1>
+            <p class="sub">
+              Five days with scientists and diplomats at the UN, CERN and the
+              University of Geneva. Applications are open.
+            </p>
+            <a class="btn" href="#week">Apply now</a>
+          </div>
+        </div>
+        <div
+          class="slide"
+          aria-roledescription="slide"
+          aria-label="2 of 3"
+          aria-hidden="true"
+        >
+          <img
+            src="../img/summit.jpg"
+            alt="A panel on stage at the GESDA Anticipation Summit"
+            loading="lazy"
+          />
+          <div class="copy wrap">
+            <p class="eyebrow">Anticipation Summit 2026</p>
+            <h2>Science outpaces governance</h2>
+            <p class="sub">
+              More than 750 participants and over 80 speakers met in Geneva to
+              help narrow the gap.
+            </p>
+            <a class="btn" href="#news" tabindex="-1">Read the summary</a>
+          </div>
+        </div>
+        <div
+          class="slide"
+          aria-roledescription="slide"
+          aria-label="3 of 3"
+          aria-hidden="true"
+        >
+          <img
+            src="../img/portal-wall.jpg"
+            alt="Visitors in silhouette before a wall of images at the Geneva Public Portal to Anticipation"
+            loading="lazy"
+          />
+          <div class="copy wrap">
+            <p class="eyebrow">Geneva Public Portal to Anticipation</p>
+            <h2>Picture your own future</h2>
+            <p class="sub">
+              An installation where visitors create visions of the world at 5,
+              10 and 25 years.
+            </p>
+            <a class="btn" href="#programmes" tabindex="-1">Visit the Portal</a>
+          </div>
+        </div>
+        <div class="hero-ui">
+          <div class="wrap">
+            <button class="round" id="prev" aria-label="Previous slide">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M15 5l-7 7 7 7" />
+              </svg>
+            </button>
+            <button class="round" id="next" aria-label="Next slide">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+            <div class="dots" id="dots">
+              <button aria-label="Show slide 1">
+                <span class="fill"></span><span class="t">Diplomacy Week</span>
+              </button>
+              <button aria-label="Show slide 2">
+                <span class="fill"></span><span class="t">Summit 2026</span>
+              </button>
+              <button aria-label="Show slide 3">
+                <span class="fill"></span><span class="t">Public Portal</span>
+              </button>
+            </div>
+            <button class="round" id="pause" aria-label="Pause slideshow">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <rect x="6" y="5" width="4" height="14" rx="1" />
+                <rect x="14" y="5" width="4" height="14" rx="1" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="mission">
+        <div class="wrap">
+          <h2 class="reveal">
+            Today's decisions, informed by <em>tomorrow's science.</em>
+          </h2>
+          <div class="reveal">
+            <p>
+              An independent foundation in Geneva that brings scientists,
+              diplomats, business and citizens together to anticipate
+              breakthroughs and act on them early.
+            </p>
+            <a class="link" href="#communities">Our mission</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="ahead" id="ahead" aria-labelledby="ahead-title">
+        <div class="sky" aria-hidden="true">
+          <img src="../img/portal-wall.jpg" alt="" loading="lazy" />
+        </div>
+        <div class="wrap stage">
+          <div class="stage-top">
+            <h2 id="ahead-title">Look ahead</h2>
+            <p>
+              Travel ten years ahead through the Science Breakthrough Radar.
+            </p>
+          </div>
+
+          <div class="stage-main">
+            <div class="year">
+              <b id="yearNum">2026</b>
+              <span id="yearSub">Today</span>
+            </div>
+            <article class="pred" id="pred" aria-live="polite">
+              <p class="pred-field" id="predField"></p>
+              <p class="pred-topic" id="predTopic"></p>
+              <h3 class="pred-line" id="predLine"></h3>
+              <div class="pred-foot">
+                <span class="pred-when" id="predWhen"></span>
+                <button
+                  class="pred-more"
+                  id="predMore"
+                  aria-haspopup="dialog"
+                  hidden
+                >
+                  Read the brief
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <div class="scrub">
+            <button class="btn" id="play" aria-pressed="false">
+              Play the decade
+            </button>
+            <div class="track" id="track">
+              <div class="rail"></div>
+              <div class="done" id="done"></div>
+              <div
+                class="thumb nudge"
+                id="thumb"
+                role="slider"
+                tabindex="0"
+                aria-label="Years ahead"
+                aria-valuemin="0"
+                aria-valuemax="10"
+                aria-valuenow="0"
+                aria-valuetext="2026, today"
+              ></div>
+            </div>
+          </div>
+
+          <p class="source">
+            Predictions from the
+            <a href="https://radar.gesda.global/" target="_blank" rel="noopener"
+              >GESDA Science Breakthrough Radar</a
+            >, which dates each one at five or ten years. A possible future, not
+            a forecast.
+          </p>
+        </div>
+      </section>
+
+      <section class="programmes" id="programmes">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div>
+              <h2>What we do</h2>
+              <p>
+                From anticipating science to acting on it, every programme now
+                lives in one place.
+              </p>
+            </div>
+            <a class="link" href="#programmes">All programmes</a>
+          </div>
+          <div class="mag">
+            <a class="story s-a reveal" href="#ahead">
+              <div class="pic">
+                <img
+                  src="../img/radar.jpg"
+                  alt="The Science Breakthrough Radar, a circular map of emerging topics in five colours"
+                  loading="lazy"
+                  style="object-fit: contain; background: #fff"
+                />
+              </div>
+              <small>Anticipation</small>
+              <h3>Science Breakthrough Radar</h3>
+              <p>
+                Emerging science across five fields, anticipated at 5, 10 and 25
+                years by the global research community.
+              </p>
+            </a>
+            <a class="story s-b reveal" href="#programmes">
+              <div class="pic">
+                <img
+                  src="../img/oqi-team.jpg"
+                  alt="The Open Quantum Institute team"
+                  loading="lazy"
+                />
+              </div>
+              <small>Acceleration</small>
+              <h3>Open Quantum Institute</h3>
+              <p>
+                Quantum computing put to work for the common good, hosted at
+                CERN.
+              </p>
+            </a>
+            <a class="story s-c reveal" href="#programmes">
+              <div class="pic">
+                <img
+                  src="../img/portal-wall.jpg"
+                  alt="The image wall of the Public Portal to Anticipation"
+                  loading="lazy"
+                />
+              </div>
+              <small>Citizens</small>
+              <h3>Geneva Public Portal to Anticipation</h3>
+              <p>Visitors create their own visions of the future.</p>
+            </a>
+            <a class="story s-d reveal" href="#week">
+              <div class="pic">
+                <img
+                  src="../img/cern-visit.jpg"
+                  alt="Participants outside the Universe of Particles building at CERN"
+                  loading="lazy"
+                />
+              </div>
+              <small>Anticipatory Leadership</small>
+              <h3>Geneva Science Diplomacy Week</h3>
+              <p>A week for the next generation of science diplomats.</p>
+            </a>
+            <a class="story s-e reveal" href="#news">
+              <div class="pic">
+                <img
+                  src="../img/summit.jpg"
+                  alt="A panel at the Anticipation Summit"
+                  loading="lazy"
+                />
+              </div>
+              <small>Dialogue</small>
+              <h3>Anticipation Summit</h3>
+              <p>The yearly meeting where foresight turns into action.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="week" id="week" aria-labelledby="week-title">
+        <img
+          src="../img/un-flags.jpg"
+          alt="Participants before the flags at the United Nations in Geneva"
+          loading="lazy"
+        />
+        <div class="wrap">
+          <p class="eyebrow">Sixth edition</p>
+          <h2 id="week-title">Geneva Science Diplomacy Week</h2>
+          <dl class="facts">
+            <div>
+              <dt>Dates</dt>
+              <dd>14 to 18 June 2027</dd>
+            </div>
+            <div>
+              <dt>Venues</dt>
+              <dd>UN, CERN, University of Geneva, GCSP, Campus Biotech</dd>
+            </div>
+            <div>
+              <dt>Applications</dt>
+              <dd>Close 11 January 2027</dd>
+            </div>
+            <div>
+              <dt>For</dt>
+              <dd>Early-career scientists and diplomats</dd>
+            </div>
+          </dl>
+          <a class="btn" href="#week">Apply now</a>
+        </div>
+      </section>
+
+      <section class="news" id="news">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <h2>News and events</h2>
+            <a class="link" href="#news">All news</a>
+          </div>
+          <div class="news-grid">
+            <a class="story news-lead reveal" href="#news">
+              <div class="pic">
+                <img
+                  src="../img/summit.jpg"
+                  alt="Speakers at the GESDA Summit 2026"
+                  loading="lazy"
+                />
+              </div>
+              <time datetime="2026-11-02">2 November 2026</time>
+              <h3>
+                GESDA Summit 2026 provides breathing space as science outpaces
+                governance
+              </h3>
+              <p>
+                More than 750 participants and over 80 speakers met in Geneva to
+                help narrow the gap.
+              </p>
+            </a>
+            <div class="news-list">
+              <a class="row reveal" href="#news">
+                <div class="pic">
+                  <img src="../img/un-flags.jpg" alt="" loading="lazy" />
+                </div>
+                <div>
+                  <time datetime="2026-10-30">30 October 2026</time>
+                  <h3>
+                    How can we manage the ethical implications of AI on the
+                    battlefield?
+                  </h3>
+                </div>
+              </a>
+              <a class="row reveal" href="#news">
+                <div class="pic">
+                  <img src="../img/oqi-team.jpg" alt="" loading="lazy" />
+                </div>
+                <div>
+                  <time datetime="2026-10-30">30 October 2026</time>
+                  <h3>
+                    Quantum in focus as GESDA briefs OSCE states on science
+                    anticipation
+                  </h3>
+                </div>
+              </a>
+              <a class="row reveal" href="#news">
+                <div class="pic">
+                  <img src="../img/portal-wall.jpg" alt="" loading="lazy" />
+                </div>
+                <div>
+                  <time datetime="2026-10-28">28 October 2026</time>
+                  <h3>
+                    The Geneva Public Portal to Anticipation lets citizens
+                    create their own visions of the future
+                  </h3>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="forums" id="communities">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <div>
+              <h2>Our communities</h2>
+              <p>
+                Four forums carry the Radar's questions to the people who can
+                act on them.
+              </p>
+            </div>
+          </div>
+          <div class="forum-row">
+            <div class="reveal">
+              <h3>Science Forum</h3>
+              <p>Chaired by<b>Michael Hengartner</b></p>
+            </div>
+            <div class="reveal">
+              <h3>Diplomacy Forum</h3>
+              <p>Chaired by<b>Enrico Letta</b></p>
+            </div>
+            <div class="reveal">
+              <h3>Advancement Forum</h3>
+              <p>Chaired by<b>Patrick Aebischer</b></p>
+            </div>
+            <div class="reveal">
+              <h3>Citizen Forum</h3>
+              <p>Chaired by<b>Henrietta Fore</b></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="foot">
+          <div>
+            <img
+              src="../img/gesda-logo-light.png"
+              alt="gesda"
+              width="97"
+              height="44"
+              loading="lazy"
+            />
+            <p>Campus Biotech<br />Chemin des Mines 9<br />1202 Geneva</p>
+            <p><a href="mailto:info@gesda.global">info@gesda.global</a></p>
+          </div>
+          <div>
+            <h4>About us</h4>
+            <ul>
+              <li><a href="#communities">Our mission</a></li>
+              <li><a href="#communities">Governance and team</a></li>
+              <li><a href="#communities">Founders</a></li>
+              <li><a href="#communities">Jobs</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>What we do</h4>
+            <ul>
+              <li><a href="#ahead">Science Breakthrough Radar</a></li>
+              <li><a href="#programmes">Open Quantum Institute</a></li>
+              <li><a href="#programmes">Public Portal</a></li>
+              <li><a href="#week">Diplomacy Week</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Join our newsletter</h4>
+            <form class="news-form" id="newsForm" novalidate>
+              <label class="skip" for="email">Email</label>
+              <input
+                id="email"
+                type="email"
+                placeholder="Your email"
+                autocomplete="email"
+                required
+              />
+              <button class="btn" type="submit">Subscribe</button>
+            </form>
+            <p class="form-note" id="formNote" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="legal">
+          <span
+            >Founded by the Swiss Confederation, the Canton and the City of
+            Geneva</span
+          >
+          <span>Concept by DZND</span>
+        </div>
+      </div>
+    </footer>
+
+    <dialog class="brief" id="brief" aria-labelledby="briefTitle">
+      <div class="brief-in" id="briefIn"></div>
+    </dialog>
+
+    <script>
+      (() => {
+        const START = 2026;
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* ---------- menu ---------- */
+        const header = document.querySelector("header.site");
+        const menuBtn = document.querySelector(".menu-btn");
+        menuBtn.addEventListener("click", () => {
+          const open = header.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open);
+        });
+        document.querySelectorAll("nav.main a").forEach((a) =>
+          a.addEventListener("click", () => {
+            header.classList.remove("open");
+            menuBtn.setAttribute("aria-expanded", "false");
+          }),
+        );
+
+        /* ---------- hero carousel ---------- */
+        const slides = [...document.querySelectorAll(".slide")];
+        const dots = [...document.querySelectorAll("#dots button")];
+        const pauseBtn = document.getElementById("pause");
+        const DUR = 7000;
+        let cur = 0,
+          t0 = performance.now(),
+          playing = !reduce,
+          held = false;
+        const show = (i) => {
+          cur = (i + slides.length) % slides.length;
+          slides.forEach((s, k) => {
+            const on = k === cur;
+            s.classList.toggle("on", on);
+            s.setAttribute("aria-hidden", !on);
+            s.querySelectorAll("a").forEach((a) => (a.tabIndex = on ? 0 : -1));
+          });
+          dots.forEach((d, k) => {
+            d.setAttribute("aria-current", k === cur);
+            d.querySelector(".fill").style.width = k < cur ? "100%" : "0%";
+          });
+          t0 = performance.now();
+        };
+        const setPlaying = (p) => {
+          playing = p;
+          pauseBtn.setAttribute(
+            "aria-label",
+            p ? "Pause slideshow" : "Play slideshow",
+          );
+          pauseBtn.innerHTML = p
+            ? '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>'
+            : '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg>';
+          t0 = performance.now();
+        };
+        document.getElementById("prev").onclick = () => show(cur - 1);
+        document.getElementById("next").onclick = () => show(cur + 1);
+        dots.forEach((d, k) => (d.onclick = () => show(k)));
+        pauseBtn.onclick = () => setPlaying(!playing);
+        const hero = document.querySelector(".hero");
+        hero.addEventListener("mouseenter", () => (held = true));
+        hero.addEventListener(
+          "mouseleave",
+          () => ((held = false), (t0 = performance.now())),
+        );
+        hero.addEventListener("focusin", () => (held = true));
+        hero.addEventListener("focusout", () => (held = false));
+        hero.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowLeft") show(cur - 1);
+          if (e.key === "ArrowRight") show(cur + 1);
+        });
+        let sx = null;
+        hero.addEventListener("pointerdown", (e) => (sx = e.clientX));
+        hero.addEventListener("pointerup", (e) => {
+          if (sx === null) return;
+          const dx = e.clientX - sx;
+          if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
+          sx = null;
+        });
+        const tick = (now) => {
+          if (playing && !held) {
+            const p = Math.min((now - t0) / DUR, 1);
+            dots[cur].querySelector(".fill").style.width = p * 100 + "%";
+            if (p >= 1) show(cur + 1);
+          } else {
+            t0 =
+              now -
+              (parseFloat(dots[cur].querySelector(".fill").style.width) / 100 ||
+                0) *
+                DUR;
+          }
+          requestAnimationFrame(tick);
+        };
+        show(0);
+        setPlaying(playing);
+        requestAnimationFrame(tick);
+
+        /* ---------- reveal ---------- */
+        const io = new IntersectionObserver(
+          (es) =>
+            es.forEach(
+              (e) =>
+                e.isIntersecting &&
+                (e.target.classList.add("in"), io.unobserve(e.target)),
+            ),
+          { rootMargin: "0px 0px -8% 0px" },
+        );
+        document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+        /* ---------- look ahead: data from the GESDA Science Breakthrough Radar ---------- */
+        const FIELDS = [
+          {
+            name: "Designing Machine Realities",
+            c: "var(--machine)",
+            topics: [
+              {
+                name: "Artificial Intelligence",
+                slug: "artificial-intelligence",
+                lead: 2,
+                areas: [
+                  [
+                    "Future of generative AI",
+                    "Generative models continue to improve",
+                    "Generative AI incorporates different kinds of information",
+                  ],
+                  [
+                    "World-modelling and embodied AI",
+                    "Basic multimodal data is embodied in simulation environments",
+                    "AI agents acquire more powerful world models",
+                  ],
+                  [
+                    "AI for science",
+                    "AI accelerates scientific discovery in data-rich fields",
+                    "AI-driven science becomes routine in some areas",
+                  ],
+                  [
+                    "AI foundations",
+                    "Advances in AI architectures address robustness and causal reasoning",
+                    "Foundational principles undergo fundamental shifts",
+                  ],
+                ],
+              },
+              {
+                name: "Quantum Computing",
+                slug: "quantum-computing",
+                lead: 0,
+                areas: [
+                  [
+                    "Hardware development",
+                    "Access to quantum processors improves",
+                    "Quantum advantage is widely accepted",
+                  ],
+                  [
+                    "Algorithm design",
+                    "Niche algorithms provide proof of principle",
+                    "Quantum chemistry comes of age",
+                  ],
+                  [
+                    "Error correction and noise mitigation",
+                    "Error correction becomes significantly more efficient",
+                    "Error correction is routine",
+                  ],
+                  [
+                    "Near-term applications",
+                    "Niche applications make small-scale quantum computing useful",
+                    "New application ideas flood the market",
+                  ],
+                ],
+              },
+            ],
+          },
+          {
+            name: "Augmenting Human Potential",
+            c: "var(--human)",
+            topics: [
+              {
+                name: "Healthspan Extension",
+                slug: "healthspan-extension",
+                lead: 1,
+                areas: [
+                  [
+                    "Biomarkers of ageing",
+                    "Beta testers and bigger data assist research",
+                    "Biological age is normalised",
+                  ],
+                  [
+                    "Rejuvenating the epigenome",
+                    "Ex vivo rejuvenation begins",
+                    "Rejuvenation becomes safe",
+                  ],
+                  [
+                    "Dark genome",
+                    "Understanding transposable elements",
+                    "AI assists dark-genome research",
+                  ],
+                  [
+                    "Lifestyle modification",
+                    "Role of circadian clocks becomes clearer",
+                    "Health-extending plans are personalised",
+                  ],
+                ],
+              },
+              {
+                name: "Precision Health",
+                slug: "precision-health",
+                lead: 0,
+                areas: [
+                  [
+                    "Rapid genomic diagnosis",
+                    "Diagnostic genomics enters mainstream clinical care",
+                    "Population-scale genomic screening becomes feasible",
+                  ],
+                  [
+                    "Gene discovery",
+                    "Ground-truth catalogues are established for key disease genes",
+                    "Systematic functional interpretation of variants advances",
+                  ],
+                  [
+                    "Multi-omics integration",
+                    "Proteomic profiling transitions from research to clinical platforms",
+                    "Dynamic multi-omic risk models enter clinical practice",
+                  ],
+                  [
+                    "Data governance and equity",
+                    "Federated research becomes the norm; governance matures",
+                    "Policy interoperability replaces technical interoperability as the central challenge",
+                  ],
+                ],
+              },
+            ],
+          },
+          {
+            name: "Engineering Biological Systems",
+            c: "var(--bio)",
+            topics: [
+              {
+                name: "Synthetic Biology",
+                slug: "synthetic-biology",
+                lead: 2,
+                areas: [
+                  [
+                    "Fundamental synthetic biology",
+                    "Synthesis tools mature",
+                    "Synthesis costs fall",
+                  ],
+                  [
+                    "Manufacturing, industry and agriculture",
+                    "Engineering starts to scale",
+                    "Rational design comes of age",
+                  ],
+                  [
+                    "Medicine and health",
+                    "Human cells and genomes are re-engineered through AI",
+                    "Synthetic-cell therapies are customisable",
+                  ],
+                  [
+                    "Energy, climate and conservation",
+                    "AI accelerates discovery",
+                    "Engineered organisms achieve climate resilience",
+                  ],
+                ],
+              },
+              {
+                name: "Cell and Gene Engineering",
+                slug: "cell-and-gene-engineering",
+                lead: 0,
+                areas: [
+                  [
+                    "Diagnostics",
+                    "Faster, cheaper, better diagnostics become available",
+                    "Genome-reading finds a broad range of applications",
+                  ],
+                  [
+                    "Next-generation editors and delivery",
+                    "Ex vivo and in vivo therapies advance",
+                    "Safer germline editing blurs boundaries between therapy and prevention",
+                  ],
+                  [
+                    "Engineered organisms and AI tools",
+                    "Synthetic biology circuits go in vivo",
+                    "Chimeras, synthetic viruses and other models become mainstream",
+                  ],
+                  [
+                    "Alternatives to direct gene editing",
+                    "Disease spread is monitored through metagenomics",
+                    "Epigenome editors are fine-tuned",
+                  ],
+                ],
+              },
+            ],
+          },
+          {
+            name: "Charting Planetary Frontiers",
+            c: "var(--planet)",
+            topics: [
+              {
+                name: "Energy Systems",
+                slug: "energy-systems",
+                lead: 2,
+                areas: [
+                  [
+                    "Integrated energy",
+                    "Integrated energy systems begin to emerge",
+                    "International energy flows accelerate",
+                  ],
+                  [
+                    "Digital energy innovations",
+                    "The emergence of pico- and nano-grids",
+                    "The scaling challenge focuses attention",
+                  ],
+                  [
+                    "Alternative fuels and chemicals",
+                    "Electrochemistry unearths novel materials and processes",
+                    "Direct air capture investment soars",
+                  ],
+                  [
+                    "Coupling energy and environment",
+                    "Short-term goals unmet",
+                    "Mid-term goals are more realistic",
+                  ],
+                ],
+              },
+              {
+                name: "Ocean Science",
+                slug: "ocean-science",
+                lead: 3,
+                areas: [
+                  [
+                    "Oceanography",
+                    "Ocean history becomes clearer",
+                    "Remote sensing improves",
+                  ],
+                  [
+                    "Ocean biodiversity",
+                    "Monitoring improves assessment",
+                    "Biodiversity tracking aids conservation efforts",
+                  ],
+                  [
+                    "Ecosystem function",
+                    "Deep oceans are opened for study",
+                    "Multi-year studies expose deep ocean trends",
+                  ],
+                  [
+                    "Human impact and stewardship",
+                    "Citizen scientists expand their role",
+                    "A sustainable blue economy emerges",
+                  ],
+                ],
+              },
+            ],
+          },
+          {
+            name: "Exploring Social Worlds",
+            c: "var(--social)",
+            topics: [
+              {
+                name: "Science-based Diplomacy",
+                slug: "science-based-diplomacy",
+                lead: 0,
+                areas: [
+                  [
+                    "Computational diplomacy",
+                    "Universities broaden skill sets for scientists and diplomats",
+                    "Computational techniques uncover new insights into multilateralism",
+                  ],
+                  [
+                    "Negotiation engineering",
+                    "Capacity-building accelerates negotiation engineering",
+                    "Mathematical thinking focuses international discussions",
+                  ],
+                  [
+                    "Predictive peacebuilding",
+                    "Computer models map potential outcomes",
+                    "New peacekeeping tools raise serious issues of privacy and exclusion",
+                  ],
+                  [
+                    "Trust and cooperation modelling",
+                    "Data veracity becomes a global research issue",
+                    "Stakeholders battle over reputation and trust",
+                  ],
+                ],
+              },
+              {
+                name: "Futures Research",
+                slug: "futures-research",
+                lead: 0,
+                areas: [
+                  [
+                    "Inclusive futures knowledge",
+                    "Partner organisations recognise the value of qualitative futures approaches",
+                    "International bodies use futures knowledge in decision-making",
+                  ],
+                  [
+                    "Theories for plural futures",
+                    "Social-science theories of plural futures inform engineering",
+                    "Interdisciplinary futures theories drive decision-making",
+                  ],
+                  [
+                    "Participatory futures methods",
+                    "Qualitative futures methods become a preferred approach",
+                    "Futures teams routinely include social scientists",
+                  ],
+                  [
+                    "Accessibility and action",
+                    "Futures reports and creative media become standard resources",
+                    "Integrated futures reports become common",
+                  ],
+                ],
+              },
+            ],
+          },
+        ];
+
+        const esc = (s) =>
+          s.replace(
+            /[&<>"]/g,
+            (c) =>
+              ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+          );
+
+        /* ---------- look ahead: ten stops, one prediction each ----------
+           Years one to five carry each field's five-year prediction, years six
+           to ten its ten-year prediction from a second topic. Exploring Social
+           Worlds keeps Science-based Diplomacy, whose lines are quoted word
+           for word. */
+        const STOPS = [null];
+        FIELDS.forEach((f, fi) => {
+          const t = f.topics[0];
+          STOPS[fi + 1] = { fi, t, a: t.areas[t.lead], h: 5 };
+        });
+        FIELDS.forEach((f, fi) => {
+          const t = f.topics[fi === 4 ? 0 : 1];
+          STOPS[fi + 6] = { fi, t, a: t.areas[t.lead], h: 10 };
+        });
+
+        const track = document.getElementById("track");
+        const thumb = document.getElementById("thumb");
+        const done = document.getElementById("done");
+        const yearNum = document.getElementById("yearNum");
+        const yearSub = document.getElementById("yearSub");
+        const sky = document.querySelector(".sky");
+        const ahead = document.querySelector(".ahead");
+        const playBtn = document.getElementById("play");
+        const pred = document.getElementById("pred");
+        const predField = document.getElementById("predField");
+        const predTopic = document.getElementById("predTopic");
+        const predLine = document.getElementById("predLine");
+        const predWhen = document.getElementById("predWhen");
+        const predMore = document.getElementById("predMore");
+
+        const ticks = [];
+        for (let y = 0; y <= 10; y++) {
+          const tk = document.createElement("div");
+          tk.className =
+            "tick" +
+            (y % 5 === 0 ? " major" : "") +
+            (y === 0 ? " first" : "") +
+            (y === 10 ? " last" : "");
+          tk.style.left = y * 10 + "%";
+          if (STOPS[y]) tk.style.setProperty("--c", FIELDS[STOPS[y].fi].c);
+          const lb = document.createElement("span");
+          lb.textContent = y === 0 ? "Today" : `${START + y}`;
+          if (y % 5) lb.className = "minor";
+          tk.append(lb);
+          track.append(tk);
+          ticks.push(tk);
+        }
+
+        // dusk at today, dawn by the ten-year horizon
+        const SKY = [
+          { top: [26, 4, 44], mid: [53, 10, 86], low: [65, 8, 102] },
+          { top: [44, 10, 82], mid: [106, 31, 163], low: [180, 70, 120] },
+          { top: [32, 72, 112], mid: [62, 144, 156], low: [240, 147, 41] },
+        ];
+        const lerp = (a, b, k) => a + (b - a) * k;
+        const mix = (a, b, k) => a.map((v, i) => Math.round(lerp(v, b[i], k)));
+        const skyAt = (v) => {
+          const k = v / 10;
+          const [A, B, kk] =
+            k < 0.5 ? [SKY[0], SKY[1], k * 2] : [SKY[1], SKY[2], (k - 0.5) * 2];
+          return {
+            top: mix(A.top, B.top, kk),
+            mid: mix(A.mid, B.mid, kk),
+            low: mix(A.low, B.low, kk),
+          };
+        };
+
+        const showStop = (step, back) => {
+          const s = STOPS[step];
+          if (s) {
+            const f = FIELDS[s.fi];
+            pred.style.setProperty("--c", f.c);
+            predField.textContent = f.name;
+            predTopic.textContent = `${s.t.name}, ${s.a[0]}`;
+            predLine.textContent = s.h === 5 ? s.a[1] : s.a[2];
+            predWhen.textContent = `Expected by ${START + s.h}`;
+            predMore.hidden = false;
+          } else {
+            pred.style.setProperty("--c", "#fff");
+            predField.textContent = "Science Breakthrough Radar";
+            predTopic.textContent = "Ten breakthroughs across five fields";
+            predLine.textContent = "Where could science take us by 2036?";
+            predWhen.textContent = "Drag the slider to travel";
+            predMore.hidden = true;
+          }
+          if (reduce) return;
+          pred.classList.remove("swap");
+          pred.classList.toggle("back", !!back);
+          void pred.offsetWidth;
+          pred.classList.add("swap");
+        };
+
+        let value = 0;
+        let lastStep = -1;
+
+        const render = (v) => {
+          value = Math.max(0, Math.min(10, v));
+          const step = Math.round(value);
+          const pct = value * 10;
+          thumb.style.left = pct + "%";
+          done.style.width = pct + "%";
+          done.style.setProperty("--w", track.clientWidth + "px");
+
+          const s = skyAt(value);
+          ahead.style.setProperty("--top", s.top.join(" "));
+          ahead.style.setProperty("--mid", s.mid.join(" "));
+          ahead.style.setProperty("--low", s.low.join(" "));
+          sky.style.setProperty("--sun", `${lerp(135, 82, value / 10)}%`);
+          sky.style.setProperty(
+            "--sat",
+            lerp(0.35, 1.05, value / 10).toFixed(2),
+          );
+          sky.style.setProperty(
+            "--zoom",
+            lerp(1.14, 1.0, value / 10).toFixed(3),
+          );
+
+          if (step === lastStep) return;
+          const prev = lastStep;
+          lastStep = step;
+          const yr = START + step;
+          yearNum.textContent = yr;
+          yearSub.textContent =
+            step === 0
+              ? "Today"
+              : step === 5
+                ? "Five years ahead"
+                : step === 10
+                  ? "Ten years ahead"
+                  : `${step} year${step > 1 ? "s" : ""} ahead`;
+          ticks.forEach((tk, i) => {
+            tk.classList.toggle("passed", i <= step);
+            tk.classList.toggle("on", i === step);
+          });
+          showStop(step, prev > step);
+          thumb.setAttribute("aria-valuenow", step);
+          thumb.setAttribute(
+            "aria-valuetext",
+            step === 0
+              ? `${yr}, today`
+              : `${yr}: ${predLine.textContent}, ${predWhen.textContent.toLowerCase()}`,
+          );
+        };
+
+        const fromPointer = (e) => {
+          const r = track.getBoundingClientRect();
+          return ((e.clientX - r.left) / r.width) * 10;
+        };
+        let dragging = false;
+        track.addEventListener("pointerdown", (e) => {
+          stopPlay();
+          cancelAnimationFrame(anim);
+          clearTimeout(settle);
+          thumb.classList.remove("nudge");
+          dragging = true;
+          track.classList.add("dragging");
+          track.setPointerCapture(e.pointerId);
+          render(fromPointer(e));
+          thumb.focus({ preventScroll: true });
+        });
+        track.addEventListener(
+          "pointermove",
+          (e) => dragging && render(fromPointer(e)),
+        );
+        const end = () => {
+          if (!dragging) return;
+          dragging = false;
+          track.classList.remove("dragging");
+          animateTo(Math.round(value));
+        };
+        track.addEventListener("pointerup", end);
+        track.addEventListener("pointercancel", end);
+        thumb.addEventListener("keydown", (e) => {
+          const map = {
+            ArrowRight: 1,
+            ArrowUp: 1,
+            ArrowLeft: -1,
+            ArrowDown: -1,
+            PageUp: 5,
+            PageDown: -5,
+          };
+          let to = null;
+          if (e.key in map) to = Math.round(value) + map[e.key];
+          if (e.key === "Home") to = 0;
+          if (e.key === "End") to = 10;
+          if (to === null) return;
+          e.preventDefault();
+          stopPlay();
+          thumb.classList.remove("nudge");
+          animateTo(Math.max(0, Math.min(10, to)));
+        });
+
+        let anim = null,
+          settle = null;
+        const animateTo = (to, ms = 420) => {
+          cancelAnimationFrame(anim);
+          clearTimeout(settle);
+          if (reduce) return render(to);
+          const from = value,
+            t1 = performance.now();
+          const stepf = (now) => {
+            const k = Math.min((now - t1) / ms, 1);
+            const e = 1 - Math.pow(1 - k, 3);
+            render(lerp(from, to, e));
+            if (k < 1) anim = requestAnimationFrame(stepf);
+          };
+          anim = requestAnimationFrame(stepf);
+          // land on the year even when the tab is not painting frames
+          settle = setTimeout(() => {
+            cancelAnimationFrame(anim);
+            render(to);
+          }, ms + 80);
+        };
+
+        let playTimer = null;
+        const stopPlay = () => {
+          clearInterval(playTimer);
+          playTimer = null;
+          playBtn.textContent = "Play the decade";
+          playBtn.setAttribute("aria-pressed", "false");
+        };
+        playBtn.addEventListener("click", () => {
+          if (playTimer) return stopPlay();
+          thumb.classList.remove("nudge");
+          if (Math.round(value) >= 10) render(0);
+          playBtn.textContent = "Pause";
+          playBtn.setAttribute("aria-pressed", "true");
+          const advance = () => {
+            const n = Math.round(value) + 1;
+            if (n > 10) return stopPlay();
+            animateTo(n, 700);
+          };
+          advance();
+          playTimer = setInterval(advance, 2600);
+        });
+
+        addEventListener("resize", () =>
+          done.style.setProperty("--w", track.clientWidth + "px"),
+        );
+        render(0);
+
+        /* ---------- brief drawer ---------- */
+        const dlg = document.getElementById("brief");
+        const briefIn = document.getElementById("briefIn");
+        predMore.addEventListener("click", () => {
+          const s = STOPS[Math.round(value)];
+          if (!s) return;
+          stopPlay();
+          const f = FIELDS[s.fi],
+            step = Math.round(value);
+          dlg.style.setProperty("--c", f.c);
+          briefIn.innerHTML = `
+            <div class="brief-top">
+              <div><small>Science Breakthrough Radar</small><h3 id="briefTitle">${esc(f.name)}</h3></div>
+              <button class="close" aria-label="Close briefs">&times;</button>
+            </div>
+            <p>What the Radar anticipates at five and ten years, area by area.</p>
+            ${f.topics
+              .map(
+                (t) => `
+              <h4 class="tname">${esc(t.name)}</h4>
+              ${t.areas
+                .map(
+                  (a) => `
+                <div class="area"><h4>${esc(a[0])}</h4>
+                  <dl>
+                    <dt>${START + 5}</dt><dd class="${step >= 5 ? "reached" : ""}">${esc(a[1])}</dd>
+                    <dt>${START + 10}</dt><dd class="${step >= 10 ? "reached" : ""}">${esc(a[2])}</dd>
+                  </dl>
+                </div>`,
+                )
+                .join("")}
+              <p class="more"><a class="link" href="https://radar.gesda.global/topics/${t.slug}/" target="_blank" rel="noopener">Read the ${esc(t.name)} brief</a></p>`,
+              )
+              .join("")}`;
+          dlg.showModal();
+          briefIn.querySelector(".close").focus();
+        });
+        dlg.addEventListener("click", (e) => {
+          if (e.target === dlg || e.target.closest(".close")) dlg.close();
+        });
+
+        /* ---------- newsletter ---------- */
+        const form = document.getElementById("newsForm");
+        const note = document.getElementById("formNote");
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const v = form.email.value.trim();
+          note.textContent = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
+            ? "Thank you. In the live site this joins the GESDA newsletter."
+            : "Please enter a valid email address.";
+        });
+      })();
+    </script>
+  </body>
+</html>
