@@ -1,0 +1,2269 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GESDA | Geneva Science and Diplomacy Anticipator</title>
+    <meta
+      name="description"
+      content="Concept for the new gesda.global by DZND: one website for GESDA's programmes, with a look-ahead through the next ten years drawn from the Science Breakthrough Radar."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --plum: #410866;
+        --plum-deep: #1f0435;
+        --teal: #3e909c;
+        --ink: #14081f;
+        --soft: #5b5266;
+        --line: #e7e3ec;
+        --wash: #f6f4f9;
+        --grad: linear-gradient(90deg, #6a1fa3 0%, #3e909c 100%);
+        --machine: #8e5a8a;
+        --human: #41afd2;
+        --bio: #5fa592;
+        --planet: #f09329;
+        --social: #d6603c;
+        --head: "Sora", system-ui, sans-serif;
+        --body: "Public Sans", system-ui, sans-serif;
+        --max: 1280px;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      section[id] {
+        scroll-margin-top: 76px;
+      }
+      body {
+        margin: 0;
+        background: #fff;
+        color: var(--ink);
+        font: 17px/1.6 var(--body);
+        overflow-x: clip;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      a {
+        color: inherit;
+      }
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: var(--head);
+        margin: 0;
+        letter-spacing: -0.02em;
+        line-height: 1.08;
+      }
+      .wrap {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 0 28px;
+      }
+      .skip {
+        position: absolute;
+        left: -999px;
+      }
+      .skip:focus {
+        left: 12px;
+        top: 12px;
+        z-index: 99;
+        background: #fff;
+        padding: 10px 14px;
+      }
+      :focus-visible {
+        outline: 3px solid var(--teal);
+        outline-offset: 3px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 48px;
+        padding: 0 24px;
+        border-radius: 999px;
+        border: 0;
+        background: var(--grad);
+        color: #fff;
+        font: 600 16px var(--head);
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+      .btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 10px 24px #41086640;
+      }
+      .btn.ghost {
+        background: transparent;
+        color: inherit;
+        box-shadow: inset 0 0 0 1.5px currentColor;
+      }
+      .link {
+        font: 600 16px var(--head);
+        text-decoration: none;
+        background: linear-gradient(currentColor, currentColor) 0 100% / 100%
+          2px no-repeat;
+        padding-bottom: 3px;
+      }
+      .link:hover {
+        background-size: 0 2px;
+        background-position: 100% 100%;
+        transition: background-size 0.3s;
+      }
+
+      /* concept strip */
+      .concept {
+        background: var(--plum-deep);
+        color: #d9cfe6;
+        font-size: 13px;
+        padding: 7px 0;
+      }
+
+      /* header */
+      header.site {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: #fffffff2;
+        backdrop-filter: saturate(1.4) blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        height: 76px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        text-decoration: none;
+        flex: none;
+      }
+      .brand img {
+        height: 40px;
+        width: auto;
+      }
+      .brand span {
+        font-size: 12.5px;
+        line-height: 1.25;
+        color: var(--soft);
+        border-left: 1px solid var(--line);
+        padding-left: 14px;
+      }
+      nav.main {
+        display: flex;
+        gap: 28px;
+        margin-left: auto;
+      }
+      nav.main a {
+        font: 600 15.5px var(--head);
+        text-decoration: none;
+        padding: 6px 0;
+        position: relative;
+      }
+      nav.main a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 100%;
+        bottom: 0;
+        height: 2px;
+        background: var(--grad);
+        transition: right 0.25s;
+      }
+      nav.main a:hover::after {
+        right: 0;
+      }
+      .bar .btn {
+        min-height: 42px;
+        padding: 0 18px;
+        font-size: 14.5px;
+      }
+      .lang {
+        font: 600 14px var(--head);
+        color: var(--soft);
+        text-decoration: none;
+      }
+      .menu-btn {
+        display: none;
+        margin-left: auto;
+        width: 48px;
+        height: 48px;
+        border: 0;
+        background: none;
+        cursor: pointer;
+        position: relative;
+      }
+      .menu-btn i,
+      .menu-btn i::before,
+      .menu-btn i::after {
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        height: 2px;
+        background: var(--ink);
+        content: "";
+        transition: transform 0.25s;
+      }
+      .menu-btn i {
+        top: 23px;
+      }
+      .menu-btn i::before {
+        top: -7px;
+        left: 0;
+        right: 0;
+      }
+      .menu-btn i::after {
+        top: 7px;
+        left: 0;
+        right: 0;
+      }
+      .menu-btn[aria-expanded="true"] i {
+        background: transparent;
+      }
+      .menu-btn[aria-expanded="true"] i::before {
+        transform: translateY(7px) rotate(45deg);
+      }
+      .menu-btn[aria-expanded="true"] i::after {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+
+      /* hero */
+      .hero {
+        position: relative;
+        height: min(84vh, 760px);
+        min-height: 520px;
+        color: #fff;
+        overflow: clip;
+        background: var(--plum-deep);
+      }
+      .slide {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 1s ease;
+        pointer-events: none;
+      }
+      .slide.on {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .slide img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: scale(1.06);
+        transition: transform 7s ease-out;
+      }
+      .slide.on img {
+        transform: scale(1);
+      }
+      .slide::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(90deg, #22053bf0 0%, #41086699 45%, #3e909c22 100%),
+          linear-gradient(0deg, #14081fb0 0%, transparent 45%);
+      }
+      .slide .copy {
+        position: absolute;
+        z-index: 2;
+        left: 0;
+        right: 0;
+        bottom: 110px;
+      }
+      .eyebrow {
+        font: 600 14px var(--head);
+        letter-spacing: 0.04em;
+        color: #cfeef2;
+        margin: 0 0 14px;
+      }
+      .slide h1,
+      .slide h2 {
+        font-size: clamp(40px, 6.4vw, 86px);
+        font-weight: 800;
+        max-width: 13ch;
+      }
+      .slide p.sub {
+        font-size: clamp(18px, 1.6vw, 21px);
+        max-width: 34em;
+        margin: 18px 0 30px;
+        color: #f1ebf7;
+      }
+      .slide .btn {
+        background: #fff;
+        color: var(--plum);
+      }
+      .hero-ui {
+        position: absolute;
+        z-index: 3;
+        left: 0;
+        right: 0;
+        bottom: 34px;
+      }
+      .hero-ui .wrap {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .dots {
+        display: flex;
+        gap: 10px;
+        flex: 1;
+        max-width: 420px;
+      }
+      .dots button {
+        flex: 1;
+        height: 28px;
+        border: 0;
+        background: none;
+        padding: 0;
+        cursor: pointer;
+        position: relative;
+        text-align: left;
+        color: #fff;
+        font: 500 12.5px var(--body);
+      }
+      .dots button::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 3px;
+        background: #ffffff55;
+        border-radius: 3px;
+      }
+      .dots button span.fill {
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 3px;
+        width: 0;
+        background: #fff;
+        border-radius: 3px;
+      }
+      .dots button span.t {
+        position: absolute;
+        top: 9px;
+        left: 0;
+        opacity: 0.85;
+        white-space: nowrap;
+      }
+      .round {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        border: 1.5px solid #ffffff99;
+        background: #ffffff14;
+        color: #fff;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        flex: none;
+      }
+      .round:hover {
+        background: #ffffff30;
+      }
+      .round svg {
+        width: 18px;
+        height: 18px;
+      }
+      .credit {
+        margin-left: auto;
+        font-size: 12.5px;
+        opacity: 0.8;
+      }
+
+      /* mission */
+      .mission {
+        padding: 110px 0 90px;
+      }
+      .mission .wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+        gap: 64px;
+        align-items: end;
+      }
+      .mission h2 {
+        font-size: clamp(32px, 3.8vw, 54px);
+        font-weight: 700;
+      }
+      .mission h2 em {
+        font-style: normal;
+        background: var(--grad);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .mission p {
+        color: var(--soft);
+        font-size: 19px;
+        margin: 0 0 22px;
+      }
+
+      /* look ahead: a journey through the years in GESDA's own images */
+      .ahead {
+        position: relative;
+        color: #fff;
+        background: #07040c;
+        overflow: clip;
+        isolation: isolate;
+        scroll-margin-top: 76px;
+      }
+      .ambient {
+        position: absolute;
+        inset: -60px;
+        z-index: -1;
+      }
+      .ambient img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: blur(48px) saturate(1.25) brightness(0.42);
+        transform: scale(1.1);
+        opacity: 0;
+        transition: opacity 0.9s ease;
+      }
+      .ambient img.on {
+        opacity: 1;
+      }
+      .trip {
+        min-height: min(calc(100svh - 76px), 900px);
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        padding-top: 30px;
+        padding-bottom: 22px;
+      }
+      .trip-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px 32px;
+        flex-wrap: wrap;
+      }
+      .trip-head h2 {
+        font-size: clamp(26px, 2.6vw, 36px);
+        font-weight: 800;
+      }
+      .trip-head p {
+        margin: 0;
+        color: #e9e3f0;
+        font-size: 15px;
+      }
+      .trip-head a {
+        color: #fff;
+      }
+
+      .tunnel {
+        position: relative;
+        flex: 1;
+        min-height: 380px;
+        perspective: 1500px;
+        perspective-origin: 78% 42%;
+        touch-action: pan-y;
+        user-select: none;
+        -webkit-user-select: none;
+        cursor: grab;
+        outline: none;
+      }
+      .tunnel.dragging {
+        cursor: grabbing;
+      }
+      .tunnel:focus-visible {
+        box-shadow: 0 0 0 3px var(--teal);
+        border-radius: 22px;
+      }
+      .scene {
+        position: absolute;
+        inset: 0;
+        transform-style: preserve-3d;
+        transform: rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg));
+        transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+      }
+      .frame {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: var(--fw, 80%);
+        height: 100%;
+        margin: 0;
+        border-radius: 20px;
+        overflow: hidden;
+        background: #120b1c;
+        box-shadow: 0 30px 80px #0009;
+        will-change: transform, opacity;
+        backface-visibility: hidden;
+      }
+      .frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        pointer-events: none;
+      }
+      .frame::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgb(7 4 12 / var(--dim, 0));
+        pointer-events: none;
+      }
+      .frame .tag {
+        position: absolute;
+        left: 22px;
+        top: 18px;
+        z-index: 1;
+        font: 700 20px var(--head);
+        letter-spacing: -0.01em;
+        text-shadow: 0 2px 12px #000a;
+        opacity: var(--tag, 1);
+      }
+      .frame .credit {
+        position: absolute;
+        right: 16px;
+        bottom: 14px;
+        z-index: 1;
+        max-width: 46%;
+        text-align: right;
+        font-size: 11.5px;
+        line-height: 1.35;
+        color: #ffffffc0;
+        text-shadow: 0 1px 6px #000c;
+        opacity: var(--cr, 0);
+      }
+
+      /* words that sit on the photo in front */
+      .over {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: var(--fw, 80%);
+        border-radius: 20px;
+        pointer-events: none;
+        background:
+          linear-gradient(
+            0deg,
+            rgb(7 4 12 / 0.82) 0%,
+            rgb(7 4 12 / 0.36) 38%,
+            transparent 62%
+          ),
+          linear-gradient(160deg, rgb(7 4 12 / 0.55) 0%, transparent 34%);
+        z-index: 200;
+      }
+      .over-year {
+        position: absolute;
+        left: clamp(22px, 3vw, 40px);
+        top: clamp(16px, 2.4vw, 30px);
+        font-family: var(--head);
+      }
+      .over-year b {
+        display: block;
+        font-size: clamp(56px, 7.4vw, 112px);
+        line-height: 0.9;
+        font-weight: 800;
+        letter-spacing: -0.05em;
+        font-variant-numeric: tabular-nums;
+      }
+      .over-year span {
+        display: block;
+        margin-top: 8px;
+        font-size: 15px;
+        font-weight: 600;
+        color: #f1ebf7;
+      }
+      .story {
+        position: absolute;
+        left: clamp(22px, 3vw, 40px);
+        right: clamp(22px, 3vw, 40px);
+        bottom: clamp(20px, 3vw, 36px);
+        max-width: 40rem;
+        pointer-events: auto;
+      }
+      .story.swap > * {
+        animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      }
+      .story.swap > :nth-child(2) {
+        animation-delay: 0.05s;
+      }
+      .story.swap > :nth-child(3) {
+        animation-delay: 0.1s;
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+      }
+      .s-field {
+        margin: 0;
+        font: 700 14px var(--head);
+        color: var(--c, #fff);
+        filter: brightness(1.55) saturate(1.15);
+      }
+      .s-line {
+        margin: 10px 0 0;
+        font-size: clamp(26px, 3vw, 44px);
+        line-height: 1.08;
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        text-wrap: balance;
+      }
+      .s-meta {
+        margin: 14px 0 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 22px;
+        font: 600 14px var(--head);
+        color: #ece6f3;
+      }
+      .s-meta a {
+        color: #fff;
+        text-decoration: none;
+        border-bottom: 2px solid #ffffff80;
+      }
+      .s-meta a:hover,
+      .s-meta a:focus-visible {
+        border-color: #fff;
+      }
+
+      /* years along the bottom */
+      .route {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: 22px;
+        align-items: center;
+      }
+      .years {
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+        padding-bottom: 12px;
+      }
+      .years::before,
+      .years::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 2px;
+        border-radius: 2px;
+      }
+      .years::before {
+        right: 0;
+        background: #ffffff26;
+      }
+      .years::after {
+        width: var(--done, 0%);
+        background: var(--c, #fff);
+        filter: brightness(1.4);
+        transition: background 0.4s;
+      }
+      .years button {
+        background: none;
+        border: 0;
+        padding: 6px 4px;
+        color: #ffffff73;
+        font: 600 14px var(--head);
+        font-variant-numeric: tabular-nums;
+        cursor: pointer;
+        transition: color 0.25s;
+      }
+      .years button.passed {
+        color: #ffffffb8;
+      }
+      .years button[aria-current="true"] {
+        color: #fff;
+        font-weight: 800;
+      }
+      .years button:hover {
+        color: #fff;
+      }
+      .years .short {
+        display: none;
+      }
+      .ctrl {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1px solid #ffffff40;
+        background: #ffffff10;
+        color: #fff;
+        display: inline-grid;
+        place-items: center;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          border-color 0.2s;
+      }
+      .ctrl:hover {
+        background: #ffffff24;
+        border-color: #ffffff80;
+      }
+      .ctrl:disabled {
+        opacity: 0.35;
+        cursor: default;
+      }
+      .ctrl svg {
+        width: 18px;
+        height: 18px;
+      }
+      .steps {
+        display: flex;
+        gap: 10px;
+      }
+
+      /* programmes */
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 24px;
+        margin-bottom: 40px;
+      }
+      .section-head h2 {
+        font-size: clamp(32px, 3.6vw, 50px);
+        font-weight: 800;
+      }
+      .section-head p {
+        color: var(--soft);
+        max-width: 30em;
+        margin: 12px 0 0;
+      }
+      .programmes {
+        padding: 110px 0 60px;
+      }
+      .mag {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 44px 28px;
+      }
+      .story {
+        text-decoration: none;
+        display: block;
+      }
+      .story .pic {
+        overflow: hidden;
+        border-radius: 18px;
+        aspect-ratio: 4 / 3;
+        background: var(--wash);
+      }
+      .story img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.7s ease;
+      }
+      .story:hover img {
+        transform: scale(1.045);
+      }
+      .story small {
+        display: block;
+        font: 600 13px var(--head);
+        color: var(--teal);
+        margin: 18px 0 8px;
+      }
+      .story h3 {
+        font-size: 24px;
+        font-weight: 700;
+      }
+      .story p {
+        color: var(--soft);
+        margin: 10px 0 0;
+      }
+      .s-a {
+        grid-column: span 7;
+      }
+      .s-a .pic {
+        aspect-ratio: 16 / 11;
+      }
+      .s-a h3 {
+        font-size: 32px;
+      }
+      .s-b {
+        grid-column: span 5;
+      }
+      .s-b .pic {
+        aspect-ratio: 1 / 1;
+      }
+      .s-c,
+      .s-d,
+      .s-e {
+        grid-column: span 4;
+      }
+
+      /* week feature */
+      .week {
+        position: relative;
+        color: #fff;
+        margin: 70px 0 0;
+        min-height: 620px;
+        display: flex;
+        align-items: end;
+        overflow: clip;
+      }
+      .week > img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .week::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: linear-gradient(
+          0deg,
+          #1f0435f2 0%,
+          #41086699 50%,
+          #3e909c33 100%
+        );
+      }
+      .week .wrap {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        padding-bottom: 72px;
+      }
+      .week h2 {
+        font-size: clamp(38px, 5.4vw, 76px);
+        font-weight: 800;
+        max-width: 12ch;
+      }
+      .facts {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 28px;
+        margin: 40px 0 34px;
+        padding-top: 26px;
+        border-top: 1px solid #ffffff4d;
+        max-width: 980px;
+      }
+      .facts dt {
+        font: 600 13px var(--head);
+        color: #cfeef2;
+        margin-bottom: 6px;
+      }
+      .facts dd {
+        margin: 0;
+        font: 600 18px/1.35 var(--head);
+      }
+      .week .btn {
+        background: #fff;
+        color: var(--plum);
+      }
+
+      /* news */
+      .news {
+        padding: 110px 0;
+      }
+      .news-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        gap: 44px;
+      }
+      .news-lead .pic {
+        aspect-ratio: 16 / 10;
+      }
+      .news-lead h3 {
+        font-size: clamp(26px, 2.6vw, 36px);
+      }
+      .news-list {
+        display: grid;
+        gap: 26px;
+        align-content: start;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 150px minmax(0, 1fr);
+        gap: 20px;
+        text-decoration: none;
+        align-items: start;
+      }
+      .row .pic {
+        aspect-ratio: 1 / 1;
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      .row img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s;
+      }
+      .row:hover img {
+        transform: scale(1.06);
+      }
+      .row time,
+      .news-lead time {
+        display: block;
+        font: 600 13px var(--head);
+        color: var(--teal);
+        margin: 4px 0 8px;
+      }
+      .news-lead time {
+        margin-top: 18px;
+      }
+      .row h3 {
+        font-size: 19px;
+        font-weight: 600;
+        line-height: 1.3;
+      }
+
+      /* communities */
+      .forums {
+        background: var(--wash);
+        padding: 96px 0;
+      }
+      .forum-row {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 32px;
+      }
+      .forum-row h3 {
+        font-size: 22px;
+        font-weight: 700;
+      }
+      .forum-row p {
+        margin: 10px 0 0;
+        color: var(--soft);
+      }
+      .forum-row p b {
+        display: block;
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      /* footer */
+      footer {
+        background: var(--plum-deep);
+        color: #d9cfe6;
+        padding: 80px 0 34px;
+        font-size: 15px;
+      }
+      .foot {
+        display: grid;
+        grid-template-columns:
+          minmax(0, 1.2fr) repeat(2, minmax(0, 0.8fr))
+          minmax(0, 1.3fr);
+        gap: 40px;
+      }
+      .foot img {
+        height: 44px;
+        width: auto;
+        margin-bottom: 20px;
+      }
+      .foot h4 {
+        font-size: 14px;
+        color: #fff;
+        margin-bottom: 14px;
+      }
+      .foot ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 9px;
+      }
+      .foot a {
+        text-decoration: none;
+      }
+      .foot a:hover {
+        color: #fff;
+      }
+      .news-form {
+        display: flex;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .news-form input {
+        flex: 1;
+        min-height: 48px;
+        border-radius: 999px;
+        border: 1px solid #ffffff40;
+        background: #ffffff10;
+        color: #fff;
+        padding: 0 18px;
+        font: inherit;
+      }
+      .news-form input::placeholder {
+        color: #cdbfe0;
+      }
+      .news-form .btn {
+        flex: none;
+      }
+      .form-note {
+        font-size: 13px;
+        margin-top: 10px;
+        min-height: 1.4em;
+      }
+      .legal {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-top: 60px;
+        padding-top: 24px;
+        border-top: 1px solid #ffffff26;
+        font-size: 13.5px;
+      }
+
+      @media (max-width: 1100px) {
+        nav.main {
+          gap: 20px;
+        }
+        .brand span {
+          display: none;
+        }
+      }
+      @media (max-width: 900px) {
+        nav.main,
+        .bar .btn,
+        .lang {
+          display: none;
+        }
+        .menu-btn {
+          display: block;
+        }
+        header.site.open nav.main {
+          display: grid;
+          position: absolute;
+          top: 76px;
+          left: 0;
+          right: 0;
+          background: #fff;
+          padding: 10px 28px 26px;
+          gap: 4px;
+          border-bottom: 1px solid var(--line);
+        }
+        header.site.open nav.main a {
+          font-size: 20px;
+          padding: 12px 0;
+        }
+        .mission .wrap,
+        .news-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .mag {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 44px;
+        }
+        .s-a,
+        .s-b,
+        .s-c,
+        .s-d,
+        .s-e {
+          grid-column: auto;
+        }
+        .s-b .pic {
+          aspect-ratio: 4 / 3;
+        }
+        .forum-row,
+        .facts {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .foot {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 760px) {
+        .tunnel {
+          --fw: 86%;
+          min-height: 0;
+          flex: none;
+          height: min(64svh, 560px);
+        }
+        .route {
+          grid-template-columns: minmax(0, 1fr) auto;
+          gap: 14px 16px;
+        }
+        .years {
+          grid-column: 1 / -1;
+        }
+        .years .full {
+          display: none;
+        }
+        .years .short {
+          display: inline;
+        }
+        .years button {
+          font-size: 13px;
+          padding: 6px 2px;
+        }
+        .frame .tag {
+          font-size: 15px;
+          left: 14px;
+          top: 12px;
+        }
+        .frame .credit {
+          display: none;
+        }
+      }
+      @media (max-width: 560px) {
+        .wrap {
+          padding: 0 20px;
+        }
+        .hero {
+          min-height: 600px;
+        }
+        .slide .copy {
+          bottom: 104px;
+        }
+        .credit {
+          display: none;
+        }
+        .dots button span.t {
+          display: none;
+        }
+        .row {
+          grid-template-columns: 96px minmax(0, 1fr);
+        }
+        .facts,
+        .forum-row,
+        .foot {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .news-form {
+          flex-direction: column;
+        }
+        .mission {
+          padding: 72px 0 56px;
+        }
+        .trip {
+          padding-top: 26px;
+          gap: 14px;
+        }
+        .s-line {
+          font-size: 23px;
+        }
+        .s-meta {
+          font-size: 13px;
+          gap: 4px 16px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
+          animation: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="concept">
+      <div class="wrap">
+        Concept by DZND for the new gesda.global. Words and photos from GESDA
+        and the Science Breakthrough Radar.
+      </div>
+    </div>
+
+    <header class="site" id="top">
+      <div class="wrap bar">
+        <a class="brand" href="#top" aria-label="GESDA home">
+          <img
+            src="../img/gesda-logo-dark.png"
+            alt="gesda"
+            width="88"
+            height="40"
+          />
+          <span>Geneva Science<br />and Diplomacy Anticipator</span>
+        </a>
+        <nav class="main" id="nav" aria-label="Main">
+          <a href="#ahead">Anticipation</a>
+          <a href="#programmes">What we do</a>
+          <a href="#news">News and events</a>
+          <a href="#communities">About us</a>
+        </nav>
+        <a class="lang" href="#top" lang="fr" aria-label="Version française"
+          >FR</a
+        >
+        <a class="btn" href="#ahead">Science Breakthrough Radar</a>
+        <button
+          class="menu-btn"
+          aria-expanded="false"
+          aria-controls="nav"
+          aria-label="Menu"
+        >
+          <i></i>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section
+        class="hero"
+        aria-roledescription="carousel"
+        aria-label="Highlights"
+      >
+        <div class="slide on" aria-roledescription="slide" aria-label="1 of 3">
+          <img
+            src="../img/sdw-graduates.jpg"
+            alt="Participants of Geneva Science Diplomacy Week celebrating with their certificates"
+          />
+          <div class="copy wrap">
+            <p class="eyebrow">Sixth edition, 14 to 18 June 2027</p>
+            <h1>Geneva Science Diplomacy Week</h1>
+            <p class="sub">
+              Five days with scientists and diplomats at the UN, CERN and the
+              University of Geneva. Applications are open.
+            </p>
+            <a class="btn" href="#week">Apply now</a>
+          </div>
+        </div>
+        <div
+          class="slide"
+          aria-roledescription="slide"
+          aria-label="2 of 3"
+          aria-hidden="true"
+        >
+          <img
+            src="../img/summit.jpg"
+            alt="A panel on stage at the GESDA Anticipation Summit"
+            decoding="async"
+          />
+          <div class="copy wrap">
+            <p class="eyebrow">Anticipation Summit 2026</p>
+            <h2>Science outpaces governance</h2>
+            <p class="sub">
+              More than 750 participants and over 80 speakers met in Geneva to
+              help narrow the gap.
+            </p>
+            <a class="btn" href="#news" tabindex="-1">Read the summary</a>
+          </div>
+        </div>
+        <div
+          class="slide"
+          aria-roledescription="slide"
+          aria-label="3 of 3"
+          aria-hidden="true"
+        >
+          <img
+            src="../img/portal-wall.jpg"
+            alt="Visitors in silhouette before a wall of images at the Geneva Public Portal to Anticipation"
+            decoding="async"
+          />
+          <div class="copy wrap">
+            <p class="eyebrow">Geneva Public Portal to Anticipation</p>
+            <h2>Picture your own future</h2>
+            <p class="sub">
+              An installation where visitors create visions of the world at 5,
+              10 and 25 years.
+            </p>
+            <a class="btn" href="#programmes" tabindex="-1">Visit the Portal</a>
+          </div>
+        </div>
+        <div class="hero-ui">
+          <div class="wrap">
+            <button class="round" id="prev" aria-label="Previous slide">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M15 5l-7 7 7 7" />
+              </svg>
+            </button>
+            <button class="round" id="next" aria-label="Next slide">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+            <div class="dots" id="dots">
+              <button aria-label="Show slide 1">
+                <span class="fill"></span><span class="t">Diplomacy Week</span>
+              </button>
+              <button aria-label="Show slide 2">
+                <span class="fill"></span><span class="t">Summit 2026</span>
+              </button>
+              <button aria-label="Show slide 3">
+                <span class="fill"></span><span class="t">Public Portal</span>
+              </button>
+            </div>
+            <button class="round" id="pause" aria-label="Pause slideshow">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <rect x="6" y="5" width="4" height="14" rx="1" />
+                <rect x="14" y="5" width="4" height="14" rx="1" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="mission">
+        <div class="wrap">
+          <h2>Today's decisions, informed by <em>tomorrow's science.</em></h2>
+          <div>
+            <p>
+              An independent foundation in Geneva that brings scientists,
+              diplomats, business and citizens together to anticipate
+              breakthroughs and act on them early.
+            </p>
+            <a class="link" href="#communities">Our mission</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="ahead" id="ahead" aria-labelledby="ahead-title">
+        <div class="ambient" aria-hidden="true">
+          <img alt="" /><img alt="" />
+        </div>
+        <div class="wrap trip">
+          <div class="trip-head">
+            <h2 id="ahead-title">Look ahead</h2>
+            <p>
+              Ten breakthroughs from the
+              <a
+                href="https://radar.gesda.global/"
+                target="_blank"
+                rel="noopener"
+                >Science Breakthrough Radar</a
+              >, one for each year to come. Drag to travel.
+            </p>
+          </div>
+
+          <div
+            class="tunnel"
+            id="tunnel"
+            role="slider"
+            tabindex="0"
+            aria-label="Travel through the years"
+            aria-valuemin="0"
+            aria-valuemax="10"
+            aria-valuenow="0"
+            aria-valuetext="2026, today"
+          >
+            <div class="scene" id="scene"></div>
+            <div class="over">
+              <div class="over-year" aria-hidden="true">
+                <b id="yearNum">2026</b>
+                <span id="yearSub">Today</span>
+              </div>
+              <article class="story" id="story" aria-live="polite">
+                <p class="s-field" id="sField"></p>
+                <h3 class="s-line" id="sLine"></h3>
+                <p class="s-meta" id="sMeta"></p>
+              </article>
+            </div>
+          </div>
+
+          <div class="route">
+            <button class="ctrl" id="play" aria-label="Play the decade">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M7 4.5v15l13-7.5z" />
+              </svg>
+            </button>
+            <nav class="years" id="years" aria-label="Years"></nav>
+            <div class="steps">
+              <button class="ctrl" id="prev" aria-label="One year back">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M15 5l-7 7 7 7"
+                  />
+                </svg>
+              </button>
+              <button class="ctrl" id="next" aria-label="One year ahead">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M9 5l7 7-7 7"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="programmes" id="programmes">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2>What we do</h2>
+              <p>
+                From anticipating science to acting on it, every programme now
+                lives in one place.
+              </p>
+            </div>
+            <a class="link" href="#programmes">All programmes</a>
+          </div>
+          <div class="mag">
+            <a class="story s-a" href="#ahead">
+              <div class="pic">
+                <img
+                  src="../img/radar.jpg"
+                  alt="The Science Breakthrough Radar, a circular map of emerging topics in five colours"
+                  decoding="async"
+                  style="object-fit: contain; background: #fff"
+                />
+              </div>
+              <small>Anticipation</small>
+              <h3>Science Breakthrough Radar</h3>
+              <p>
+                Emerging science across five fields, anticipated at 5, 10 and 25
+                years by the global research community.
+              </p>
+            </a>
+            <a class="story s-b" href="#programmes">
+              <div class="pic">
+                <img
+                  src="../img/oqi-team.jpg"
+                  alt="The Open Quantum Institute team"
+                  decoding="async"
+                />
+              </div>
+              <small>Acceleration</small>
+              <h3>Open Quantum Institute</h3>
+              <p>
+                Quantum computing put to work for the common good, hosted at
+                CERN.
+              </p>
+            </a>
+            <a class="story s-c" href="#programmes">
+              <div class="pic">
+                <img
+                  src="../img/portal-wall.jpg"
+                  alt="The image wall of the Public Portal to Anticipation"
+                  decoding="async"
+                />
+              </div>
+              <small>Citizens</small>
+              <h3>Geneva Public Portal to Anticipation</h3>
+              <p>Visitors create their own visions of the future.</p>
+            </a>
+            <a class="story s-d" href="#week">
+              <div class="pic">
+                <img
+                  src="../img/cern-visit.jpg"
+                  alt="Participants outside the Universe of Particles building at CERN"
+                  decoding="async"
+                />
+              </div>
+              <small>Anticipatory Leadership</small>
+              <h3>Geneva Science Diplomacy Week</h3>
+              <p>A week for the next generation of science diplomats.</p>
+            </a>
+            <a class="story s-e" href="#news">
+              <div class="pic">
+                <img
+                  src="../img/summit.jpg"
+                  alt="A panel at the Anticipation Summit"
+                  decoding="async"
+                />
+              </div>
+              <small>Dialogue</small>
+              <h3>Anticipation Summit</h3>
+              <p>The yearly meeting where foresight turns into action.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="week" id="week" aria-labelledby="week-title">
+        <img
+          src="../img/un-flags.jpg"
+          alt="Participants before the flags at the United Nations in Geneva"
+          decoding="async"
+        />
+        <div class="wrap">
+          <p class="eyebrow">Sixth edition</p>
+          <h2 id="week-title">Geneva Science Diplomacy Week</h2>
+          <dl class="facts">
+            <div>
+              <dt>Dates</dt>
+              <dd>14 to 18 June 2027</dd>
+            </div>
+            <div>
+              <dt>Venues</dt>
+              <dd>UN, CERN, University of Geneva, GCSP, Campus Biotech</dd>
+            </div>
+            <div>
+              <dt>Applications</dt>
+              <dd>Close 11 January 2027</dd>
+            </div>
+            <div>
+              <dt>For</dt>
+              <dd>Early-career scientists and diplomats</dd>
+            </div>
+          </dl>
+          <a class="btn" href="#week">Apply now</a>
+        </div>
+      </section>
+
+      <section class="news" id="news">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>News and events</h2>
+            <a class="link" href="#news">All news</a>
+          </div>
+          <div class="news-grid">
+            <a class="story news-lead" href="#news">
+              <div class="pic">
+                <img
+                  src="../img/summit.jpg"
+                  alt="Speakers at the GESDA Summit 2026"
+                  decoding="async"
+                />
+              </div>
+              <time datetime="2026-11-02">2 November 2026</time>
+              <h3>
+                GESDA Summit 2026 provides breathing space as science outpaces
+                governance
+              </h3>
+              <p>
+                More than 750 participants and over 80 speakers met in Geneva to
+                help narrow the gap.
+              </p>
+            </a>
+            <div class="news-list">
+              <a class="row" href="#news">
+                <div class="pic">
+                  <img src="../img/un-flags.jpg" alt="" decoding="async" />
+                </div>
+                <div>
+                  <time datetime="2026-10-30">30 October 2026</time>
+                  <h3>
+                    How can we manage the ethical implications of AI on the
+                    battlefield?
+                  </h3>
+                </div>
+              </a>
+              <a class="row" href="#news">
+                <div class="pic">
+                  <img src="../img/oqi-team.jpg" alt="" decoding="async" />
+                </div>
+                <div>
+                  <time datetime="2026-10-30">30 October 2026</time>
+                  <h3>
+                    Quantum in focus as GESDA briefs OSCE states on science
+                    anticipation
+                  </h3>
+                </div>
+              </a>
+              <a class="row" href="#news">
+                <div class="pic">
+                  <img src="../img/portal-wall.jpg" alt="" decoding="async" />
+                </div>
+                <div>
+                  <time datetime="2026-10-28">28 October 2026</time>
+                  <h3>
+                    The Geneva Public Portal to Anticipation lets citizens
+                    create their own visions of the future
+                  </h3>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="forums" id="communities">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <h2>Our communities</h2>
+              <p>
+                Four forums carry the Radar's questions to the people who can
+                act on them.
+              </p>
+            </div>
+          </div>
+          <div class="forum-row">
+            <div>
+              <h3>Science Forum</h3>
+              <p>Chaired by<b>Michael Hengartner</b></p>
+            </div>
+            <div>
+              <h3>Diplomacy Forum</h3>
+              <p>Chaired by<b>Enrico Letta</b></p>
+            </div>
+            <div>
+              <h3>Advancement Forum</h3>
+              <p>Chaired by<b>Patrick Aebischer</b></p>
+            </div>
+            <div>
+              <h3>Citizen Forum</h3>
+              <p>Chaired by<b>Henrietta Fore</b></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <div class="foot">
+          <div>
+            <img
+              src="../img/gesda-logo-light.png"
+              alt="gesda"
+              width="97"
+              height="44"
+              decoding="async"
+            />
+            <p>Campus Biotech<br />Chemin des Mines 9<br />1202 Geneva</p>
+            <p><a href="mailto:info@gesda.global">info@gesda.global</a></p>
+          </div>
+          <div>
+            <h4>About us</h4>
+            <ul>
+              <li><a href="#communities">Our mission</a></li>
+              <li><a href="#communities">Governance and team</a></li>
+              <li><a href="#communities">Founders</a></li>
+              <li><a href="#communities">Jobs</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>What we do</h4>
+            <ul>
+              <li><a href="#ahead">Science Breakthrough Radar</a></li>
+              <li><a href="#programmes">Open Quantum Institute</a></li>
+              <li><a href="#programmes">Public Portal</a></li>
+              <li><a href="#week">Diplomacy Week</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Join our newsletter</h4>
+            <form class="news-form" id="newsForm" novalidate>
+              <label class="skip" for="email">Email</label>
+              <input
+                id="email"
+                type="email"
+                placeholder="Your email"
+                autocomplete="email"
+                required
+              />
+              <button class="btn" type="submit">Subscribe</button>
+            </form>
+            <p class="form-note" id="formNote" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="legal">
+          <span
+            >Founded by the Swiss Confederation, the Canton and the City of
+            Geneva</span
+          >
+          <span>Concept by DZND</span>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (() => {
+        const START = 2026;
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* ---------- menu ---------- */
+        const header = document.querySelector("header.site");
+        const menuBtn = document.querySelector(".menu-btn");
+        menuBtn.addEventListener("click", () => {
+          const open = header.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", open);
+        });
+        document.querySelectorAll("nav.main a").forEach((a) =>
+          a.addEventListener("click", () => {
+            header.classList.remove("open");
+            menuBtn.setAttribute("aria-expanded", "false");
+          }),
+        );
+
+        /* ---------- hero carousel ---------- */
+        const slides = [...document.querySelectorAll(".slide")];
+        const dots = [...document.querySelectorAll("#dots button")];
+        const pauseBtn = document.getElementById("pause");
+        const DUR = 7000;
+        let cur = 0,
+          t0 = performance.now(),
+          playing = !reduce,
+          held = false;
+        const show = (i) => {
+          cur = (i + slides.length) % slides.length;
+          slides.forEach((s, k) => {
+            const on = k === cur;
+            s.classList.toggle("on", on);
+            s.setAttribute("aria-hidden", !on);
+            s.querySelectorAll("a").forEach((a) => (a.tabIndex = on ? 0 : -1));
+          });
+          dots.forEach((d, k) => {
+            d.setAttribute("aria-current", k === cur);
+            d.querySelector(".fill").style.width = k < cur ? "100%" : "0%";
+          });
+          t0 = performance.now();
+        };
+        const setPlaying = (p) => {
+          playing = p;
+          pauseBtn.setAttribute(
+            "aria-label",
+            p ? "Pause slideshow" : "Play slideshow",
+          );
+          pauseBtn.innerHTML = p
+            ? '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>'
+            : '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg>';
+          t0 = performance.now();
+        };
+        document.getElementById("prev").onclick = () => show(cur - 1);
+        document.getElementById("next").onclick = () => show(cur + 1);
+        dots.forEach((d, k) => (d.onclick = () => show(k)));
+        pauseBtn.onclick = () => setPlaying(!playing);
+        const hero = document.querySelector(".hero");
+        hero.addEventListener("mouseenter", () => (held = true));
+        hero.addEventListener(
+          "mouseleave",
+          () => ((held = false), (t0 = performance.now())),
+        );
+        hero.addEventListener("focusin", () => (held = true));
+        hero.addEventListener("focusout", () => (held = false));
+        hero.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowLeft") show(cur - 1);
+          if (e.key === "ArrowRight") show(cur + 1);
+        });
+        let sx = null;
+        hero.addEventListener("pointerdown", (e) => (sx = e.clientX));
+        hero.addEventListener("pointerup", (e) => {
+          if (sx === null) return;
+          const dx = e.clientX - sx;
+          if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
+          sx = null;
+        });
+        const tick = (now) => {
+          if (playing && !held) {
+            const p = Math.min((now - t0) / DUR, 1);
+            dots[cur].querySelector(".fill").style.width = p * 100 + "%";
+            if (p >= 1) show(cur + 1);
+          } else {
+            t0 =
+              now -
+              (parseFloat(dots[cur].querySelector(".fill").style.width) / 100 ||
+                0) *
+                DUR;
+          }
+          requestAnimationFrame(tick);
+        };
+        show(0);
+        setPlaying(playing);
+        requestAnimationFrame(tick);
+
+        /* ---------- look ahead ----------
+           Every headline is quoted from the GESDA Science Breakthrough Radar,
+           which dates each one at five or ten years. Years one to five carry
+           a five-year breakthrough from each of the Radar's five fields, years
+           six to ten a ten-year one. Images are the Radar's own topic images,
+           and GESDA's photos where the topic is its own work. */
+        const esc = (t) =>
+          t.replace(
+            /[&<>"]/g,
+            (c) =>
+              ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+          );
+        const CDN = "https://res.cloudinary.com/shapeable/image/upload/";
+        const radar = (path) => ({ cdn: path });
+        const FIELD = {
+          machine: ["Designing Machine Realities", "var(--machine)"],
+          human: ["Augmenting Human Potential", "var(--human)"],
+          bio: ["Engineering Biological Systems", "var(--bio)"],
+          planet: ["Charting Planetary Frontiers", "var(--planet)"],
+          social: ["Exploring Social Worlds", "var(--social)"],
+        };
+        const STOPS = [
+          {
+            img: { local: "../img/portal-wall.jpg" },
+            credit: "Geneva Public Portal to Anticipation",
+          },
+          {
+            f: "machine",
+            topic: "Artificial Intelligence",
+            slug: "artificial-intelligence",
+            line: "AI accelerates scientific discovery in data-rich fields",
+            h: 5,
+            img: radar(
+              "v1789701833/gesda-platform/banner/a-network-takes-shape-by-yamamoto-taiyo-university-of-zurich_image__A-Network-Takes-Shape-by-Yamamoto-Taiyo-University-of-Zurich_1773x2048_dyk192.webp",
+            ),
+            credit:
+              "A Network Takes Shape, Yamamoto Taiyo, University of Zurich",
+          },
+          {
+            f: "human",
+            topic: "Healthspan Extension",
+            slug: "healthspan-extension",
+            line: "Ex vivo rejuvenation begins",
+            h: 5,
+            img: radar(
+              "v1791161009/gesda-platform/banner/to-the-bone-by-tatiana-kochetkova-university-of-bern-1_image__53616768154_b1b36d4ea9_k_i2ba5i.jpg",
+            ),
+            credit: "To the Bone, Tatiana Kochetkova, University of Bern",
+          },
+          {
+            f: "bio",
+            topic: "Synthetic Biology",
+            slug: "synthetic-biology",
+            line: "Human cells and genomes are re-engineered through AI",
+            h: 5,
+            img: radar(
+              "v1789704473/gesda-platform/banner/silica-star-of-the-deeps-by-france-bourely-epfl_image__Silica-star-of-the-deeps-by-France-Bourely-EPFL_1536x2048_l4y1h7.webp",
+            ),
+            credit: "Silica Star of the Deeps, France Bourely, EPFL",
+          },
+          {
+            f: "planet",
+            topic: "Orbital Environment",
+            slug: "orbital-environment",
+            line: "Satellite internet services become global",
+            h: 5,
+            img: radar(
+              "v1789705923/gesda-platform/banner/mayhem-on-the-horizon-by-nicolas-billot-university-of-geneva_image__Mayhem-on-the-horizon-by-Nicolas-BILLOT-University-of-Geneva_2048x1304_xm1zh2.webp",
+            ),
+            credit:
+              "Mayhem on the Horizon, Nicolas Billot, University of Geneva",
+          },
+          {
+            f: "social",
+            topic: "Science-based Diplomacy",
+            slug: "science-based-diplomacy",
+            line: "Universities broaden skill sets for scientists and diplomats",
+            h: 5,
+            img: { local: "../img/sdw-graduates.jpg" },
+            credit: "Geneva Science Diplomacy Week",
+          },
+          {
+            f: "machine",
+            topic: "Quantum Computing",
+            slug: "quantum-computing",
+            line: "Quantum advantage is widely accepted",
+            h: 10,
+            img: radar(
+              "v1789702080/gesda-platform/banner/gilded-with-science-by-nicolai-taufertshofer-paul-scherrer-institute-psi_image__Gilded-with-Science-by-Nicolai-Taufertshofer-Paul-Scherrer-Institute-PSI_1536x2048_el8xxk.webp",
+            ),
+            credit:
+              "Gilded with Science, Nicolai Taufertshofer, Paul Scherrer Institute",
+          },
+          {
+            f: "human",
+            topic: "Precision Health",
+            slug: "precision-health",
+            line: "Population-scale genomic screening becomes feasible",
+            h: 10,
+            img: radar(
+              "v1789540326/gesda-platform/banner/myoblasts-are-artists-4-by-wen-jin-university-of-basel_image__54450822787_027a5d4e8b_k_tk8mtx.webp",
+            ),
+            credit: "Myoblasts Are Artists, Wen Jin, University of Basel",
+          },
+          {
+            f: "bio",
+            topic: "Pathogen Biology",
+            slug: "pathogen-biology",
+            line: "A global surveillance system is put in place",
+            h: 10,
+            img: radar(
+              "v1789704659/gesda-platform/banner/bacteria-everywhere-by-julien-luneau-university-of-lausanne_image__Bacteria-everywhere-by-Julien-Luneau-University-of-Lausanne_2044x1323_i3r19l.webp",
+            ),
+            credit:
+              "Bacteria Everywhere, Julien Luneau, University of Lausanne",
+          },
+          {
+            f: "planet",
+            topic: "Ocean Science",
+            slug: "ocean-science",
+            line: "A sustainable blue economy emerges",
+            h: 10,
+            img: radar(
+              "v1789705694/gesda-platform/banner/clownfish-hide-and-seek-by-gabriele-sciamma-university-of-neuchatel_image__Clownfish-hide-and-seek-by-Gabriele-Sciamma-University-of-Neuchatel_2048x1536_z7isph.webp",
+            ),
+            credit:
+              "Clownfish Hide and Seek, Gabriele Sciamma, University of Neuch\u00e2tel",
+          },
+          {
+            f: "social",
+            topic: "Science-based Diplomacy",
+            slug: "science-based-diplomacy",
+            line: "Computational techniques uncover new insights into multilateralism",
+            h: 10,
+            img: { local: "../img/un-flags.jpg" },
+            credit: "Science diplomats at the United Nations in Geneva",
+          },
+        ];
+        const LAST = STOPS.length - 1;
+        const narrow = matchMedia("(max-width: 760px)");
+        const src = (s) =>
+          s.img.local ||
+          CDN +
+            (narrow.matches
+              ? "c_fill,g_auto,w_820,h_1000,q_auto,f_auto/"
+              : "c_fill,g_auto,w_1600,h_1000,q_auto,f_auto/") +
+            s.img.cdn;
+
+        const tunnel = document.getElementById("tunnel");
+        const scene = document.getElementById("scene");
+        const yearNum = document.getElementById("yearNum");
+        const yearSub = document.getElementById("yearSub");
+        const story = document.getElementById("story");
+        const sField = document.getElementById("sField");
+        const sLine = document.getElementById("sLine");
+        const sMeta = document.getElementById("sMeta");
+        const yearsEl = document.getElementById("years");
+        const playBtn = document.getElementById("play");
+        const prevBtn = document.getElementById("prev");
+        const nextBtn = document.getElementById("next");
+        const amb = [...document.querySelectorAll(".ambient img")];
+        const ahead = document.getElementById("ahead");
+
+        const frames = STOPS.map((s, i) => {
+          const fig = document.createElement("figure");
+          fig.className = "frame";
+          fig.dataset.i = i;
+          const img = new Image();
+          img.alt = "";
+          img.decoding = "async";
+          img.src = src(s);
+          const tag = document.createElement("span");
+          tag.className = "tag";
+          tag.textContent = START + i;
+          const cr = document.createElement("figcaption");
+          cr.className = "credit";
+          cr.textContent = s.credit;
+          fig.append(img, tag, cr);
+          scene.append(fig);
+          return fig;
+        });
+        const yearBtns = STOPS.map((s, i) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.innerHTML = `<span class="full">${START + i}</span><span class="short">${String(START + i).slice(2)}</span>`;
+          b.setAttribute("aria-label", i ? `${START + i}` : `${START}, today`);
+          b.addEventListener("click", () => {
+            stopPlay();
+            go(i);
+          });
+          yearsEl.append(b);
+          return b;
+        });
+
+        const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+        let pos = 0,
+          shown = -1,
+          ambOn = 0;
+
+        const layout = () => {
+          const W = tunnel.clientWidth,
+            H = tunnel.clientHeight;
+          frames.forEach((fig, i) => {
+            const d = i - pos;
+            if (d < -0.95 || d > 5) {
+              fig.style.visibility = "hidden";
+              return;
+            }
+            fig.style.visibility = "visible";
+            let tx, ty, tz, op, dim;
+            if (reduce) {
+              tx = ty = tz = 0;
+              op = clamp(1 - Math.abs(d) * 1.4, 0, 1);
+              dim = 0;
+            } else if (d >= 0) {
+              tx = d * W * (narrow.matches ? 0.06 : 0.085);
+              ty = -d * H * 0.035;
+              tz = -d * 420;
+              op = clamp(1.25 - d * 0.22, 0, 1);
+              dim = clamp(d * 0.2, 0, 0.62);
+            } else {
+              tx = d * W * 0.22;
+              ty = 0;
+              tz = -d * 700;
+              op = clamp(1 + d * 1.6, 0, 1);
+              dim = 0;
+            }
+            fig.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, ${tz.toFixed(1)}px)`;
+            fig.style.opacity = op.toFixed(3);
+            fig.style.zIndex = 100 - Math.round(d * 10);
+            fig.style.setProperty("--dim", dim.toFixed(3));
+            fig.style.setProperty("--tag", clamp(Math.abs(d) * 2 - 0.4, 0, 1));
+            fig.style.setProperty("--cr", clamp(1 - Math.abs(d) * 3, 0, 1));
+          });
+          yearsEl.style.setProperty("--done", (pos / LAST) * 100 + "%");
+        };
+
+        const showStop = (i) => {
+          const s = STOPS[i];
+          const yr = START + i;
+          yearNum.textContent = yr;
+          yearSub.textContent =
+            i === 0 ? "Today" : `${i} year${i > 1 ? "s" : ""} ahead`;
+          if (s.f) {
+            const [name, c] = FIELD[s.f];
+            story.style.setProperty("--c", c);
+            yearsEl.style.setProperty("--c", c);
+            sField.textContent = name;
+            sLine.textContent = s.line;
+            sMeta.innerHTML = `<span>Expected by ${START + s.h}</span><span>${esc(s.topic)}</span><a href="https://radar.gesda.global/topics/${s.slug}/" target="_blank" rel="noopener">Read the brief</a>`;
+          } else {
+            story.style.setProperty("--c", "#fff");
+            yearsEl.style.setProperty("--c", "#fff");
+            sField.textContent = "Science Breakthrough Radar";
+            sLine.textContent = "Where could science take us by 2036?";
+            sMeta.innerHTML =
+              "<span>Drag or swipe the picture to travel</span>";
+          }
+          yearBtns.forEach((b, k) => {
+            b.classList.toggle("passed", k < i);
+            b.setAttribute("aria-current", k === i ? "true" : "false");
+          });
+          prevBtn.disabled = i === 0;
+          nextBtn.disabled = i === LAST;
+          tunnel.setAttribute("aria-valuenow", i);
+          tunnel.setAttribute(
+            "aria-valuetext",
+            s.f
+              ? `${yr}: ${s.line}, expected by ${START + s.h}`
+              : `${yr}, today`,
+          );
+          // the whole section takes on the colours of the picture in front
+          const next = amb[1 - ambOn];
+          next.src = frames[i].querySelector("img").src;
+          next.classList.add("on");
+          amb[ambOn].classList.remove("on");
+          ambOn = 1 - ambOn;
+          if (reduce) return;
+          story.classList.remove("swap");
+          void story.offsetWidth;
+          story.classList.add("swap");
+        };
+
+        const render = (p) => {
+          pos = clamp(p, -0.35, LAST + 0.35);
+          layout();
+          const i = clamp(Math.round(pos), 0, LAST);
+          if (i !== shown) {
+            shown = i;
+            showStop(i);
+          }
+        };
+
+        let anim = null,
+          settle = null;
+        const go = (to, ms = 650) => {
+          to = clamp(to, 0, LAST);
+          cancelAnimationFrame(anim);
+          clearTimeout(settle);
+          if (reduce) return render(to);
+          const from = pos,
+            t1 = performance.now();
+          const stepf = (now) => {
+            const k = Math.min((now - t1) / ms, 1);
+            render(from + (to - from) * (1 - Math.pow(1 - k, 3)));
+            if (k < 1) anim = requestAnimationFrame(stepf);
+          };
+          anim = requestAnimationFrame(stepf);
+          // land on the year even when the tab is not painting frames
+          settle = setTimeout(() => {
+            cancelAnimationFrame(anim);
+            render(to);
+          }, ms + 80);
+        };
+
+        /* drag or swipe the picture */
+        let drag = null;
+        tunnel.addEventListener("pointerdown", (e) => {
+          if (e.button !== 0 || e.target.closest("a")) return;
+          stopPlay();
+          cancelAnimationFrame(anim);
+          clearTimeout(settle);
+          drag = {
+            x: e.clientX,
+            p: pos,
+            t: performance.now(),
+            v: 0,
+            lx: e.clientX,
+            moved: false,
+            id: e.pointerId,
+          };
+        });
+        tunnel.addEventListener("pointermove", (e) => {
+          if (drag && e.pointerId === drag.id) {
+            const dx = e.clientX - drag.x;
+            if (!drag.moved && Math.abs(dx) > 6) {
+              drag.moved = true;
+              tunnel.setPointerCapture(e.pointerId);
+              tunnel.classList.add("dragging");
+            }
+            if (drag.moved) {
+              const step = tunnel.clientWidth * 0.42;
+              const now = performance.now();
+              drag.v = (e.clientX - drag.lx) / Math.max(now - drag.t, 1);
+              drag.lx = e.clientX;
+              drag.t = now;
+              render(drag.p - dx / step);
+            }
+            return;
+          }
+          if (reduce || e.pointerType !== "mouse") return;
+          const r = tunnel.getBoundingClientRect();
+          scene.style.setProperty(
+            "--ry",
+            (((e.clientX - r.left) / r.width - 0.5) * -4).toFixed(2) + "deg",
+          );
+          scene.style.setProperty(
+            "--rx",
+            (((e.clientY - r.top) / r.height - 0.5) * 3).toFixed(2) + "deg",
+          );
+        });
+        const release = (e) => {
+          if (!drag || e.pointerId !== drag.id) return;
+          const d = drag;
+          drag = null;
+          tunnel.classList.remove("dragging");
+          if (d.moved) {
+            const fling = clamp(-d.v * 0.9, -1.2, 1.2);
+            go(Math.round(pos + fling), 520);
+            return;
+          }
+          // a tap on a year waiting in the distance travels to it
+          const hit = document
+            .elementsFromPoint(e.clientX, e.clientY)
+            .find((el) => el.classList && el.classList.contains("frame"));
+          if (hit && +hit.dataset.i !== shown) go(+hit.dataset.i, 800);
+        };
+        tunnel.addEventListener("pointerup", release);
+        tunnel.addEventListener("pointercancel", (e) => {
+          if (drag && e.pointerId === drag.id) {
+            drag = null;
+            tunnel.classList.remove("dragging");
+            go(Math.round(pos), 400);
+          }
+        });
+        tunnel.addEventListener("pointerleave", () => {
+          scene.style.setProperty("--ry", "0deg");
+          scene.style.setProperty("--rx", "0deg");
+        });
+        tunnel.addEventListener("keydown", (e) => {
+          const map = {
+            ArrowRight: 1,
+            ArrowDown: 1,
+            ArrowLeft: -1,
+            ArrowUp: -1,
+            PageDown: 5,
+            PageUp: -5,
+          };
+          let to = null;
+          if (e.key in map) to = shown + map[e.key];
+          if (e.key === "Home") to = 0;
+          if (e.key === "End") to = LAST;
+          if (to === null) return;
+          e.preventDefault();
+          stopPlay();
+          go(to);
+        });
+        prevBtn.addEventListener("click", () => {
+          stopPlay();
+          go(shown - 1);
+        });
+        nextBtn.addEventListener("click", () => {
+          stopPlay();
+          go(shown + 1);
+        });
+
+        /* play the decade */
+        const PLAY =
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg>';
+        const PAUSE =
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+        let playTimer = null;
+        const stopPlay = () => {
+          if (!playTimer) return;
+          clearInterval(playTimer);
+          playTimer = null;
+          playBtn.innerHTML = PLAY;
+          playBtn.setAttribute("aria-label", "Play the decade");
+        };
+        playBtn.addEventListener("click", () => {
+          if (playTimer) return stopPlay();
+          if (shown >= LAST) render(0);
+          playBtn.innerHTML = PAUSE;
+          playBtn.setAttribute("aria-label", "Pause");
+          const advance = () => {
+            if (shown >= LAST) return stopPlay();
+            go(shown + 1, 900);
+          };
+          advance();
+          playTimer = setInterval(advance, 3200);
+        });
+
+        addEventListener("resize", () => layout());
+        narrow.addEventListener?.("change", () =>
+          frames.forEach(
+            (f, i) => (f.querySelector("img").src = src(STOPS[i])),
+          ),
+        );
+        render(0);
+
+        // first time the section comes into view, the next year leans in once
+        if (!reduce) {
+          const seen = new IntersectionObserver(
+            (es) => {
+              if (!es[0].isIntersecting) return;
+              seen.disconnect();
+              setTimeout(() => {
+                if (shown !== 0 || drag || playTimer) return;
+                go(0.35, 700);
+                setTimeout(() => shown === 0 && !drag && go(0, 700), 900);
+              }, 700);
+            },
+            { threshold: 0.6 },
+          );
+          seen.observe(ahead);
+        }
+
+        /* ---------- newsletter ---------- */
+        const form = document.getElementById("newsForm");
+        const note = document.getElementById("formNote");
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const v = form.email.value.trim();
+          note.textContent = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
+            ? "Thank you. In the live site this joins the GESDA newsletter."
+            : "Please enter a valid email address.";
+        });
+      })();
+    </script>
+  </body>
+</html>
