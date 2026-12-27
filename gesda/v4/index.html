@@ -541,18 +541,17 @@
         text-shadow: 0 2px 12px #000a;
         opacity: var(--tag, 1);
       }
-      .frame .credit {
+      .s-credit {
         position: absolute;
-        right: 16px;
-        bottom: 14px;
-        z-index: 1;
-        max-width: 46%;
+        right: clamp(18px, 2vw, 28px);
+        bottom: clamp(16px, 2vw, 24px);
+        max-width: 32%;
+        margin: 0;
         text-align: right;
-        font-size: 11.5px;
-        line-height: 1.35;
-        color: #ffffffc0;
-        text-shadow: 0 1px 6px #000c;
-        opacity: var(--cr, 0);
+        font: 600 12.5px/1.4 var(--head);
+        color: #fff;
+        opacity: 0.88;
+        text-shadow: 0 1px 8px #000;
       }
 
       /* words that sit on the photo in front */
@@ -1114,8 +1113,11 @@
           left: 14px;
           top: 12px;
         }
-        .frame .credit {
-          display: none;
+        .s-credit {
+          top: 16px;
+          bottom: auto;
+          max-width: 44%;
+          font-size: 11.5px;
         }
       }
       @media (max-width: 560px) {
@@ -1184,7 +1186,7 @@
       <div class="wrap bar">
         <a class="brand" href="#top" aria-label="GESDA home">
           <img
-            src="../img/gesda-logo-dark.png"
+            src="img/gesda-logo-dark.png"
             alt="gesda"
             width="88"
             height="40"
@@ -1220,8 +1222,12 @@
       >
         <div class="slide on" aria-roledescription="slide" aria-label="1 of 3">
           <img
-            src="../img/sdw-graduates.jpg"
+            src="img/sdw-graduates.jpg"
             alt="Participants of Geneva Science Diplomacy Week celebrating with their certificates"
+            style="
+              background: url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAUABwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDeSxsUX96F+matQQ2MSlRt2545rjb3VBJDdukgMmFCA8/Wo7W7imsFjmfy5y2dw7c1K1KnFR6ncSrYnK5ANZMun2AbCxFvU9cmuJutTu1jfEhIY5znkAelaFj4khjg2zmUvn+gqrWI0OfiPz4q/CSUz6CiiqRDGs26JmIH0xUSRqy5IGTRRVkn/9k=)
+                center / cover;
+            "
           />
           <div class="copy wrap">
             <p class="eyebrow">Sixth edition, 14 to 18 June 2027</p>
@@ -1240,9 +1246,13 @@
           aria-hidden="true"
         >
           <img
-            src="../img/summit.jpg"
+            src="img/summit.jpg"
             alt="A panel on stage at the GESDA Anticipation Summit"
             decoding="async"
+            style="
+              background: url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAUABwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDltI0+CWM/aI3YnoQK3odH0woSYJAR0B71zEWuzxR7FUDaQVxWgPFtwvlsqIWAIZccZz1rp56a2NLwsJqemRI7skRVT0FVBpU4RCv3WUMMGn3HiCacbWQfNyeOhzR9r00/f80n2JoVSF7tGEov7LMI9aASDkUUVzFjvMbk560yiigD/9k=)
+                center / cover;
+            "
           />
           <div class="copy wrap">
             <p class="eyebrow">Anticipation Summit 2026</p>
@@ -1261,9 +1271,13 @@
           aria-hidden="true"
         >
           <img
-            src="../img/portal-wall.jpg"
+            src="img/portal-wall.jpg"
             alt="Visitors in silhouette before a wall of images at the Geneva Public Portal to Anticipation"
             decoding="async"
+            style="
+              background: url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAATABwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDMjRsABTyfWrkCPG2WxxkjHaqH2yFFUvKoBGQc54qSO+imj/1iYBxnoS1PUzLErB0+8QwHOO1R/PISUY7Rxx3qGW7t40LLKJAQSSOOnaq0epQugZZEUHsTjFFxvXY5iRie/QDFNDNjGT1zRRSLJo3bDDJxtNVwSKKKBn//2Q==)
+                center / cover;
+            "
           />
           <div class="copy wrap">
             <p class="eyebrow">Geneva Public Portal to Anticipation</p>
@@ -1372,6 +1386,7 @@
                 <h3 class="s-line" id="sLine"></h3>
                 <p class="s-meta" id="sMeta"></p>
               </article>
+              <p class="s-credit" id="sCredit"></p>
             </div>
           </div>
 
@@ -1426,9 +1441,9 @@
           </div>
           <div class="mag">
             <a class="story s-a" href="#ahead">
-              <div class="pic">
+              <div class="pic" style="background: #fff">
                 <img
-                  src="../img/radar.jpg"
+                  src="img/radar.jpg"
                   alt="The Science Breakthrough Radar, a circular map of emerging topics in five colours"
                   decoding="async"
                   style="object-fit: contain; background: #fff"
@@ -1444,9 +1459,13 @@
             <a class="story s-b" href="#programmes">
               <div class="pic">
                 <img
-                  src="../img/oqi-team.jpg"
+                  src="img/oqi-team.jpg"
                   alt="The Open Quantum Institute team"
                   decoding="async"
+                  style="
+                    background: url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAATABwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDmPscIsbd3AOWyxx146VNbqsbpELdd/lbz7jk5/Kqkkht1a0dMvvUqxPT2q1aW7alqsMMjtArK3I5zjtSai1cvmd7dCvlVEcqR+Yjs/Ht7/SqOqI8N6y4A4B+Xp0qxPcJCr28an5HIDHjIzUgt55wJFjLqwyDRZLqK9zqNXsbYzGQwrvz1rPVFM8jY+ZQCD3FFFZllb7JA91lowS0W4/X1re0mCI6bDlB92iimxI//2Q==)
+                      center / cover;
+                  "
                 />
               </div>
               <small>Acceleration</small>
@@ -1459,9 +1478,13 @@
             <a class="story s-c" href="#programmes">
               <div class="pic">
                 <img
-                  src="../img/portal-wall.jpg"
+                  src="img/portal-wall.jpg"
                   alt="The image wall of the Public Portal to Anticipation"
                   decoding="async"
+                  style="
+                    background: url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAATABwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDMjRsABTyfWrkCPG2WxxkjHaqH2yFFUvKoBGQc54qSO+imj/1iYBxnoS1PUzLErB0+8QwHOO1R/PISUY7Rxx3qGW7t40LLKJAQSSOOnaq0epQugZZEUHsTjFFxvXY5iRie/QDFNDNjGT1zRRSLJo3bDDJxtNVwSKKKBn//2Q==)
+                      center / cover;
+                  "
                 />
               </div>
               <small>Citizens</small>
@@ -1471,9 +1494,13 @@
             <a class="story s-d" href="#week">
               <div class="pic">
                 <img
-                  src="../img/cern-visit.jpg"
+                  src="img/cern-visit.jpg"
                   alt="Participants outside the Universe of Particles building at CERN"
                   decoding="async"
+                  style="
+                    background: url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAATABwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwBWVGXlFxSJHGeMVHIsjxkW672UZwKlto3+cyOqlULHI64rxKeHnNXR6Mqqjoxy2MU6EEdawbrTIbe4dJLxUbOcYrTt9SYKwXlgM8jrXKarci71CWYE4J711UsPOOjdjOVdbo7jSHYCcg8+WaZqhzZp9f8AGiiujDfwyqf+8ROXs5HTVgisQpZsgd6ZeQxrcuFQAZoorS+q9Ec9l7P5s//Z)
+                      center / cover;
+                  "
                 />
               </div>
               <small>Anticipatory Leadership</small>
@@ -1483,9 +1510,13 @@
             <a class="story s-e" href="#news">
               <div class="pic">
                 <img
-                  src="../img/summit.jpg"
+                  src="img/summit.jpg"
                   alt="A panel at the Anticipation Summit"
                   decoding="async"
+                  style="
+                    background: url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAUABwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDltI0+CWM/aI3YnoQK3odH0woSYJAR0B71zEWuzxR7FUDaQVxWgPFtwvlsqIWAIZccZz1rp56a2NLwsJqemRI7skRVT0FVBpU4RCv3WUMMGn3HiCacbWQfNyeOhzR9r00/f80n2JoVSF7tGEov7LMI9aASDkUUVzFjvMbk560yiigD/9k=)
+                      center / cover;
+                  "
                 />
               </div>
               <small>Dialogue</small>
@@ -1498,9 +1529,13 @@
 
       <section class="week" id="week" aria-labelledby="week-title">
         <img
-          src="../img/un-flags.jpg"
+          src="img/un-flags.jpg"
           alt="Participants before the flags at the United Nations in Geneva"
           decoding="async"
+          style="
+            background: url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAATABwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCjo181tqCyA4ycfXrXo9teQzQLIZVGRyCeleSPcLbH5x+8DHitp9ZaxtlBhLbgOh65FJeQ/U1fEWryecfIlKquQPeubWY75CxOS3c+1JJqkN7K4IEZA4yetVZYJpXLxL8p/wBrFS5pLUTLUttDJNvdAWPc1KIkZQGUEDBGaKK83mfcgrz2VtkN5S5zUsSKqYAwB70UUnJuOrA//9k=)
+              center / cover;
+          "
         />
         <div class="wrap">
           <p class="eyebrow">Sixth edition</p>
@@ -1537,9 +1572,13 @@
             <a class="story news-lead" href="#news">
               <div class="pic">
                 <img
-                  src="../img/summit.jpg"
+                  src="img/summit.jpg"
                   alt="Speakers at the GESDA Summit 2026"
                   decoding="async"
+                  style="
+                    background: url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAUABwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDltI0+CWM/aI3YnoQK3odH0woSYJAR0B71zEWuzxR7FUDaQVxWgPFtwvlsqIWAIZccZz1rp56a2NLwsJqemRI7skRVT0FVBpU4RCv3WUMMGn3HiCacbWQfNyeOhzR9r00/f80n2JoVSF7tGEov7LMI9aASDkUUVzFjvMbk560yiigD/9k=)
+                      center / cover;
+                  "
                 />
               </div>
               <time datetime="2026-11-02">2 November 2026</time>
@@ -1555,7 +1594,15 @@
             <div class="news-list">
               <a class="row" href="#news">
                 <div class="pic">
-                  <img src="../img/un-flags.jpg" alt="" decoding="async" />
+                  <img
+                    src="img/un-flags.jpg"
+                    alt=""
+                    decoding="async"
+                    style="
+                      background: url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAATABwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCjo181tqCyA4ycfXrXo9teQzQLIZVGRyCeleSPcLbH5x+8DHitp9ZaxtlBhLbgOh65FJeQ/U1fEWryecfIlKquQPeubWY75CxOS3c+1JJqkN7K4IEZA4yetVZYJpXLxL8p/wBrFS5pLUTLUttDJNvdAWPc1KIkZQGUEDBGaKK83mfcgrz2VtkN5S5zUsSKqYAwB70UUnJuOrA//9k=)
+                        center / cover;
+                    "
+                  />
                 </div>
                 <div>
                   <time datetime="2026-10-30">30 October 2026</time>
@@ -1567,7 +1614,15 @@
               </a>
               <a class="row" href="#news">
                 <div class="pic">
-                  <img src="../img/oqi-team.jpg" alt="" decoding="async" />
+                  <img
+                    src="img/oqi-team.jpg"
+                    alt=""
+                    decoding="async"
+                    style="
+                      background: url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAATABwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDmPscIsbd3AOWyxx146VNbqsbpELdd/lbz7jk5/Kqkkht1a0dMvvUqxPT2q1aW7alqsMMjtArK3I5zjtSai1cvmd7dCvlVEcqR+Yjs/Ht7/SqOqI8N6y4A4B+Xp0qxPcJCr28an5HIDHjIzUgt55wJFjLqwyDRZLqK9zqNXsbYzGQwrvz1rPVFM8jY+ZQCD3FFFZllb7JA91lowS0W4/X1re0mCI6bDlB92iimxI//2Q==)
+                        center / cover;
+                    "
+                  />
                 </div>
                 <div>
                   <time datetime="2026-10-30">30 October 2026</time>
@@ -1579,7 +1634,15 @@
               </a>
               <a class="row" href="#news">
                 <div class="pic">
-                  <img src="../img/portal-wall.jpg" alt="" decoding="async" />
+                  <img
+                    src="img/portal-wall.jpg"
+                    alt=""
+                    decoding="async"
+                    style="
+                      background: url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAATABwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDMjRsABTyfWrkCPG2WxxkjHaqH2yFFUvKoBGQc54qSO+imj/1iYBxnoS1PUzLErB0+8QwHOO1R/PISUY7Rxx3qGW7t40LLKJAQSSOOnaq0epQugZZEUHsTjFFxvXY5iRie/QDFNDNjGT1zRRSLJo3bDDJxtNVwSKKKBn//2Q==)
+                        center / cover;
+                    "
+                  />
                 </div>
                 <div>
                   <time datetime="2026-10-28">28 October 2026</time>
@@ -1632,7 +1695,7 @@
         <div class="foot">
           <div>
             <img
-              src="../img/gesda-logo-light.png"
+              src="img/gesda-logo-light.png"
               alt="gesda"
               width="97"
               height="44"
@@ -1803,7 +1866,7 @@
         };
         const STOPS = [
           {
-            img: { local: "../img/portal-wall.jpg" },
+            img: { local: "img/portal-wall.jpg" },
             credit: "Geneva Public Portal to Anticipation",
           },
           {
@@ -1858,7 +1921,7 @@
             slug: "science-based-diplomacy",
             line: "Universities broaden skill sets for scientists and diplomats",
             h: 5,
-            img: { local: "../img/sdw-graduates.jpg" },
+            img: { local: "img/sdw-graduates.jpg" },
             credit: "Geneva Science Diplomacy Week",
           },
           {
@@ -1888,7 +1951,7 @@
             f: "bio",
             topic: "Pathogen Biology",
             slug: "pathogen-biology",
-            line: "A global surveillance system is put in place",
+            line: "Pathogen genotypes reveal likely consequences of infection",
             h: 10,
             img: radar(
               "v1789704659/gesda-platform/banner/bacteria-everywhere-by-julien-luneau-university-of-lausanne_image__Bacteria-everywhere-by-Julien-Luneau-University-of-Lausanne_2044x1323_i3r19l.webp",
@@ -1914,18 +1977,29 @@
             slug: "science-based-diplomacy",
             line: "Computational techniques uncover new insights into multilateralism",
             h: 10,
-            img: { local: "../img/un-flags.jpg" },
+            img: { local: "img/un-flags.jpg" },
             credit: "Science diplomats at the United Nations in Geneva",
           },
         ];
         const LAST = STOPS.length - 1;
         const narrow = matchMedia("(max-width: 760px)");
+        const PREV = {
+          "img/sdw-graduates.jpg":
+            "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAAUABwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDeSxsUX96F+matQQ2MSlRt2545rjb3VBJDdukgMmFCA8/Wo7W7imsFjmfy5y2dw7c1K1KnFR6ncSrYnK5ANZMun2AbCxFvU9cmuJutTu1jfEhIY5znkAelaFj4khjg2zmUvn+gqrWI0OfiPz4q/CSUz6CiiqRDGs26JmIH0xUSRqy5IGTRRVkn/9k=",
+          "img/un-flags.jpg":
+            "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAATABwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCjo181tqCyA4ycfXrXo9teQzQLIZVGRyCeleSPcLbH5x+8DHitp9ZaxtlBhLbgOh65FJeQ/U1fEWryecfIlKquQPeubWY75CxOS3c+1JJqkN7K4IEZA4yetVZYJpXLxL8p/wBrFS5pLUTLUttDJNvdAWPc1KIkZQGUEDBGaKK83mfcgrz2VtkN5S5zUsSKqYAwB70UUnJuOrA//9k=",
+          "img/portal-wall.jpg":
+            "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA4KCw0LCQ4NDA0QDw4RFiQXFhQUFiwgIRokNC43NjMuMjI6QVNGOj1OPjIySGJJTlZYXV5dOEVmbWVabFNbXVn/2wBDAQ8QEBYTFioXFypZOzI7WVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVn/wAARCAATABwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDMjRsABTyfWrkCPG2WxxkjHaqH2yFFUvKoBGQc54qSO+imj/1iYBxnoS1PUzLErB0+8QwHOO1R/PISUY7Rxx3qGW7t40LLKJAQSSOOnaq0epQugZZEUHsTjFFxvXY5iRie/QDFNDNjGT1zRRSLJo3bDDJxtNVwSKKKBn//2Q==",
+        };
+        const ph = (s) =>
+          PREV[s.img.local] ||
+          CDN + "c_fill,g_auto,w_48,h_30,e_blur:400,q_30,f_auto/" + s.img.cdn;
         const src = (s) =>
           s.img.local ||
           CDN +
             (narrow.matches
               ? "c_fill,g_auto,w_820,h_1000,q_auto,f_auto/"
-              : "c_fill,g_auto,w_1600,h_1000,q_auto,f_auto/") +
+              : "c_fill,g_auto,w_1400,h_875,q_auto,f_auto/") +
             s.img.cdn;
 
         const tunnel = document.getElementById("tunnel");
@@ -1933,6 +2007,7 @@
         const yearNum = document.getElementById("yearNum");
         const yearSub = document.getElementById("yearSub");
         const story = document.getElementById("story");
+        const sCredit = document.getElementById("sCredit");
         const sField = document.getElementById("sField");
         const sLine = document.getElementById("sLine");
         const sMeta = document.getElementById("sMeta");
@@ -1950,14 +2025,16 @@
           const img = new Image();
           img.alt = "";
           img.decoding = "async";
-          img.src = src(s);
+          // a soft preview shows at once while the full picture arrives
+          img.style.background = `url("${ph(s)}") center / cover`;
+          if (i < 3) {
+            img.fetchPriority = i < 2 ? "high" : "auto";
+            img.src = src(s);
+          }
           const tag = document.createElement("span");
           tag.className = "tag";
           tag.textContent = START + i;
-          const cr = document.createElement("figcaption");
-          cr.className = "credit";
-          cr.textContent = s.credit;
-          fig.append(img, tag, cr);
+          fig.append(img, tag);
           scene.append(fig);
           return fig;
         });
@@ -1975,6 +2052,15 @@
         });
 
         const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+        const need = (c) => {
+          for (let k = Math.max(0, c - 1); k <= Math.min(LAST, c + 3); k++) {
+            const im = frames[k].querySelector("img");
+            if (!im.src) im.src = src(STOPS[k]);
+          }
+        };
+        const needAll = () => frames.forEach((f, k) => need(k));
+        if (document.readyState === "complete") setTimeout(needAll, 300);
+        else addEventListener("load", () => setTimeout(needAll, 300));
         let pos = 0,
           shown = -1,
           ambOn = 0;
@@ -2012,7 +2098,6 @@
             fig.style.zIndex = 100 - Math.round(d * 10);
             fig.style.setProperty("--dim", dim.toFixed(3));
             fig.style.setProperty("--tag", clamp(Math.abs(d) * 2 - 0.4, 0, 1));
-            fig.style.setProperty("--cr", clamp(1 - Math.abs(d) * 3, 0, 1));
           });
           yearsEl.style.setProperty("--done", (pos / LAST) * 100 + "%");
         };
@@ -2052,8 +2137,10 @@
               : `${yr}, today`,
           );
           // the whole section takes on the colours of the picture in front
+          sCredit.textContent = s.credit;
+          need(i);
           const next = amb[1 - ambOn];
-          next.src = frames[i].querySelector("img").src;
+          next.src = src(s);
           next.classList.add("on");
           amb[ambOn].classList.remove("on");
           ambOn = 1 - ambOn;
@@ -2075,7 +2162,10 @@
 
         let anim = null,
           settle = null;
-        const go = (to, ms = 650) => {
+        // once someone moves through the years, the page never moves on its own
+        let touched = false;
+        const go = (to, ms = 650, auto = false) => {
+          if (!auto) touched = true;
           to = clamp(to, 0, LAST);
           cancelAnimationFrame(anim);
           clearTimeout(settle);
@@ -2099,6 +2189,7 @@
         let drag = null;
         tunnel.addEventListener("pointerdown", (e) => {
           if (e.button !== 0 || e.target.closest("a")) return;
+          touched = true;
           stopPlay();
           cancelAnimationFrame(anim);
           clearTimeout(settle);
@@ -2237,9 +2328,9 @@
               if (!es[0].isIntersecting) return;
               seen.disconnect();
               setTimeout(() => {
-                if (shown !== 0 || drag || playTimer) return;
-                go(0.35, 700);
-                setTimeout(() => shown === 0 && !drag && go(0, 700), 900);
+                if (touched || shown !== 0 || drag || playTimer) return;
+                go(0.35, 700, true);
+                setTimeout(() => !touched && go(0, 700, true), 900);
               }, 700);
             },
             { threshold: 0.6 },
