@@ -1436,7 +1436,7 @@
             </button>
             <nav class="years" id="years" aria-label="Years"></nav>
             <div class="steps">
-              <button class="ctrl" id="prev" aria-label="One year back">
+              <button class="ctrl" id="yrPrev" aria-label="One year back">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path
                     fill="none"
@@ -1448,7 +1448,7 @@
                   />
                 </svg>
               </button>
-              <button class="ctrl" id="next" aria-label="One year ahead">
+              <button class="ctrl" id="yrNext" aria-label="One year ahead">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path
                     fill="none"
@@ -2051,8 +2051,8 @@
         const sMeta = document.getElementById("sMeta");
         const yearsEl = document.getElementById("years");
         const playBtn = document.getElementById("play");
-        const prevBtn = document.getElementById("prev");
-        const nextBtn = document.getElementById("next");
+        const prevBtn = document.getElementById("yrPrev");
+        const nextBtn = document.getElementById("yrNext");
         const amb = [...document.querySelectorAll(".ambient img")];
         const ahead = document.getElementById("ahead");
 
