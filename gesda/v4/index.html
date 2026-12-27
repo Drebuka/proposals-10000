@@ -37,9 +37,6 @@
         box-sizing: border-box;
         min-width: 0;
       }
-      html {
-        scroll-behavior: smooth;
-      }
       section[id] {
         scroll-margin-top: 76px;
       }
@@ -2337,6 +2334,19 @@
           );
           seen.observe(ahead);
         }
+
+        /* glide to a section only when one of our own links asks for it, so a
+           tap that brings the page along never lands in the wrong place */
+        document.addEventListener("click", (e) => {
+          const a = e.target.closest('a[href^="#"]');
+          if (!a || e.defaultPrevented) return;
+          const id = a.getAttribute("href").slice(1);
+          const el = id === "top" ? document.body : document.getElementById(id);
+          if (!el) return;
+          e.preventDefault();
+          el.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+          history.replaceState(null, "", "#" + id);
+        });
 
         /* ---------- newsletter ---------- */
         const form = document.getElementById("newsForm");
