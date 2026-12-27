@@ -1169,6 +1169,47 @@
         }
       }
     </style>
+    <script>
+      if (location.search.includes("dbg")) {
+        const t0 = performance.now();
+        const box = document.createElement("pre");
+        box.id = "dbg";
+        box.style.cssText =
+          "position:fixed;left:0;bottom:0;z-index:99999;background:#000c;color:#0f0;font:11px monospace;max-height:40vh;overflow:auto;margin:0;padding:6px;width:46vw;pointer-events:none";
+        window.dbg = (m) => {
+          box.textContent += ((performance.now() - t0) | 0) + " " + m + "\n";
+          box.scrollTop = 1e9;
+        };
+        addEventListener("error", (e) =>
+          dbg("ERR " + e.message + " @" + e.lineno),
+        );
+        addEventListener("unhandledrejection", (e) => dbg("REJ " + e.reason));
+        addEventListener("DOMContentLoaded", () => document.body.append(box));
+        addEventListener("load", () => dbg("load"));
+        let last = performance.now();
+        const tick = () => {
+          const n = performance.now();
+          if (n - last > 200) dbg("frame gap " + ((n - last) | 0));
+          last = n;
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+        ["pointerdown", "click", "keydown", "scroll"].forEach((ev) =>
+          addEventListener(
+            ev,
+            (e) =>
+              dbg(
+                ev +
+                  " " +
+                  (e.target.id || e.target.className || e.target.tagName) +
+                  " y" +
+                  (scrollY | 0),
+              ),
+            true,
+          ),
+        );
+      }
+    </script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -2152,6 +2193,7 @@
           layout();
           const i = clamp(Math.round(pos), 0, LAST);
           if (i !== shown) {
+            window.dbg && dbg("show " + i);
             shown = i;
             showStop(i);
           }
@@ -2162,6 +2204,8 @@
         // once someone moves through the years, the page never moves on its own
         let touched = false;
         const go = (to, ms = 650, auto = false) => {
+          window.dbg &&
+            dbg("go " + to + " auto " + auto + " pos " + pos.toFixed(2));
           if (!auto) touched = true;
           to = clamp(to, 0, LAST);
           cancelAnimationFrame(anim);
