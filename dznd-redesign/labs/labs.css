@@ -85,15 +85,15 @@
 #shelf .rail img {
   height: auto;
   max-height: none;
-  width: min(62vw, 58rem);
+  width: min(62vw, 84svh);
   box-shadow: 0 0 0 1px var(--rule);
 }
 #shelf .rail .p {
-  width: min(13vw, 12rem);
+  width: min(13vw, 18svh);
   border-radius: 0.875rem;
 }
 #shelf .rail .tall {
-  width: min(28vw, 26rem);
+  width: min(28vw, 44svh);
 }
 #shelf .rail b {
   font-size: 1.5rem;
@@ -109,7 +109,7 @@
 }
 #list ol {
   list-style: none;
-  padding: 20svh 0 0;
+  padding: 5svh 0 0;
 }
 #list li a {
   display: block;
@@ -121,6 +121,7 @@
   color: var(--ink);
 }
 #list li .name {
+  text-transform: none;
   font-size: clamp(2.75rem, 6.6vw, 7rem);
 }
 #list li .small {
