@@ -1,0 +1,182 @@
+.choose {
+  position: sticky;
+  top: var(--bar);
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 2rem;
+  padding: 0.25rem var(--gutter);
+  background: var(--ink);
+  color: #fff;
+}
+.choose p {
+  margin-right: auto;
+  padding: 0.5rem 0;
+}
+.choose button {
+  min-height: 2.75rem;
+  font-weight: 600;
+  opacity: 0.55;
+}
+.choose button:hover,
+.choose button[aria-pressed="true"] {
+  opacity: 1;
+}
+.choose button[aria-pressed="true"] {
+  box-shadow: inset 0 -2px #fff;
+}
+.way[hidden] {
+  display: none;
+}
+.head {
+  padding: clamp(2.5rem, 5vw, 4.5rem) var(--gutter) clamp(2rem, 4vw, 3.5rem);
+}
+.head .lede {
+  margin-top: 1.25rem;
+}
+
+/* one: try it */
+#try .stage .pick {
+  display: none;
+}
+#try .act {
+  min-height: calc(100svh - var(--bar));
+}
+.wide .show {
+  width: 100%;
+}
+.wide .show img {
+  width: 100%;
+  max-height: none;
+}
+.wide .show img + img {
+  position: absolute;
+  right: 3%;
+  bottom: -8%;
+  width: 21%;
+  border-radius: 0.75rem;
+  box-shadow: 0 1.25rem 3rem rgb(0 0 0 / 0.35);
+}
+.live .show {
+  aspect-ratio: 16 / 10;
+}
+.live iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* two: everything on one long shelf */
+#shelf .rail {
+  gap: clamp(3rem, 6vw, 7rem);
+  padding-bottom: 2.5rem;
+}
+#shelf .rail a {
+  display: block;
+}
+#shelf .pair {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.25rem;
+}
+#shelf .rail img {
+  height: auto;
+  max-height: none;
+  width: min(62vw, 58rem);
+  box-shadow: 0 0 0 1px var(--rule);
+}
+#shelf .rail .p {
+  width: min(13vw, 12rem);
+  border-radius: 0.875rem;
+}
+#shelf .rail .tall {
+  width: min(28vw, 26rem);
+}
+#shelf .rail b {
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+/* three: the list */
+#list .rows {
+  display: grid;
+  grid-template-columns: 6fr 6fr;
+  gap: 2rem;
+  padding: 0 var(--gutter) 30svh;
+}
+#list ol {
+  list-style: none;
+  padding: 20svh 0 0;
+}
+#list li a {
+  display: block;
+  padding: 0.5rem 0;
+  color: #b9b7b3;
+  transition: color 0.25s;
+}
+#list li.on a {
+  color: var(--ink);
+}
+#list li .name {
+  font-size: clamp(2.75rem, 6.6vw, 7rem);
+}
+#list li .small {
+  display: block;
+  color: inherit;
+}
+#list .pane {
+  position: sticky;
+  top: calc(var(--bar) + 3.25rem);
+  height: calc(100svh - var(--bar) - 5rem);
+}
+#list .pane img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.35s var(--out);
+}
+#list .pane img.on {
+  opacity: 1;
+}
+
+@media (max-width: 48rem) {
+  .choose p {
+    width: 100%;
+    padding-bottom: 0;
+  }
+  .choose {
+    gap: 0 1.5rem;
+  }
+  #shelf .rail img {
+    width: 80vw;
+  }
+  #shelf .rail .p {
+    width: 24vw;
+  }
+  #shelf .rail .tall {
+    width: 58vw;
+  }
+  #list .rows {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  #list ol {
+    padding-top: 0;
+  }
+  #list .pane {
+    z-index: 1;
+    top: calc(var(--bar) + 5.5rem);
+    height: 58vw;
+    background: #fff;
+    margin: 0 calc(var(--gutter) * -1);
+  }
+  #list .pane img {
+    padding: 0 var(--gutter);
+  }
+}

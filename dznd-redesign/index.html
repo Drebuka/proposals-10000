@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>DZND: home page redesign</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="pixels.js" defer></script>
+    <script src="site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar">
+      <a href="#main" aria-label="DZND, home"
+        ><img class="logo" src="wordmark.svg" alt=""
+      /></a>
+      <nav aria-label="Main" id="nav">
+        <a href="#play">Play</a>
+        <a href="#studio">Studio</a>
+        <a href="#labs">Labs</a>
+        <a href="#objects">Objects</a>
+        <a href="#campaigns">Campaigns</a>
+        <a href="https://dznd.studio/services">Services</a>
+        <a href="https://dznd.studio/about">About</a>
+      </nav>
+      <a class="solid" href="https://dznd.studio/start">Start a project</a>
+      <button
+        class="menu"
+        type="button"
+        aria-expanded="false"
+        aria-controls="nav"
+      >
+        Menu
+      </button>
+    </header>
+
+    <main id="main">
+      <section class="opening">
+        <h1 class="huge">Your most ambitious ideas.</h1>
+        <p class="lede">A multidisciplinary design and technology house.</p>
+        <ul class="doors">
+          <li>
+            <a href="#play"
+              ><span class="name">Play</span
+              ><span class="door game"><canvas id="crowd"></canvas></span
+            ></a>
+          </li>
+          <li>
+            <a href="#studio"
+              ><span class="name">Studio</span
+              ><span class="door" data-turn="4200"
+                ><img
+                  class="on"
+                  src="img/bright-crew.webp"
+                  alt=""
+                  style="object-position: 50% 30%" /><img
+                  src="img/ator-evening.webp"
+                  alt=""
+                  style="object-position: 62% 50%" /><img
+                  src="img/shr-board.webp"
+                  alt=""
+                  style="object-position: 40% 40%" /></span
+            ></a>
+          </li>
+          <li>
+            <a href="#labs"
+              ><span class="name">Labs</span
+              ><span class="door" data-turn="5000"
+                ><img
+                  class="on"
+                  src="img/xcro-phone.webp"
+                  alt=""
+                  style="object-position: 50% 0" /><img
+                  src="img/bright-phone.webp"
+                  alt=""
+                  style="object-position: 50% 0" /><img
+                  src="img/scan-valid.webp"
+                  alt=""
+                  style="object-position: 50% 0" /></span
+            ></a>
+          </li>
+          <li>
+            <a href="#objects"
+              ><span class="name">Objects</span
+              ><span class="door" data-turn="4600"
+                ><img
+                  class="on"
+                  src="img/fortis-worn.webp"
+                  alt=""
+                  style="object-position: 50% 0" /><img
+                  src="img/fortis-book.webp"
+                  alt="" /></span
+            ></a>
+          </li>
+          <li>
+            <a href="#campaigns"
+              ><span class="name">Campaigns</span
+              ><span class="door" data-turn="5400"
+                ><img
+                  class="on"
+                  src="img/eximius-set.webp"
+                  alt=""
+                  style="object-position: 50% 80%" /><img
+                  src="img/lotus-back.webp"
+                  alt=""
+                  style="object-position: 50% 10%" /></span
+            ></a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="play" id="play">
+        <canvas class="walkers" id="walkers" aria-hidden="true"></canvas>
+        <div class="top">
+          <div>
+            <h2 class="huge">DZND Play</h2>
+            <p class="lede">
+              Original games on one shelf of 8-bit cartridges, cards to collect
+              in a Binder, and a community to talk, trade and duel in.
+            </p>
+            <a class="solid" href="https://dznd.studio/?play">Play now</a>
+          </div>
+          <button
+            class="screen"
+            id="drop"
+            type="button"
+            aria-label="The Drop: press to drop the crate"
+          >
+            <canvas></canvas>
+          </button>
+        </div>
+        <ul class="shelf">
+          <li>
+            <a href="https://dznd.studio/?play"
+              ><img src="img/cart-orbital.webp" alt="" loading="lazy" /><b
+                >Orbital Wahala</b
+              ><span class="small"
+                >Endless zones for the leaderboard, or a campaign of
+                levels.</span
+              ></a
+            >
+          </li>
+          <li>
+            <a href="https://dznd.studio/?play"
+              ><img src="img/cart-mama.webp" alt="" loading="lazy" /><b
+                >Mama’s Pot</b
+              ><span class="small"
+                >Someone took the meat from Mama’s pot. Vote the thieves
+                out.</span
+              ></a
+            >
+          </li>
+          <li>
+            <a href="https://dznd.studio/?play"
+              ><img src="img/cart-shine.webp" alt="" loading="lazy" /><b
+                >Shine Shine</b
+              ><span class="small"
+                >Stages across Lagos: climb, push, break and cross to the
+                exit.</span
+              ></a
+            >
+          </li>
+          <li>
+            <a href="https://dznd.studio/?play"
+              ><img src="img/cart-drop.webp" alt="" loading="lazy" /><b
+                >The Drop</b
+              ><span class="small"
+                >Stack the house; what overhangs is cut away.</span
+              ></a
+            >
+          </li>
+          <li>
+            <a href="https://dznd.studio/?play"
+              ><img src="img/cart-memory.webp" alt="" loading="lazy" /><b
+                >House Memory</b
+              ><span class="small">Remember the house, in order.</span></a
+            >
+          </li>
+        </ul>
+      </section>
+
+      <section id="studio">
+        <h2 class="room huge"><span>DZND</span> <span>Studio</span></h2>
+        <div class="intro">
+          <p class="lede">
+            A brand that requires an identity. A business that requires a
+            digital presence. A product that requires design before it can exist
+            in the world.
+          </p>
+          <a class="go" href="https://dznd.studio/studio"
+            ><span>All of Studio</span></a
+          >
+        </div>
+        <div class="floor">
+          <div class="held"><div id="plane" aria-hidden="true"></div></div>
+          <ol class="sheets" id="sheets">
+            <li data-img="img/bright-crew.webp" style="--tint: #ff4f8b">
+              <div class="inline">
+                <img src="img/bright-crew.webp" alt="" loading="lazy" />
+              </div>
+              <h3 class="title">Brightside</h3>
+              <p class="small">Brand, characters and web design</p>
+              <p>
+                Girls’ night, in a can. A Lagos canned-cocktail brand given its
+                identity: a liquid chrome logo, the can, a pin-up host and her
+                crew of four, and the look of its website.
+              </p>
+              <img
+                class="extra"
+                src="img/bright-stamps.webp"
+                alt="The crew, each on a worn vintage Brightside stamp"
+                loading="lazy"
+              />
+              <a class="go" href="https://dznd.studio/studio/brightside"
+                ><span>Enter Brightside</span></a
+              >
+            </li>
+            <li data-img="img/shr-board.webp" style="--tint: #d4001f">
+              <div class="inline">
+                <img src="img/shr-board.webp" alt="" loading="lazy" />
+              </div>
+              <h3 class="title">Same House Records</h3>
+              <p class="small">Label identity and website</p>
+              <p>
+                Different sounds. Same house. An independent Nigerian label
+                giving original voices room to become themselves.
+              </p>
+              <img
+                class="extra"
+                src="img/shr-home.webp"
+                alt="The Same House Records website"
+                loading="lazy"
+              />
+              <a class="go" href="https://dznd.studio/studio/same-house-records"
+                ><span>Enter Same House Records</span></a
+              >
+            </li>
+            <li data-img="img/ator-hero.webp" style="--tint: #7898b8">
+              <div class="inline">
+                <img src="img/ator-hero.webp" alt="" loading="lazy" />
+              </div>
+              <h3 class="title">Ator</h3>
+              <p class="small">Two-storey modern house</p>
+              <p>
+                A two-storey modern house, pictured for Ator’s studio website:
+                the architect’s SketchUp design brought into Blender without a
+                change, lit in four moods and set in six views at 4K.
+              </p>
+              <img
+                class="extra"
+                src="img/ator-front.webp"
+                alt="The house from the front in afternoon light"
+                loading="lazy"
+              />
+              <a class="go" href="https://dznd.studio/studio/ator"
+                ><span>Enter Ator</span></a
+              >
+            </li>
+            <li data-img="img/doc-cover.webp" style="--tint: #2b4367">
+              <div class="inline">
+                <img src="img/doc-cover.webp" alt="" loading="lazy" />
+              </div>
+              <h3 class="title">DZN.doc Vol. 1</h3>
+              <p class="small">Editorial volume</p>
+              <p>
+                The record of creative excellence. Not just a catalog nor a
+                portfolio, a document of record.
+              </p>
+              <a class="go" href="https://dznd.studio/dzn-doc/dzn-doc-vol-1"
+                ><span>Read Vol. 1</span></a
+              >
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="labs">
+        <h2 class="room huge"><span>Labs</span></h2>
+        <div class="intro">
+          <p class="lede">
+            Products, platforms and experiments the house conceives, builds and
+            operates.
+          </p>
+          <a class="go" href="labs/"><span>All of Labs</span></a>
+        </div>
+        <div
+          class="stage"
+          data-stage
+          data-only="eventos,xcrotrust,brightside"
+        ></div>
+      </section>
+
+      <section id="objects">
+        <h2 class="room huge"><span>Objects</span></h2>
+        <div class="intro">
+          <p class="lede">
+            Garments, print and memorabilia, conceived, produced, and finished
+            to be kept.
+          </p>
+          <a class="go" href="https://dznd.studio/objects"
+            ><span>All of Objects</span></a
+          >
+        </div>
+        <ul class="rail" tabindex="0" aria-label="Objects, scroll sideways">
+          <li style="--h: 62svh">
+            <img
+              src="img/fortis-hoodie.webp"
+              alt="Fortis ’24 hoodie, black, the caduceus in red on the back"
+            /><b>Fortis ’24 hoodie</b>
+          </li>
+          <li style="--h: 58svh">
+            <img
+              src="img/eventos-tee.webp"
+              alt="eventOS tee in royal blue, Admit good times on the back"
+            /><b>eventOS merch</b>
+          </li>
+          <li style="--h: 48svh">
+            <img src="img/fortis-book.webp" alt="Fortis ’24 Yearbook cover" /><b
+              >Fortis ’24 Yearbook</b
+            >
+          </li>
+          <li style="--h: 66svh">
+            <img
+              src="img/eximius-hoodie.webp"
+              alt="Eximius ’25 hoodie, black, the crest on the chest"
+              loading="lazy"
+            /><b>Eximius ’25 hoodie</b>
+          </li>
+          <li style="--h: 48svh">
+            <img
+              src="img/eximius-book.webp"
+              alt="Eximius yearbook cover, Class of 2025"
+              loading="lazy"
+            /><b>Eximius print</b>
+          </li>
+          <li style="--h: 52svh">
+            <img
+              src="img/ringer.webp"
+              alt="DZND Limited Edition ringer, front and back"
+              loading="lazy"
+            /><b>DZND Limited Edition</b>
+          </li>
+          <li style="--h: 62svh">
+            <img
+              src="img/lotus-front.webp"
+              alt="Lotus ’26 hoodie, maroon"
+              loading="lazy"
+            /><b>Lotus ’26 hoodie</b>
+          </li>
+        </ul>
+      </section>
+
+      <section class="campaigns" id="campaigns">
+        <h2 class="huge">Campaigns</h2>
+        <div class="words">
+          <p class="title">Thirty schools. One campaign. No exceptions.</p>
+          <div>
+            <p class="lede">
+              The Memorabilia Campaign, designed for graduating classes,
+              delivering a cohesive, curated experience that celebrates
+              milestones and memories.
+            </p>
+            <a class="go" href="https://dznd.studio/campaigns/schools-launch"
+              ><span>Memorabilia Campaign</span></a
+            >
+          </div>
+        </div>
+        <ul class="sets">
+          <li>
+            <img
+              src="img/fortis-worn.webp"
+              alt="The Fortis ’24 hoodie, worn"
+              loading="lazy"
+              style="object-position: 50% 10%"
+            /><b>Fortis ’24</b>
+          </li>
+          <li>
+            <img
+              src="img/eximius-set.webp"
+              alt="The Eximius ’25 set in their hoodies"
+              loading="lazy"
+              style="object-position: 50% 78%"
+            /><b>Eximius ’25</b>
+          </li>
+          <li>
+            <img
+              src="img/lotus-back.webp"
+              alt="The Lotus ’26 seal on the back of a maroon hoodie"
+              loading="lazy"
+              style="object-position: 50% 10%"
+            /><b>Lotus ’26</b>
+          </li>
+        </ul>
+      </section>
+
+      <section class="start" id="start">
+        <h2 class="huge">Bring the problem, not a finished brief.</h2>
+        <div>
+          <a class="solid" href="https://dznd.studio/start">Start a project</a>
+          <a class="mail" href="mailto:hello@dznd.studio">hello@dznd.studio</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="small">
+      <p>Conceived, crafted, completed. © 2026 DZND</p>
+      <nav aria-label="Footer">
+        <a href="https://dznd.studio/services">Services</a>
+        <a href="https://dznd.studio/about">About</a>
+        <a href="https://dznd.studio/privacy">Privacy</a>
+      </nav>
+    </footer>
+  </body>
+</html>

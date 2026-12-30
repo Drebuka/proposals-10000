@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-base="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>DZND: three ways to show Labs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="labs.css" />
+    <script src="../site.js" defer></script>
+    <script src="labs.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar">
+      <a href="../" aria-label="DZND, home"
+        ><img class="logo" src="../wordmark.svg" alt=""
+      /></a>
+      <nav aria-label="Main" id="nav">
+        <a href="../#play">Play</a>
+        <a href="../#studio">Studio</a>
+        <a href="./" aria-current="page">Labs</a>
+        <a href="../#objects">Objects</a>
+        <a href="../#campaigns">Campaigns</a>
+        <a href="https://dznd.studio/services">Services</a>
+        <a href="https://dznd.studio/about">About</a>
+      </nav>
+      <a class="solid" href="https://dznd.studio/start">Start a project</a>
+      <button
+        class="menu"
+        type="button"
+        aria-expanded="false"
+        aria-controls="nav"
+      >
+        Menu
+      </button>
+    </header>
+
+    <div class="choose" role="group" aria-label="Pick a way to show Labs">
+      <p>Three ways to show the same work</p>
+      <button type="button" data-way="try">Try it</button>
+      <button type="button" data-way="shelf">One long shelf</button>
+      <button type="button" data-way="list">The list</button>
+    </div>
+
+    <main id="main">
+      <div class="head">
+        <h1 class="huge">Labs</h1>
+        <p class="lede">
+          Products, platforms and experiments the house conceives, builds and
+          operates.
+        </p>
+      </div>
+      <div class="way" id="try">
+        <div class="stage" data-stage data-only="eventos"></div>
+        <div class="stage" data-stage data-only="xcrotrust"></div>
+        <div class="stage" data-stage data-only="brightside"></div>
+      </div>
+      <div class="way" id="shelf" hidden>
+        <ul
+          class="rail"
+          tabindex="0"
+          aria-label="All the work, scroll sideways"
+        ></ul>
+      </div>
+      <div class="way" id="list" hidden>
+        <div class="rows">
+          <ol></ol>
+          <div><div class="pane" aria-hidden="true"></div></div>
+        </div>
+      </div>
+      <section class="start">
+        <h2 class="huge">Bring the problem, not a finished brief.</h2>
+        <div>
+          <a class="solid" href="https://dznd.studio/start">Start a project</a>
+          <a class="mail" href="mailto:hello@dznd.studio">hello@dznd.studio</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
