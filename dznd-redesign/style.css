@@ -263,6 +263,7 @@ button {
 /* ── play ── */
 .play {
   position: relative;
+  scroll-margin-top: 5.5rem;
   margin-top: clamp(8rem, 13vw, 12rem);
   background: var(--night);
   color: #fff;
@@ -344,7 +345,7 @@ button {
   justify-content: space-between;
   align-items: baseline;
   gap: 1rem;
-  padding: clamp(5rem, 10vw, 9rem) var(--gutter) 0;
+  padding: clamp(4rem, 6.5vw, 6.5rem) var(--gutter) 0;
 }
 .intro {
   display: flex;
