@@ -58,16 +58,6 @@
   border-radius: 0.75rem;
   box-shadow: 0 1.25rem 3rem rgb(0 0 0 / 0.35);
 }
-.live .show {
-  aspect-ratio: 16 / 10;
-}
-.live iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
 
 /* two: everything on one long shelf */
 #shelf .rail {

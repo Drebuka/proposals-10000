@@ -96,23 +96,14 @@ const work = [
 ];
 const src = (n) => `../img/${n}.webp`;
 
-/* one: Elmina turns for real, and the rest fill the screen */
+/* one: every product fills the screen, Elmina opens its live model */
 const tryIt = document.querySelector("#try");
 const elmina = document.createElement("div");
-elmina.className = "stage live";
+elmina.className = "stage";
 elmina.style.cssText = "--stage:#fff;--on:#121212";
 elmina.innerHTML = `<div class="act"><div><h3 class="name">Elmina</h3><p class="lede">3D viewer and AR placement on the web</p>
-  <div class="do"><button type="button">Turn the castle</button></div>
-  <a class="go" href="${live}/labs/elmina-ar"><span>Open Elmina</span></a></div>
+  <a class="go" href="https://drebuka.github.io/show/"><span>Turn the castle</span></a></div>
   <div class="show wide"><img src="${src("elmina-home")}" alt="The model of Elmina Castle" loading="lazy" style="width:100%"></div></div>`;
-elmina.querySelector("button").addEventListener("click", (e) => {
-  const frame = document.createElement("iframe");
-  frame.src = "https://drebuka.github.io/show/";
-  frame.title = "Elmina, the live 3D model";
-  elmina.querySelector(".show").append(frame);
-  e.target.remove();
-  frame.focus();
-});
 tryIt.append(elmina);
 work
   .filter((w) => w.stage)
