@@ -966,6 +966,9 @@ button:hover > .arw {
 .win img.on {
   opacity: 1;
 }
+[data-s="digital"] .win img {
+  object-position: 0 0;
+}
 .win img.on:not(:first-child),
 .win.moving img.on {
   animation: settle 0.7s var(--house);
@@ -2128,6 +2131,7 @@ dialog::backdrop {
   .end {
     justify-items: start;
     text-align: left;
+    padding-top: 3.5rem;
     padding-bottom: 6rem;
   }
   .end .lead-road {
@@ -2226,8 +2230,9 @@ dialog::backdrop {
   .a .obj {
     left: auto;
     right: -4%;
-    bottom: 22%;
-    width: 64%;
+    bottom: 36%;
+    width: 58%;
+    mask-image: linear-gradient(90deg, transparent, #000 14%);
   }
   .a .bg {
     left: -30%;
@@ -2246,10 +2251,10 @@ dialog::backdrop {
     text-align: left;
   }
   .a .ttl {
-    bottom: 18%;
+    bottom: 5%;
   }
   .b .ttl {
-    bottom: 17%;
+    bottom: 11%;
   }
   .c .ttl {
     bottom: 14%;
@@ -2308,6 +2313,13 @@ dialog::backdrop {
   }
   .front {
     padding-top: 14rem;
+  }
+  .veil::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 16rem;
+    background: linear-gradient(rgb(12 9 7 / 0.72) 60%, transparent);
   }
   .opening h1 {
     font-size: 15.4vw;
