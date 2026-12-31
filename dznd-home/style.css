@@ -1076,6 +1076,10 @@ button:hover > .arw {
 .win img.on {
   opacity: 1;
 }
+.win img.cutout {
+  object-fit: contain;
+  padding: 8%;
+}
 [data-s="digital"] .win img {
   object-position: 0 0;
 }
