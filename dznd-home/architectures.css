@@ -4,7 +4,7 @@
   --a-quiet: #5c5a57;
   --a-rule: rgb(18 18 18 / 0.14);
   --a-bad: #e8112d;
-  max-width: 92rem;
+  max-width: 110rem;
   margin-inline: auto;
 }
 .arch-sr {
@@ -31,6 +31,10 @@
   gap: 1px;
   background: #cfd3da;
   border: 1px solid #cfd3da;
+}
+.arch-cell:only-child {
+  grid-column: 1 / -1;
+  aspect-ratio: auto;
 }
 .arch-cell {
   container-type: inline-size;
