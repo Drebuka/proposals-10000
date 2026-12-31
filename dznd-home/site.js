@@ -9,6 +9,18 @@ const onView = (el, fn, options) => {
   io.observe(el);
 };
 
+/* ── a link to a section: the page stays on it while the type and pictures above settle, until you move ── */
+const goal = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+if (goal && !goal.matches("dialog")) {
+  const settle = new ResizeObserver(() => goal.scrollIntoView({ behavior: "instant" }));
+  const done = () => settle.disconnect();
+  settle.observe(document.body);
+  ["wheel", "touchstart", "pointerdown", "keydown"].forEach((e) =>
+    addEventListener(e, done, { once: true, passive: true }),
+  );
+  addEventListener("load", () => setTimeout(done, 2500));
+}
+
 /* ── normal / invert ── */
 $$("[data-mode]").forEach((b) =>
   b.addEventListener("click", () => {
