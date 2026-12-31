@@ -105,6 +105,7 @@
   const picture = (name) =>
     new Promise((done, fail) => {
       const i = new Image();
+      i.crossOrigin = "anonymous"; // a page served in a sandbox can only draw pictures it asked for this way
       i.onload = () => done(i);
       i.onerror = fail;
       i.src = `img/yb-${name}.webp`;

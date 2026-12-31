@@ -1117,7 +1117,7 @@ button:hover > .arw {
   height: 100%;
   pointer-events: none;
 }
-.tome img {
+.kit .tome img {
   padding: 13%;
   object-fit: contain;
 }
@@ -2498,7 +2498,7 @@ dialog::backdrop {
 .walk {
   position: relative;
   width: calc(var(--u) * 1440);
-  margin-inline: auto;
+  margin-inline: calc(50% - var(--u) * 720);
   padding-top: calc(var(--u) * 2225);
 }
 .walk li:not([data-side="m"]) {
@@ -2524,6 +2524,7 @@ dialog::backdrop {
 }
 .walk [data-side="m"] h3 {
   font-size: calc(var(--u) * 330);
+  translate: -0.04em; /* the D stands in from its own edge */
 }
 .walk p {
   max-width: 25em;
@@ -2542,8 +2543,8 @@ dialog::backdrop {
 }
 /* the words come out from the side the road is on */
 .walk h3 {
-  padding-bottom: 0.14em;
-  margin-bottom: -0.14em;
+  padding-bottom: 0.28em;
+  margin-bottom: -0.28em;
   transition: clip-path 0.9s var(--mech);
   clip-path: inset(-10% -4% 0);
 }
@@ -2801,6 +2802,7 @@ dialog::backdrop {
     display: grid;
     gap: 6rem;
     width: auto;
+    margin-inline: 0;
     padding: 6.5rem 0 0;
   }
   .walk li:not([data-side="m"]) {
