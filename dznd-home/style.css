@@ -51,6 +51,7 @@ canvas {
   max-width: 100%;
 }
 img {
+  width: auto;
   height: auto;
 }
 h1,
@@ -1415,7 +1416,6 @@ dialog::backdrop {
     Consolas,
     monospace;
   text-align: left;
-  overflow-wrap: anywhere;
 }
 .paste code::after {
   content: "";
