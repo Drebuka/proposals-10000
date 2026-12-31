@@ -151,7 +151,7 @@
   border-left: 1px solid rgb(13 21 18 / 0.35);
 }
 .sys-parts li:last-child {
-  width: 13rem;
+  width: min(13rem, 17vw);
 }
 .sys-parts b {
   display: block;
@@ -294,6 +294,12 @@
     font-size: 0.9375rem;
   }
 }
+@media (min-width: 701px) and (max-width: 1000px) {
+  .sys-parts li,
+  .sys-parts li:last-child {
+    width: max-content;
+  }
+}
 @media (max-width: 700px) {
   .sys-top,
   .sys-clock {
@@ -345,6 +351,9 @@
   }
   .sys-parts li {
     --drop: 1.25rem;
+  }
+  .sys-parts li:last-child {
+    width: 13rem;
   }
   .sys-parts span {
     display: block;
