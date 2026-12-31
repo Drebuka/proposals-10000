@@ -1357,7 +1357,10 @@
         el.classList.toggle("is-now", p[0] === now);
         if (this.narrow) {
           el.hidden = p[0] !== now;
-          if (!el.hidden) place(el, P(p[3] - 1.5, Y[serve] - 3.6, 0));
+          if (!el.hidden) {
+            const [u, v] = P(p[3] - 1.5, Y[serve] - 3.6, 0);
+            place(el, [Math.min(u, (this.w - el.offsetWidth - cam.x) / cam.k), v]);
+          }
           return;
         }
         el.hidden = false;
