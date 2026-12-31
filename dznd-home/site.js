@@ -247,6 +247,43 @@ $$(".door").forEach((door) => {
   onView(door, (here) => here && door.classList.add("lit"), { rootMargin: "0px 0px -45% 0px" });
 });
 
+/* ── campaigns: a new class, a whole new set. It moves on by itself until you choose one ── */
+const kit = $("#kit");
+if (kit) {
+  const sets = $$(".sets button", kit);
+  let timer;
+  const wear = (id) => {
+    if ($(".sets [aria-pressed='true']", kit).dataset.class === id) return;
+    kit.classList.add("moving");
+    $$("figure", kit).forEach((f) => {
+      f.classList.toggle("was", f.classList.contains("on"));
+      f.classList.toggle("on", f.dataset.class === id);
+    });
+    sets.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.class === id)));
+  };
+  const turn = () => {
+    const at = sets.findIndex((b) => b.getAttribute("aria-pressed") === "true");
+    wear(sets[(at + 1) % sets.length].dataset.class);
+  };
+  let chosen = still;
+  onView(
+    $(".kit-pics", kit),
+    (seen) => {
+      clearInterval(timer);
+      if (seen) $$("img", kit).forEach((i) => (i.loading = "eager"));
+      if (seen && !chosen) timer = setInterval(turn, 3800);
+    },
+    { threshold: 0.35 },
+  );
+  sets.forEach((b) =>
+    b.addEventListener("click", () => {
+      chosen = true;
+      clearInterval(timer);
+      wear(b.dataset.class);
+    }),
+  );
+}
+
 /* ── services: a card plays through its works, a tap opens them ── */
 $$(".svc").forEach((card) => {
   const win = $(".win", card);
