@@ -1356,7 +1356,7 @@
         const p = PARTS[i];
         el.classList.toggle("is-now", p[0] === now);
         if (this.narrow) {
-          el.hidden = p[0] !== now;
+          el.hidden = p[0] !== now || serve !== home; // only the front board has room under it
           el.style.removeProperty("--drop");
           if (!el.hidden) {
             const [u, v] = P(p[3] - 1.5, Y[serve] - 3.6, 0);
