@@ -162,6 +162,7 @@ html:has(.living-page:is([data-phase="looking"], [data-phase="playing"])) {
 }
 .living-words p {
   max-width: 19rem;
+  margin-inline: auto;
   font-size: 1.0625rem;
   line-height: 1.36;
   letter-spacing: -0.012em;
