@@ -526,15 +526,9 @@ button:hover > .arw {
 .lead-road path {
   stroke-dasharray: none;
 }
-.lead .lead-road {
-  position: relative;
-  z-index: 1;
-  margin-bottom: -2px;
-}
-.end .lead-road {
-  position: relative;
-  z-index: 1;
-  margin-top: -2px;
+.road,
+.lead-road {
+  overflow: visible;
 }
 .scene {
   --u: calc(min(100cqw, 110rem) / 1440);
