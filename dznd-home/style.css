@@ -526,6 +526,16 @@ button:hover > .arw {
 .lead-road path {
   stroke-dasharray: none;
 }
+.lead .lead-road {
+  position: relative;
+  z-index: 1;
+  margin-bottom: -2px;
+}
+.end .lead-road {
+  position: relative;
+  z-index: 1;
+  margin-top: -2px;
+}
 .scene {
   --u: calc(min(100cqw, 110rem) / 1440);
   overflow: hidden;
@@ -1357,11 +1367,11 @@ dialog::backdrop {
   align-content: start;
   max-width: 44rem;
   height: 21rem;
-  overflow-y: auto;
+  /* never a scroll area of its own: the page must keep moving under the pointer */
+  overflow: hidden;
   margin: 2.25rem auto 0;
   padding: 1.25rem;
   background: #f1f3f7;
-  overscroll-behavior: contain;
 }
 .talk > div {
   max-width: 82%;
