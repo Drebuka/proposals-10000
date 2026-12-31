@@ -1360,6 +1360,8 @@ dialog::backdrop {
 .door span {
   position: absolute;
   inset: 17% 0 auto;
+  font-size: clamp(2.5rem, 8vw, 9rem);
+  text-align: center;
 }
 .door:focus-visible {
   outline: 3px solid var(--ink);
