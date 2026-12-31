@@ -1332,6 +1332,248 @@ dialog::backdrop {
   object-fit: cover;
 }
 
+/* free tools: each one seen at work, then its name and the way in */
+.tools {
+  padding: 8rem var(--gutter);
+}
+.tools > .t-room {
+  text-align: center;
+}
+.bench {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem clamp(1.5rem, 3vw, 3rem);
+  margin-top: 5rem;
+}
+.bench article {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  justify-items: center;
+  text-align: center;
+}
+.bench .t-lede {
+  max-width: 32rem;
+  margin: 1rem 0 2rem;
+  color: var(--quiet);
+}
+.demo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 2.5rem;
+  overflow: hidden;
+  background: #f1f3f7;
+}
+.looking figure {
+  grid-area: 1 / 1;
+  position: relative;
+  width: 86%;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.looking figure + figure {
+  width: 48%;
+}
+.looking .on {
+  opacity: 1;
+}
+/* the box DZND Check draws on what it is looking at */
+.eye {
+  --signal: #6178f7;
+  position: absolute;
+  border: 2px solid var(--signal);
+  box-shadow: 0 0 0 100vmax rgb(11 12 15 / 0.5);
+  transition:
+    left 0.75s var(--mech),
+    top 0.75s var(--mech),
+    width 0.75s var(--mech),
+    height 0.75s var(--mech);
+}
+.eye b {
+  position: absolute;
+  left: -2px;
+  bottom: 100%;
+  padding: 0.3rem 0.55rem;
+  background: var(--signal);
+  color: #0b0c0f;
+  white-space: nowrap;
+}
+.paste {
+  grid-template-columns: 1.15fr 1fr;
+  background: #ffd21f;
+  color: #111;
+}
+.paste code {
+  justify-self: stretch;
+  padding-left: 11%;
+  font:
+    500 clamp(1rem, 1.7vw, 1.625rem) / 1.35 ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.paste code::after {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 0.1em;
+  vertical-align: -0.18em;
+  background: currentColor;
+}
+.site {
+  align-self: end;
+  width: 66%;
+  height: 90%;
+  overflow: hidden;
+  border: solid #111;
+  border-width: 8px 8px 0;
+  border-radius: 28px 28px 0 0;
+  background: #fff;
+}
+.site p {
+  padding: 0.6rem 0.5rem;
+  line-height: 1;
+}
+.site div {
+  position: relative;
+  height: 100%;
+}
+.site img {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  opacity: 0;
+}
+.site .on {
+  opacity: 1;
+}
+
+/* DZND Check's own first screen, in the Labs room it was made for */
+[data-page="check"] .bar {
+  background: #0b0c0f;
+  color: #e6e8eb;
+  border-color: rgb(255 255 255 / 0.13);
+}
+.ck-page {
+  --bg: #0b0c0f;
+  --fg: #e6e8eb;
+  --quiet: #a1a5ac;
+  --rule: rgb(255 255 255 / 0.13);
+  padding: calc(var(--nav-h) + 5rem) var(--gutter) 6rem;
+  background: var(--bg);
+  color: var(--fg);
+}
+.ck-page :is(.t-meta, h1 + .t-lede) {
+  color: var(--quiet);
+}
+.ck-page .t-meta a:hover {
+  color: var(--fg);
+}
+.ck-page h1 {
+  max-width: 14ch;
+  margin: 1.5rem 0;
+}
+.ck-page h1 + .t-lede {
+  max-width: 36rem;
+}
+.ck-cols {
+  display: grid;
+  grid-template-columns: 7fr 4fr;
+  gap: 4rem 8.5%;
+  margin-top: 3rem;
+}
+#check {
+  max-width: 42rem;
+}
+#check fieldset {
+  display: flex;
+  gap: 2rem;
+  margin: 0 0 2.5rem;
+  padding: 0;
+  border: 0;
+}
+#check fieldset label {
+  position: relative;
+  cursor: pointer;
+}
+#check fieldset input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+#check fieldset span {
+  display: block;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid transparent;
+  color: var(--quiet);
+}
+#check fieldset :checked + span {
+  border-color: currentColor;
+  color: var(--fg);
+}
+#check fieldset :focus-visible + span {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+#check .field {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  margin: 0.75rem 0;
+  border-bottom: 1px solid rgb(255 255 255 / 0.2);
+}
+#check .field:focus-within {
+  border-color: var(--fg);
+}
+#check-url,
+.pick {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  padding: 0.75rem 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  letter-spacing: -0.025em;
+}
+.pick {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+#check-url::placeholder {
+  color: var(--quiet);
+  opacity: 0.7;
+}
+#check .btn {
+  min-height: 2.75rem;
+  margin-bottom: 0.5rem;
+}
+#check-msg {
+  min-height: 3rem;
+  margin-top: 1.5rem;
+}
+.ck-cols ul {
+  margin: 1rem 0;
+  border-top: 1px solid var(--rule);
+}
+.ck-cols li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
 /* the way in: our room, and a closed box for what comes next. The whole picture is the button */
 .door {
   position: relative;
@@ -1811,20 +2053,20 @@ dialog::backdrop {
 .ab-who {
   display: grid;
   justify-items: center;
+  gap: 4.5rem;
   text-align: center;
-  gap: 3rem;
+}
+.ab-who h2 {
+  max-width: 74rem;
 }
 .ab-who > div {
   display: grid;
-  gap: 1.75rem;
-  justify-items: center;
-}
-.ab-who .t-title {
-  max-width: 48rem;
-}
-.ab-who .t-lede {
-  max-width: 44rem;
-  color: #38363a;
+  gap: 2rem;
+  max-width: 50rem;
+  font-size: clamp(1.1875rem, 1.75vw, 1.625rem);
+  line-height: 1.36;
+  letter-spacing: -0.016em;
+  text-wrap: pretty;
 }
 .ab-people {
   display: grid;
@@ -1951,9 +2193,6 @@ dialog::backdrop {
   justify-items: center;
   gap: 2.5rem;
   text-align: center;
-}
-.ab-next .t-title {
-  max-width: 58rem;
 }
 .sign {
   font-family: Newsreader, serif;
@@ -2332,6 +2571,22 @@ dialog::backdrop {
   .living {
     padding-block: 5rem;
   }
+  .tools {
+    padding-block: 5rem;
+  }
+  .bench {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 3rem;
+  }
+  .demo {
+    margin-bottom: 1.75rem;
+  }
+  .ck-page {
+    padding-top: 3.5rem;
+  }
+  .ck-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .cards10 {
     grid-template-columns: 1fr 1fr;
     gap: 2rem 0.75rem;
@@ -2386,6 +2641,9 @@ dialog::backdrop {
   .ab-what,
   .ab-next {
     padding-block: 5rem;
+  }
+  .ab-who {
+    gap: 3rem;
   }
   .ab-people {
     grid-template-columns: 1fr;

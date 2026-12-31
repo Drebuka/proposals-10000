@@ -728,3 +728,91 @@ if (plane) {
   );
   sheets.forEach((s) => io.observe(s));
 }
+
+/* ── Free tools: DZND Check's eye goes over a website, then a design, one thing at a time ── */
+const looking = $(".looking");
+if (looking) {
+  const figures = $$("figure", looking);
+  const stops = figures.flatMap((f) => JSON.parse(f.dataset.spots).map((spot) => ({ f, spot })));
+  let at = 0;
+  let timer;
+  const look = () => {
+    const { f, spot } = stops[at % stops.length];
+    const [what, x, y, w, h] = spot;
+    const eye = $(".eye", f);
+    figures.forEach((o) => o.classList.toggle("on", o === f));
+    Object.assign(eye.style, { left: `${x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%` });
+    $("b", eye).textContent = what;
+  };
+  look();
+  onView(looking, (seen) => {
+    clearInterval(timer);
+    if (seen && !still) timer = setInterval(() => (at++, look()), 2400);
+  });
+}
+
+/* ── Free tools: PLAY's one line is typed, and the games open on the site it was pasted into ── */
+const paste = $(".paste");
+if (paste) {
+  const code = $("code", paste);
+  const { line } = code.dataset;
+  const shots = $$("img", paste);
+  const show = (i) => shots.forEach((s, k) => s.classList.toggle("on", k === i));
+  let timer;
+  let typed = 0;
+  let shot = -1;
+  const step = () => {
+    if (typed < line.length) {
+      code.textContent = line.slice(0, ++typed);
+      timer = setTimeout(step, typed < line.length ? 34 : 500);
+    } else if (++shot < shots.length) {
+      show(shot);
+      timer = setTimeout(step, 2600);
+    } else {
+      typed = 0;
+      shot = -1;
+      show(-1);
+      timer = setTimeout(step, 700);
+    }
+  };
+  if (still) {
+    code.textContent = line;
+    show(0);
+  } else
+    onView(paste, (seen) => {
+      clearTimeout(timer);
+      if (seen) step();
+    });
+}
+
+/* ── DZND Check's first screen: it isn't open yet, so it says so and sends nothing ── */
+const checkForm = $("#check");
+if (checkForm) {
+  const msg = $("#check-msg");
+  const url = $("#check-url");
+  const file = $("#check-file");
+  const mode = () => checkForm.elements.mode.value;
+  const turn = () => {
+    $$("[data-mode-is]").forEach((x) => (x.hidden = x.dataset.modeIs !== mode()));
+    msg.textContent = "";
+  };
+  $$("[name=mode]", checkForm).forEach((r) => {
+    if (location.hash === "#design") r.checked = r.value === "design";
+    r.addEventListener("change", turn);
+  });
+  turn();
+  file.addEventListener("change", () => {
+    $("#check-name").textContent = file.files[0]?.name ?? "Choose an image";
+    msg.textContent = "";
+  });
+  checkForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const site = mode() === "site";
+    const empty = site ? !url.value.trim() : !file.files.length;
+    msg.textContent = empty
+      ? site
+        ? "Enter your website’s address."
+        : "Choose an image of your design."
+      : "DZND Check isn’t open yet. Nothing was sent.";
+  });
+}
