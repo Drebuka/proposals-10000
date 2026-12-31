@@ -3069,7 +3069,7 @@ dialog::backdrop {
     padding-right: var(--gutter);
   }
   .mag {
-    --pw: min(100vw - var(--gutter) * 2, (100svh - 15rem) / 1.4153);
+    --pw: min(100vw - var(--gutter) * 2, max(78vw, (100svh - 25rem) / 1.4153));
     gap: 1rem;
     padding-top: 1.5rem;
   }

@@ -250,6 +250,7 @@
 
   /* up close, to read */
   closer.addEventListener("click", () => {
+    finish();
     const t = turned(at);
     const pages = one.matches ? [at] : [2 * t, 2 * t + 1].filter((n) => n >= 1 && n <= last);
     closeup.lastElementChild.replaceChildren(
