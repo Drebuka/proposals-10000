@@ -1048,7 +1048,7 @@ button:hover > .arw {
 }
 .kit-pics > div {
   position: relative;
-  aspect-ratio: 4 / 5;
+  height: min(41.6vw, 64svh);
   overflow: hidden;
 }
 .kit figure {
@@ -1064,7 +1064,7 @@ button:hover > .arw {
   z-index: 1;
 }
 .kit.moving figure.on {
-  animation: rise 0.9s var(--mech) both;
+  animation: unveil 0.9s var(--mech) both;
 }
 .kit-pics > div:nth-child(2) figure.on {
   animation-delay: 0.09s;
@@ -1072,7 +1072,7 @@ button:hover > .arw {
 .kit-pics > div:nth-child(3) figure.on {
   animation-delay: 0.18s;
 }
-@keyframes rise {
+@keyframes unveil {
   from {
     clip-path: inset(100% 0 0);
   }
@@ -1276,8 +1276,7 @@ button:hover > .arw {
 }
 .leaf i {
   position: absolute;
-  inset: 0 -0.6px 0 0;
-  background-color: #fff;
+  inset: 0 -2px 0 0;
   background-repeat: no-repeat;
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
@@ -3033,9 +3032,12 @@ dialog::backdrop {
   .kit-pics {
     grid-template-columns: 1fr 1fr;
   }
+  .kit-pics > div {
+    height: 62vw;
+  }
   .kit-pics > div:first-child {
     grid-column: 1 / -1;
-    aspect-ratio: 5 / 4;
+    height: 72vw;
   }
   .kit-pics > div:first-child img {
     padding: 9%;

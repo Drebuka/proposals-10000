@@ -43,7 +43,7 @@
       const [front, rear] = s.children;
       front.style.backgroundSize = rear.style.backgroundSize = `${pw}px 100%`;
       front.style.backgroundPosition = `${-i * w}px 0`;
-      rear.style.backgroundPosition = `${(i + 1) * w - pw + 0.6}px 0`;
+      rear.style.backgroundPosition = `${(i + 1) * w - pw + 2}px 0`;
     });
   };
   new ResizeObserver(cut).observe(book);
@@ -80,7 +80,7 @@
     let was = 0;
     strips.forEach((s, i) => {
       const a = root + ((edge - root) * i) / (STRIPS - 1);
-      s.style.transform = `rotateY(${was - a}deg)`;
+      s.style.transform = `rotateY(${was - a}deg) translateZ(${i ? 0.1 : 0}px)`;
       s.style.setProperty("--s", (Math.sin((a * Math.PI) / 180) * 0.3).toFixed(3));
       was = a;
     });
@@ -106,7 +106,7 @@
       load(i);
       leaf.hidden = false;
       bend(m, b > a);
-      const cast = Math.sin(m * Math.PI) * 0.22;
+      const cast = Math.sin(m * Math.PI) * 0.14;
       right.style.setProperty("--cast", m < 0.5 ? cast : 0);
       left.style.setProperty("--cast", m < 0.5 ? 0 : cast);
     } else {
@@ -143,7 +143,11 @@
     const t = turned(at);
     const open = !one.matches && t > 0 && at < last;
     const pair = [names[2 * t - 1], names[2 * t]];
-    where.textContent = open ? (pair[0] === "DZND" ? pair[1] : pair.join(", ")) : names[at - 1];
+    where.textContent = open
+      ? pair[0] === "DZND"
+        ? pair[1]
+        : `${pair[0]}, ${pair[1][0].toLowerCase()}${pair[1].slice(1)}`
+      : names[at - 1];
     back.disabled = at === 1;
     next.disabled = at === last;
     near(at);
