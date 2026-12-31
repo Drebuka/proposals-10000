@@ -71,16 +71,85 @@ if (opening) {
 }
 
 /* ── everything that moves with the scroll ── */
-const roads = $$(".scene").map((s) => ({ el: s, road: $(".road", s) }));
+const roads = $$(".scene, .walkway").map((el) => {
+  const svg = $(".road", el);
+  return {
+    el,
+    svg,
+    host: svg.parentElement,
+    box: svg.getAttribute("viewBox"),
+    drawn: svg.innerHTML,
+  };
+});
 const floats = $$(".float img");
 const walk = $(".walk");
+const narrow = matchMedia("(max-width: 54rem)");
+
+/* on a narrow screen the road is laid again through the pictures as they stand there */
+const STRIPE = 7;
+const BEND = 30;
+const topIn = (el, host) => {
+  let y = 0;
+  for (; el && el !== host; el = el.offsetParent) y += el.offsetTop;
+  return y;
+};
+const lay = (r, i) => {
+  if (!narrow.matches) {
+    if (!r.marks) return;
+    r.marks = null;
+    r.svg.innerHTML = r.drawn;
+    if (r.box) r.svg.setAttribute("viewBox", r.box);
+    return;
+  }
+  const W = r.host.clientWidth;
+  const H = r.host.clientHeight;
+  const edge = parseFloat(getComputedStyle(r.host).paddingLeft) + STRIPE * 2 + 1;
+  const lanes = { l: edge, r: W - edge };
+  const items = $$("li", r.host);
+  const across = r.el.matches(".walkway");
+  const zones = across
+    ? // between one step and the next
+      items.slice(1).map((li, k) => ({
+        top: topIn(items[k], r.host) + items[k].offsetHeight,
+        bottom: topIn(li, r.host),
+        side: li.dataset.side,
+      }))
+    : items.flatMap((li) => {
+        const pics = $(".pics", li);
+        if (!pics) return [];
+        const top = topIn(pics, r.host);
+        return [{ top, bottom: top + pics.offsetHeight, side: li.dataset.side }];
+      });
+  const first = across || i === 0;
+  const last = across || !roads[i + 1]?.el.matches(".scene");
+  const { pts, marks } = weave({
+    W,
+    H,
+    L: lanes.l,
+    R: lanes.r,
+    from: first ? W / 2 : lanes[$$("li", roads[i - 1].host).at(-1).dataset.side],
+    side: ($("header", r.host) ?? items[0]).dataset.side,
+    zones,
+    end: last ? W / 2 : undefined,
+    bend: BEND,
+  });
+  r.marks = marks;
+  r.svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const stripes = [...r.svg.querySelectorAll("path")].map((x) => x.getAttribute("stroke"));
+  r.svg.innerHTML = road(pts, stripes, STRIPE, 24);
+};
+
 const onScroll = () => {
   const h = innerHeight;
-  for (const { el, road } of roads) {
+  for (const { el, svg, marks } of roads) {
     const r = el.getBoundingClientRect();
     if (r.bottom < -200 || r.top > h + 200) continue;
-    const p = still ? 1 : Math.min(1, Math.max(0, (h * 0.92 - r.top) / (r.height * 0.98)));
-    road.style.setProperty("--p", p.toFixed(4));
+    const p = still
+      ? 1
+      : marks
+        ? drawnAt(marks, h * 0.74 - r.top)
+        : Math.min(1, Math.max(0, (h * 0.92 - r.top) / (r.height * 0.98)));
+    svg.style.setProperty("--p", p.toFixed(4));
   }
   if (!still)
     for (const f of floats) {
@@ -110,6 +179,15 @@ addEventListener(
   { passive: true },
 );
 addEventListener("resize", onScroll);
+const relay = new ResizeObserver(() => {
+  roads.forEach(lay);
+  onScroll();
+});
+roads.forEach((r) => relay.observe(r.host));
+narrow.addEventListener("change", () => {
+  roads.forEach(lay);
+  onScroll();
+});
 onScroll();
 // a stage has no height of its own on a laptop (its parts are placed on the road), so its words are watched
 $$(".scene li").forEach((li) => {
@@ -240,7 +318,7 @@ function pixelText(ctx, text, x, y, px, colour) {
 }
 const textWidth = (text, px) => (text.length * 4 - 1) * px;
 
-/* they walk along the top of PLAY */
+/* they walk across the ground of whichever game is on */
 const walkers = $("#walkers");
 if (walkers) {
   const ctx = walkers.getContext("2d");
@@ -254,30 +332,27 @@ if (walkers) {
   };
   size();
   addEventListener("resize", size);
-  const people = cast.map((id, i) => ({
-    id,
-    x: 90 + i * 150,
-    v: 22 + ((i * 7) % 5) * 5,
-    jump: 0,
-  }));
+  // one pace and one gap for everyone, so nobody catches up with the one in front
+  const people = cast.map((id) => ({ id, jump: 0 }));
+  const PACE = 30;
+  let walked = 90;
+  const span = () => Math.max(w + 128, people.length * 128);
+  const placeOf = (i) => ((walked + (i * span()) / people.length) % span()) - 64;
   const draw = (t) => {
     ctx.clearRect(0, 0, w, H);
-    const span = Math.max(w + 128, people.length * 150);
-    for (const p of people) {
-      const x = Math.round((p.x % span) - 64);
+    people.forEach((p, i) => {
+      const x = Math.round(placeOf(i));
       const lift = p.jump ? Math.round(Math.sin(p.jump * Math.PI) * 16) : 0;
-      sprite(ctx, p.id, still ? 0 : 2 + (Math.floor(t / 190 + p.v) % 2), x, H - 64 - lift, px);
-    }
+      sprite(ctx, p.id, still ? 0 : 2 + (Math.floor(t / 190 + i) % 2), x, H - 64 - lift, px);
+    });
   };
   let raf;
   let last = 0;
   const tick = (t) => {
     const dt = Math.min(0.05, (t - last) / 1000);
     last = t;
-    for (const p of people) {
-      p.x += p.v * dt;
-      if (p.jump) p.jump = p.jump + dt * 2.6 >= 1 ? 0 : p.jump + dt * 2.6;
-    }
+    walked += PACE * dt;
+    for (const p of people) if (p.jump) p.jump = p.jump + dt * 2.6 >= 1 ? 0 : p.jump + dt * 2.6;
     draw(t);
     raf = requestAnimationFrame(tick);
   };
@@ -289,11 +364,10 @@ if (walkers) {
     });
     walkers.addEventListener("pointermove", (e) => {
       const at = e.clientX - walkers.getBoundingClientRect().left;
-      const span = Math.max(w + 128, people.length * 150);
-      for (const p of people) {
-        const x = (p.x % span) - 64;
+      people.forEach((p, i) => {
+        const x = placeOf(i);
         if (at > x && at < x + 64 && !p.jump) p.jump = 0.01;
-      }
+      });
     });
   }
 }
@@ -471,7 +545,8 @@ const shelf = $$(".shelf button");
 shelf.forEach((b) =>
   b.addEventListener("click", () => {
     shelf.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    $$(".tell [data-g], .screen [data-g]").forEach((x) => (x.hidden = x.dataset.g !== b.dataset.g));
+    $("#play").dataset.g = b.dataset.g;
+    $$(".tell [data-g], .cab [data-g]").forEach((x) => (x.hidden = x.dataset.g !== b.dataset.g));
   }),
 );
 

@@ -16,6 +16,8 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap"
     />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="architectures.css" />
+    <script src="architectures.js" defer></script>
   </head>
   <body data-page="home">
     <header class="bar over">
@@ -37,7 +39,7 @@
           </svg>
         </a>
         <ul>
-          <li><a class="t-label" href="https://dznd.studio/studio">Studio</a></li>
+          <li><a class="t-label" href="studio.html">Studio</a></li>
           <li><a class="t-label" href="index.html#services">Services</a></li>
           <li><a class="t-label" href="labs.html">Labs</a></li>
           <li><a class="t-label" href="https://dznd.studio/objects">Objects</a></li>
@@ -152,7 +154,7 @@
           ></a>
           <h1>Your most ambitious ideas.</h1>
           <div class="ways">
-            <button type="button" data-start="">
+            <button type="button" class="loud" data-start="">
               Start a project
               <svg
                 class="arw"
@@ -184,47 +186,68 @@
       <section class="about" id="about">
         <div class="float" aria-hidden="true">
           <img
+            src="img/krl-laptop.webp"
+            alt=""
+            loading="lazy"
+            decoding="async"
+            style="--x: 50; --y: 4; --w: 28; --r: 0deg"
+            data-k="0.03"
+          /><img
             src="img/kiro-fly.webp"
             alt=""
             loading="lazy"
             decoding="async"
-            style="--x: 4; --y: 12; --w: 15"
+            style="--x: 12; --y: 7; --w: 14; --r: 0deg"
             data-k="-0.12"
+          /><img
+            src="img/nf-phone.webp"
+            alt=""
+            loading="lazy"
+            decoding="async"
+            style="--x: 10; --y: 33; --w: 8; --r: -8deg"
+            data-k="0.06"
           /><img
             src="img/k-noir.webp"
             alt=""
             loading="lazy"
             decoding="async"
-            style="--x: 82; --y: 8; --w: 13"
+            style="--x: 89; --y: 5; --w: 12.5; --r: 0deg"
             data-k="0.1"
           /><img
-            src="img/hoodie.webp"
+            src="img/xt-phone.webp"
             alt=""
             loading="lazy"
             decoding="async"
-            style="--x: 86; --y: 56; --w: 12"
-            data-k="-0.08"
+            style="--x: 91.5; --y: 33; --w: 8; --r: 7deg"
+            data-k="-0.05"
           /><img
             src="img/castle.webp"
             alt=""
             loading="lazy"
             decoding="async"
-            style="--x: 1; --y: 66; --w: 20"
+            style="--x: 12; --y: 76; --w: 20; --r: 0deg"
             data-k="0.12"
+          /><img
+            src="img/doc-thin.webp"
+            alt=""
+            loading="lazy"
+            decoding="async"
+            style="--x: 34; --y: 71; --w: 8.5; --r: -6deg"
+            data-k="0.04"
+          /><img
+            src="img/hoodie.webp"
+            alt=""
+            loading="lazy"
+            decoding="async"
+            style="--x: 89; --y: 72; --w: 11.5; --r: 0deg"
+            data-k="-0.08"
           /><img
             src="img/k-cup.webp"
             alt=""
             loading="lazy"
             decoding="async"
-            style="--x: 68; --y: 72; --w: 6"
-            data-k="-0.12"
-          /><img
-            src="img/book-doc.webp"
-            alt=""
-            loading="lazy"
-            decoding="async"
-            style="--x: 27; --y: 72; --w: 8"
-            data-k="0.08"
+            style="--x: 67; --y: 75; --w: 5.8; --r: 0deg"
+            data-k="-0.08"
           />
         </div>
         <div class="say">
@@ -262,11 +285,7 @@
             <path d="M19 -4L19 174" stroke="#2b4367" stroke-width="14.6" pathLength="1" />
           </svg>
         </div>
-        <article
-          class="scene white"
-          id="nutriflux"
-          style="--h: 1130; --s1: #0c3b1c; --s2: #2e8b3d; --s3: #7cc242; --s4: #b8d92f"
-        >
+        <article class="scene white" id="nutriflux" style="--h: 1130">
           <div class="inner">
             <svg class="road" aria-hidden="true" viewBox="0 0 1440 1130" fill="none">
               <path
@@ -294,18 +313,18 @@
                 pathLength="1"
               />
             </svg>
-            <header>
+            <header data-side="l">
               <h3>NutriFlux</h3>
               <p>An AI nutrition companion for Nigerian users</p>
             </header>
             <ol>
-              <li>
+              <li data-side="l">
                 <div class="cap" style="--x: 130; --y: 356; --w: 320">
                   <h4>Consultation</h4>
-                  <p>The product and its direction, worked out before anything was drawn.</p>
+                  <p>We found it needed a mascot.</p>
                 </div>
               </li>
-              <li>
+              <li data-side="r">
                 <div class="pics">
                   <img
                     src="img/nf-board.webp"
@@ -313,15 +332,15 @@
                     loading="lazy"
                     decoding="async"
                     class="pic"
-                    style="--x: 130; --y: 592; --w: 270"
+                    style="--x: 130; --y: 592; --w: 270; aspect-ratio: 900/1272"
                   />
                 </div>
                 <div class="cap" style="--x: 130; --y: 988; --w: 300">
                   <h4>Branding</h4>
-                  <p>One look for the product, the packs and the people.</p>
+                  <p>So we gave it one look.</p>
                 </div>
               </li>
-              <li>
+              <li data-side="l">
                 <div class="pics">
                   <img
                     src="img/kiro-plate.webp"
@@ -329,15 +348,15 @@
                     loading="lazy"
                     decoding="async"
                     class="pic cut"
-                    style="--x: 545; --y: 494; --w: 306"
+                    style="--x: 545; --y: 494; --w: 306; aspect-ratio: 800/892"
                   />
                 </div>
                 <div class="cap" style="--x: 560; --y: 908; --w: 290">
                   <h4>A mascot called Kiro</h4>
-                  <p>The face of the app, with a pose for every moment.</p>
+                  <p>Then a face.</p>
                 </div>
               </li>
-              <li>
+              <li data-side="r">
                 <div class="pics">
                   <img
                     src="img/nf-site.webp"
@@ -345,15 +364,15 @@
                     loading="lazy"
                     decoding="async"
                     class="pic"
-                    style="--x: 850; --y: 322; --w: 480"
+                    style="--x: 850; --y: 322; --w: 480; aspect-ratio: 1400/875"
                   />
                 </div>
                 <div class="cap" style="--x: 935; --y: 634; --w: 380">
                   <h4>Website</h4>
-                  <p>nutriflux.org, designed and built.</p>
+                  <p>Then a home, nutriflux.org.</p>
                 </div>
               </li>
-              <li>
+              <li data-side="l">
                 <div class="pics">
                   <img
                     src="img/nf-app.webp"
@@ -361,22 +380,18 @@
                     loading="lazy"
                     decoding="async"
                     class="pic"
-                    style="--x: 935; --y: 744; --w: 395"
+                    style="--x: 935; --y: 744; --w: 395; aspect-ratio: 1400/718"
                   />
                 </div>
                 <div class="cap" style="--x: 935; --y: 974; --w: 380">
                   <h4>The app</h4>
-                  <p>iOS and Android with its API, then app submission, content and comms.</p>
+                  <p>Then the app itself, designed, built and submitted.</p>
                 </div>
               </li>
             </ol>
           </div>
         </article>
-        <article
-          class="scene black"
-          id="kilogbede"
-          style="--h: 1170; --s1: #6d7278; --s2: #ffffff; --s3: #aeb3b8; --s4: #3d4247"
-        >
+        <article class="scene black" id="kilogbede" style="--h: 1170">
           <div class="inner">
             <svg class="road" aria-hidden="true" viewBox="0 0 1440 1170" fill="none">
               <path
@@ -404,12 +419,12 @@
                 pathLength="1"
               />
             </svg>
-            <header>
+            <header data-side="r">
               <h3>Kilogbede Records</h3>
               <p>The home of MAVO and the KRL roster</p>
             </header>
             <ol>
-              <li>
+              <li data-side="l">
                 <div class="pics">
                   <img
                     src="img/krl-site.webp"
@@ -417,15 +432,15 @@
                     loading="lazy"
                     decoding="async"
                     class="pic"
-                    style="--x: 130; --y: 336; --w: 480"
+                    style="--x: 130; --y: 336; --w: 480; aspect-ratio: 1440/851"
                   />
                 </div>
                 <div class="cap" style="--x: 130; --y: 640; --w: 460">
                   <h4>Label website</h4>
-                  <p>kilogbederecordsltd.com, designed and built.</p>
+                  <p>We built the label a home.</p>
                 </div>
               </li>
-              <li>
+              <li data-side="r">
                 <div class="pics">
                   <img
                     src="img/krl-releases.webp"
@@ -433,15 +448,15 @@
                     loading="lazy"
                     decoding="async"
                     class="pic"
-                    style="--x: 190; --y: 768; --w: 400"
+                    style="--x: 190; --y: 768; --w: 400; aspect-ratio: 1100/764"
                   />
                 </div>
                 <div class="cap" style="--x: 190; --y: 1056; --w: 400">
                   <h4>Artists and releases</h4>
-                  <p>A page for every artist, every record in one place.</p>
+                  <p>Every artist got a page.</p>
                 </div>
               </li>
-              <li>
+              <li data-side="l">
                 <div class="pics">
                   <img
                     src="img/mofe-site.webp"
@@ -449,15 +464,15 @@
                     loading="lazy"
                     decoding="async"
                     class="pic"
-                    style="--x: 692; --y: 342; --w: 420"
+                    style="--x: 692; --y: 342; --w: 420; aspect-ratio: 1300/924"
                   />
                 </div>
                 <div class="cap" style="--x: 692; --y: 674; --w: 290">
                   <h4>MOFE.live</h4>
-                  <p>MAVO’s single, given a site of its own.</p>
+                  <p>Then MAVO’s single got its own site.</p>
                 </div>
               </li>
-              <li>
+              <li data-side="r">
                 <div class="pics">
                   <img
                     src="img/mofe-shop.webp"
@@ -465,15 +480,15 @@
                     loading="lazy"
                     decoding="async"
                     class="pic"
-                    style="--x: 672; --y: 800; --w: 310"
+                    style="--x: 672; --y: 800; --w: 310; aspect-ratio: 1100/764"
                   />
                 </div>
                 <div class="cap" style="--x: 672; --y: 1026; --w: 300">
                   <h4>The shop</h4>
-                  <p>The merch, sold where the song lives.</p>
+                  <p>With the merch right there.</p>
                 </div>
               </li>
-              <li>
+              <li data-side="l">
                 <div class="pics">
                   <img
                     src="img/krl-tickets.webp"
@@ -481,22 +496,18 @@
                     loading="lazy"
                     decoding="async"
                     class="pic"
-                    style="--x: 1070; --y: 690; --w: 280"
+                    style="--x: 1070; --y: 690; --w: 280; aspect-ratio: 1200/787"
                   />
                 </div>
                 <div class="cap" style="--x: 1070; --y: 896; --w: 260">
                   <h4>Tickets</h4>
-                  <p>Orbit, ticketed on eventOS, our own event platform.</p>
+                  <p>And his show, ticketed on our own eventOS.</p>
                 </div>
               </li>
             </ol>
           </div>
         </article>
-        <article
-          class="scene white"
-          id="kubicle"
-          style="--h: 1240; --s1: #111111; --s2: #f5b400; --s3: #111111; --s4: #f5b400"
-        >
+        <article class="scene white" id="kubicle" style="--h: 1240">
           <div class="inner">
             <svg class="road" aria-hidden="true" viewBox="0 0 1440 1240" fill="none">
               <path
@@ -524,12 +535,12 @@
                 pathLength="1"
               />
             </svg>
-            <header>
+            <header data-side="r">
               <h3>Kilo’s Kubicle</h3>
               <p>Café, bar and boutique</p>
             </header>
             <ol>
-              <li>
+              <li data-side="l">
                 <div class="pics">
                   <img
                     src="img/kk-first.webp"
@@ -537,15 +548,15 @@
                     loading="lazy"
                     decoding="async"
                     class="pic"
-                    style="--x: 130; --y: 336; --w: 380"
+                    style="--x: 130; --y: 336; --w: 380; aspect-ratio: 1286/754"
                   />
                 </div>
                 <div class="cap" style="--x: 130; --y: 566; --w: 380">
                   <h4>The first website</h4>
-                  <p>A store of its own, on its own domain.</p>
+                  <p>First, we built it a store.</p>
                 </div>
               </li>
-              <li>
+              <li data-side="r">
                 <div class="pics">
                   <img
                     src="img/kk-new.webp"
@@ -553,22 +564,22 @@
                     loading="lazy"
                     decoding="async"
                     class="pic"
-                    style="--x: 630; --y: 332; --w: 530"
+                    style="--x: 630; --y: 332; --w: 530; aspect-ratio: 1600/1050"
                   /><img
                     src="img/kk-phone.webp"
                     alt="The new Kubicle website on a phone"
                     loading="lazy"
                     decoding="async"
                     class="pic phone"
-                    style="--x: 1130; --y: 400; --w: 150"
+                    style="--x: 1130; --y: 400; --w: 150; aspect-ratio: 500/1207"
                   />
                 </div>
                 <div class="cap" style="--x: 630; --y: 690; --w: 440">
                   <h4>The redesign</h4>
-                  <p>The same store, grown into a café, a bar and a boutique.</p>
+                  <p>Then it grew into a café, a bar and a boutique.</p>
                 </div>
               </li>
-              <li>
+              <li data-side="l">
                 <div class="pics">
                   <img
                     src="img/kk-games.webp"
@@ -576,15 +587,15 @@
                     loading="lazy"
                     decoding="async"
                     class="pic"
-                    style="--x: 130; --y: 724; --w: 410"
+                    style="--x: 130; --y: 724; --w: 410; aspect-ratio: 1300/812"
                   />
                 </div>
                 <div class="cap" style="--x: 130; --y: 996; --w: 400">
                   <h4>Games</h4>
-                  <p>DZND PLAY’s arcade, dressed as Kubicle.</p>
+                  <p>We dressed our own arcade for it.</p>
                 </div>
               </li>
-              <li>
+              <li data-side="r">
                 <div class="pics">
                   <img
                     src="img/kk-cafe.webp"
@@ -592,22 +603,22 @@
                     loading="lazy"
                     decoding="async"
                     class="pic"
-                    style="--x: 590; --y: 850; --w: 126"
+                    style="--x: 590; --y: 850; --w: 126; aspect-ratio: 700/990"
                   /><img
                     src="img/kk-tea.webp"
                     alt="Table card: Scan your Tea"
                     loading="lazy"
                     decoding="async"
                     class="pic"
-                    style="--x: 634; --y: 884; --w: 142"
+                    style="--x: 634; --y: 884; --w: 142; aspect-ratio: 700/988"
                   />
                 </div>
                 <div class="cap" style="--x: 596; --y: 1130; --w: 200">
                   <h4>Menus</h4>
-                  <p>And a table card you scan.</p>
+                  <p>We designed the menus.</p>
                 </div>
               </li>
-              <li>
+              <li data-side="l">
                 <div class="pics">
                   <img
                     src="img/k-honey.webp"
@@ -615,36 +626,32 @@
                     loading="lazy"
                     decoding="async"
                     class="pic cut"
-                    style="--x: 880; --y: 892; --w: 134"
+                    style="--x: 880; --y: 892; --w: 134; aspect-ratio: 600/895"
                   /><img
                     src="img/k-noir.webp"
                     alt="Black Kubicle carrier bag"
                     loading="lazy"
                     decoding="async"
                     class="pic cut"
-                    style="--x: 990; --y: 858; --w: 212"
+                    style="--x: 990; --y: 858; --w: 212; aspect-ratio: 900/997"
                   /><img
                     src="img/k-carrier.webp"
                     alt="Kubicle cup carrier"
                     loading="lazy"
                     decoding="async"
                     class="pic cut"
-                    style="--x: 1176; --y: 906; --w: 166"
+                    style="--x: 1176; --y: 906; --w: 166; aspect-ratio: 800/889"
                   />
                 </div>
                 <div class="cap" style="--x: 890; --y: 1160; --w: 440">
                   <h4>Packaging</h4>
-                  <p>Bags, boxes, cups and a thank-you card.</p>
+                  <p>And everything you carry out.</p>
                 </div>
               </li>
             </ol>
           </div>
         </article>
-        <article
-          class="scene navy"
-          id="xcrotrust"
-          style="--h: 1170; --s1: #2fd3a2; --s2: #ffffff; --s3: #2fd3a2; --s4: #7fb0dc"
-        >
+        <article class="scene navy" id="xcrotrust" style="--h: 1170">
           <div class="inner">
             <svg class="road" aria-hidden="true" viewBox="0 0 1440 1170" fill="none">
               <path
@@ -672,12 +679,12 @@
                 pathLength="1"
               />
             </svg>
-            <header>
+            <header data-side="r">
               <h3>XcroTrust</h3>
               <p>Escrow for Nigerian buyers and sellers</p>
             </header>
             <ol>
-              <li>
+              <li data-side="l">
                 <div class="pics">
                   <img
                     src="img/xt-pay.webp"
@@ -685,15 +692,15 @@
                     loading="lazy"
                     decoding="async"
                     class="pic"
-                    style="--x: 130; --y: 344; --w: 220"
+                    style="--x: 130; --y: 344; --w: 220; aspect-ratio: 700/875"
                   />
                 </div>
                 <div class="cap" style="--x: 130; --y: 632; --w: 220">
                   <h4>It began as XcroPay</h4>
-                  <p>The first name and the first branding.</p>
+                  <p>This was its first look.</p>
                 </div>
               </li>
-              <li>
+              <li data-side="r">
                 <div class="pics">
                   <img
                     src="img/xt-board.webp"
@@ -701,15 +708,15 @@
                     loading="lazy"
                     decoding="async"
                     class="pic"
-                    style="--x: 432; --y: 356; --w: 278"
+                    style="--x: 432; --y: 356; --w: 278; aspect-ratio: 900/1260"
                   />
                 </div>
                 <div class="cap" style="--x: 432; --y: 760; --w: 270">
                   <h4>A new name</h4>
-                  <p>XcroPay became XcroTrust, and everything was redrawn to match.</p>
+                  <p>Then the name changed, so we redrew it all.</p>
                 </div>
               </li>
-              <li>
+              <li data-side="l">
                 <div class="pics">
                   <img
                     src="img/xt-site.webp"
@@ -717,15 +724,15 @@
                     loading="lazy"
                     decoding="async"
                     class="pic"
-                    style="--x: 790; --y: 336; --w: 540"
+                    style="--x: 790; --y: 336; --w: 540; aspect-ratio: 1400/875"
                   />
                 </div>
                 <div class="cap" style="--x: 790; --y: 688; --w: 250">
                   <h4>Website</h4>
-                  <p>Designed and built.</p>
+                  <p>We built it a website.</p>
                 </div>
               </li>
-              <li>
+              <li data-side="r">
                 <div class="pics">
                   <img
                     src="img/xt-locks.webp"
@@ -733,29 +740,29 @@
                     loading="lazy"
                     decoding="async"
                     class="pic phone"
-                    style="--x: 790; --y: 788; --w: 118"
+                    style="--x: 790; --y: 788; --w: 118; aspect-ratio: 480/1042"
                   /><img
                     src="img/xt-home.webp"
                     alt="XcroTrust app: Hello, Philip"
                     loading="lazy"
                     decoding="async"
                     class="pic phone"
-                    style="--x: 916; --y: 776; --w: 124"
+                    style="--x: 916; --y: 776; --w: 124; aspect-ratio: 480/1041"
                   /><img
                     src="img/xt-lock.webp"
                     alt="XcroTrust app: a transaction"
                     loading="lazy"
                     decoding="async"
                     class="pic phone"
-                    style="--x: 1048; --y: 788; --w: 118"
+                    style="--x: 1048; --y: 788; --w: 118; aspect-ratio: 480/1042"
                   />
                 </div>
                 <div class="cap" style="--x: 790; --y: 1062; --w: 330">
                   <h4>The app</h4>
-                  <p>Designed, built, then redesigned.</p>
+                  <p>We built the app, then redesigned it.</p>
                 </div>
               </li>
-              <li>
+              <li data-side="l">
                 <div class="pics">
                   <img
                     src="img/xt-tee.webp"
@@ -763,22 +770,18 @@
                     loading="lazy"
                     decoding="async"
                     class="pic"
-                    style="--x: 1194; --y: 764; --w: 178"
+                    style="--x: 1194; --y: 764; --w: 178; aspect-ratio: 666/1024"
                   />
                 </div>
                 <div class="cap" style="--x: 1194; --y: 1062; --w: 150">
                   <h4>Merch</h4>
-                  <p>Tees, and a plan for 90 days of social.</p>
+                  <p>And put it on tees.</p>
                 </div>
               </li>
             </ol>
           </div>
         </article>
-        <article
-          class="scene white"
-          id="samehouse"
-          style="--h: 960; --s1: #111111; --s2: #e0122f; --s3: #111111; --s4: #e0122f"
-        >
+        <article class="scene white" id="samehouse" style="--h: 960">
           <div class="inner">
             <svg class="road" aria-hidden="true" viewBox="0 0 1440 960" fill="none">
               <path
@@ -806,12 +809,12 @@
                 pathLength="1"
               />
             </svg>
-            <header>
+            <header data-side="r">
               <h3>Same House Records</h3>
               <p>An independent Nigerian label</p>
             </header>
             <ol>
-              <li>
+              <li data-side="l">
                 <div class="pics">
                   <img
                     src="img/sh-board.webp"
@@ -819,15 +822,15 @@
                     loading="lazy"
                     decoding="async"
                     class="pic"
-                    style="--x: 150; --y: 336; --w: 276"
+                    style="--x: 150; --y: 336; --w: 276; aspect-ratio: 900/1272"
                   />
                 </div>
                 <div class="cap" style="--x: 150; --y: 742; --w: 300">
                   <h4>Branding</h4>
-                  <p>The mark, the merch and the room it lives in.</p>
+                  <p>They came to us for a look.</p>
                 </div>
               </li>
-              <li>
+              <li data-side="r">
                 <div class="pics">
                   <img
                     src="img/sh-site.webp"
@@ -835,19 +838,19 @@
                     loading="lazy"
                     decoding="async"
                     class="pic"
-                    style="--x: 486; --y: 336; --w: 620"
+                    style="--x: 486; --y: 336; --w: 620; aspect-ratio: 1500/938"
                   /><img
                     src="img/sh-phone.webp"
                     alt="Same House Records on a phone"
                     loading="lazy"
                     decoding="async"
                     class="pic phone"
-                    style="--x: 1060; --y: 400; --w: 170"
+                    style="--x: 1060; --y: 400; --w: 170; aspect-ratio: 500/1082"
                   />
                 </div>
                 <div class="cap" style="--x: 486; --y: 744; --w: 460">
                   <h4>Website</h4>
-                  <p>samehouserecords.com: artists, music and events.</p>
+                  <p>And a website that says the same thing.</p>
                 </div>
               </li>
             </ol>
@@ -877,111 +880,164 @@
         </div>
       </section>
 
-      <section class="play dark" id="play">
+      <section class="play" id="play" data-g="drop">
+        <div class="worlds" aria-hidden="true">
+          <img src="img/world-drop.webp" alt="" loading="lazy" decoding="async" data-g="drop" /><img
+            src="img/world-orbital.webp"
+            alt=""
+            loading="lazy"
+            decoding="async"
+            data-g="orbital"
+          /><img
+            src="img/world-mama.webp"
+            alt=""
+            loading="lazy"
+            decoding="async"
+            data-g="mama"
+          /><img
+            src="img/world-shine.webp"
+            alt=""
+            loading="lazy"
+            decoding="async"
+            data-g="shine"
+          /><img
+            src="img/world-memory.webp"
+            alt=""
+            loading="lazy"
+            decoding="async"
+            data-g="memory"
+          />
+        </div>
         <header>
           <h2 class="t-room">DZND PLAY</h2>
-          <p class="t-lede">
-            Our own arcade. Original games, cards to collect and one player across all of it.
-          </p>
-          <a class="play-btn large" href="https://dznd.studio/?play"
-            ><svg
-              aria-hidden="true"
-              viewBox="0 0 40 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path
-                vector-effect="non-scaling-stroke"
-                d="M12 3H28C33 3 36 6 37.5 11L39 17.5C39.7 20.5 37.5 22.5 35 21.5C33.5 20.9 32.2 19.6 31 18L29.5 16H10.5L9 18C7.8 19.6 6.5 20.9 5 21.5C2.5 22.5.3 20.5 1 17.5L2.5 11C4 6 7 3 12 3Z"
-              />
-              <path vector-effect="non-scaling-stroke" d="M11 7.4V12.6M8.4 10H13.6" />
-              <circle vector-effect="non-scaling-stroke" cx="27.6" cy="8.6" r="1.1" />
-              <circle vector-effect="non-scaling-stroke" cx="31" cy="11.6" r="1.1" /></svg
-            ><span>Play</span></a
-          >
+          <p class="t-lede">Games we made ourselves. Play one here.</p>
         </header>
         <div class="console">
-          <div class="tell" aria-live="polite">
-            <div data-g="drop">
-              <h3>The Drop</h3>
-              <p>Stack the house. What overhangs is cut away.</p>
-              <p class="try">Try it here: tap the screen to drop.</p>
+          <div class="tell">
+            <div aria-live="polite">
+              <div data-g="drop">
+                <h3 class="sr">The Drop</h3>
+                <p>Stack the house. What overhangs is cut away.</p>
+                <p class="try">Tap the screen to drop.</p>
+              </div>
+              <div data-g="orbital" hidden>
+                <h3 class="sr">Orbital Wahala</h3>
+                <p>Endless zones for the leaderboard, or a campaign of levels.</p>
+              </div>
+              <div data-g="mama" hidden>
+                <h3 class="sr">Mama’s Pot</h3>
+                <p>Someone took the meat from Mama’s pot. Vote the thieves out.</p>
+              </div>
+              <div data-g="shine" hidden>
+                <h3 class="sr">Shine Shine</h3>
+                <p>Stages across Lagos: climb, push, break and cross to the exit.</p>
+              </div>
+              <div data-g="memory" hidden>
+                <h3 class="sr">House Memory</h3>
+                <p>Remember the house, in order.</p>
+              </div>
             </div>
-            <div data-g="orbital" hidden>
-              <h3>Orbital Wahala</h3>
-              <p>Endless zones for the leaderboard, or a campaign of levels.</p>
-            </div>
-            <div data-g="mama" hidden>
-              <h3>Mama’s Pot</h3>
-              <p>Someone took the meat from Mama’s pot. Vote the thieves out.</p>
-            </div>
-            <div data-g="shine" hidden>
-              <h3>Shine Shine</h3>
-              <p>Stages across Lagos: climb, push, break and cross to the exit.</p>
-            </div>
-            <div data-g="memory" hidden>
-              <h3>House Memory</h3>
-              <p>Remember the house, in order.</p>
-            </div>
-          </div>
-          <div class="screen">
-            <div
-              class="lcd"
-              id="drop"
-              data-g="drop"
-              tabindex="0"
-              role="button"
-              aria-label="The Drop, a small game: press to drop each crate on the stack"
+            <a class="play-btn large" href="https://dznd.studio/?play"
+              ><svg
+                aria-hidden="true"
+                viewBox="0 0 40 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  vector-effect="non-scaling-stroke"
+                  d="M12 3H28C33 3 36 6 37.5 11L39 17.5C39.7 20.5 37.5 22.5 35 21.5C33.5 20.9 32.2 19.6 31 18L29.5 16H10.5L9 18C7.8 19.6 6.5 20.9 5 21.5C2.5 22.5.3 20.5 1 17.5L2.5 11C4 6 7 3 12 3Z"
+                />
+                <path vector-effect="non-scaling-stroke" d="M11 7.4V12.6M8.4 10H13.6" />
+                <circle vector-effect="non-scaling-stroke" cx="27.6" cy="8.6" r="1.1" />
+                <circle vector-effect="non-scaling-stroke" cx="31" cy="11.6" r="1.1" /></svg
+              ><span>Play</span></a
             >
-              <canvas></canvas>
-            </div>
-            <img
-              src="img/play-orbital.webp"
-              alt="Orbital Wahala, in play"
+          </div>
+          <div class="cab">
+            <img src="img/cab-drop.webp" alt="" loading="lazy" decoding="async" data-g="drop" /><img
+              src="img/cab-orbital.webp"
+              alt=""
               loading="lazy"
               decoding="async"
               data-g="orbital"
               hidden
             /><img
-              src="img/play-mama.webp"
-              alt="Mama’s Pot, in play"
+              src="img/cab-mama.webp"
+              alt=""
               loading="lazy"
               decoding="async"
               data-g="mama"
               hidden
             /><img
-              src="img/play-shine.webp"
-              alt="Shine Shine, in play"
+              src="img/cab-shine.webp"
+              alt=""
               loading="lazy"
               decoding="async"
               data-g="shine"
               hidden
             /><img
-              src="img/play-memory.webp"
-              alt="House Memory, in play"
+              src="img/cab-memory.webp"
+              alt=""
               loading="lazy"
               decoding="async"
               data-g="memory"
               hidden
             />
+            <div class="screen">
+              <div
+                class="lcd"
+                id="drop"
+                data-g="drop"
+                tabindex="0"
+                role="button"
+                aria-label="The Drop, a small game: press to drop each crate on the stack"
+              >
+                <canvas></canvas>
+              </div>
+              <img
+                src="img/play-orbital.webp"
+                alt="Orbital Wahala, in play"
+                loading="lazy"
+                decoding="async"
+                data-g="orbital"
+                hidden
+              /><img
+                src="img/play-mama.webp"
+                alt="Mama’s Pot, in play"
+                loading="lazy"
+                decoding="async"
+                data-g="mama"
+                hidden
+              /><img
+                src="img/play-shine.webp"
+                alt="Shine Shine, in play"
+                loading="lazy"
+                decoding="async"
+                data-g="shine"
+                hidden
+              /><img
+                src="img/play-memory.webp"
+                alt="House Memory, in play"
+                loading="lazy"
+                decoding="async"
+                data-g="memory"
+                hidden
+              />
+            </div>
           </div>
           <div class="cards" aria-hidden="true">
-            <img src="img/card-street.webp" alt="" loading="lazy" decoding="async" /><img
-              src="img/card-market.webp"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            /><img src="img/card-switch.webp" alt="" loading="lazy" decoding="async" /><img
-              src="img/card-grace.webp"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
+            <svg viewBox="0 0 100 10" preserveAspectRatio="none" fill="none">
+              <path vector-effect="non-scaling-stroke" d="M0 1Q50 17 100 1" /></svg
+            ><span><img src="img/card-market.webp" alt="" loading="lazy" decoding="async" /></span
+            ><span><img src="img/card-grace.webp" alt="" loading="lazy" decoding="async" /></span
+            ><span><img src="img/card-street.webp" alt="" loading="lazy" decoding="async" /></span>
           </div>
         </div>
+        <canvas id="walkers" aria-hidden="true"></canvas>
         <div class="shelf" role="group" aria-label="Choose a game">
           <button type="button" data-g="drop" aria-pressed="true">
             <img src="img/cart-drop.webp" alt="The Drop" loading="lazy" decoding="async" /></button
@@ -1010,7 +1066,6 @@
             <img src="img/cart-memory.webp" alt="House Memory" loading="lazy" decoding="async" />
           </button>
         </div>
-        <canvas id="walkers" aria-hidden="true"></canvas>
       </section>
 
       <section class="living" id="living-pages">
@@ -1054,7 +1109,7 @@
             </div>
           </div>
         </div>
-        <a class="btn line" href="https://dznd.studio/living-pages"
+        <a class="loud" href="https://dznd.studio/living-pages"
           >Try it with your own phone
           <svg
             class="arw"
@@ -2386,67 +2441,7 @@
             it’s your call.
           </p>
         </header>
-        <div class="flow" id="flow">
-          <div class="flow-head">
-            <h3 class="t-title">An order comes in. Try to break it.</h3>
-            <p>Change the order, press Go, then tap any step to break it while it runs.</p>
-          </div>
-          <div class="flow-set">
-            <div class="set">
-              <span>Vases ordered</span>
-              <div class="count">
-                <button type="button" data-q="-1" aria-label="One less">−</button
-                ><output id="qty">3</output
-                ><button type="button" data-q="1" aria-label="One more">+</button>
-              </div>
-            </div>
-            <label class="set"
-              ><span>Ask me above <output id="lim">₦200,000</output></span
-              ><input id="limit" type="range" min="50000" max="1000000" step="50000" value="200000"
-            /></label>
-            <div class="set go">
-              <button type="button" class="btn" id="go">Go</button
-              ><button type="button" class="btn line" id="halt" disabled>Stop</button>
-            </div>
-          </div>
-          <div class="line">
-            <i class="parcel" id="parcel" aria-hidden="true"></i>
-            <ol id="steps">
-              <li>
-                <button type="button" aria-pressed="false">
-                  <i></i><b>Read the message</b><small>Tap to break</small>
-                </button>
-              </li>
-              <li>
-                <button type="button" aria-pressed="false">
-                  <i></i><b>Check the stock</b><small>Tap to break</small>
-                </button>
-              </li>
-              <li>
-                <button type="button" aria-pressed="false">
-                  <i></i><b>Work out the price</b><small>Tap to break</small>
-                </button>
-              </li>
-              <li>
-                <button type="button" aria-pressed="false">
-                  <i></i><b>Take the payment</b><small>Tap to break</small>
-                </button>
-              </li>
-              <li>
-                <button type="button" aria-pressed="false">
-                  <i></i><b>Book the rider</b><small>Tap to break</small>
-                </button>
-              </li>
-              <li>
-                <button type="button" aria-pressed="false">
-                  <i></i><b>Tell the customer</b><small>Tap to break</small>
-                </button>
-              </li>
-            </ol>
-          </div>
-          <div class="talk" id="talk" aria-live="polite"></div>
-          <p class="t-meta made">Little Sunday is a made-up shop.</p>
-        </div>
+        <div class="arch" data-architectures></div>
         <ul class="offers">
           <li>
             <img
@@ -2640,7 +2635,7 @@
       </div>
       <div class="foot-row">
         <ul>
-          <li><a class="t-label" href="https://dznd.studio/studio">Studio</a></li>
+          <li><a class="t-label" href="studio.html">Studio</a></li>
           <li><a class="t-label" href="index.html#services">Services</a></li>
           <li><a class="t-label" href="labs.html">Labs</a></li>
           <li><a class="t-label" href="https://dznd.studio/objects">Objects</a></li>
@@ -2727,7 +2722,7 @@
       ></a>
     </dialog>
     <script src="pixels.js" defer></script>
-    <script src="flow.js" defer></script>
+    <script src="road.js" defer></script>
     <script src="site.js" defer></script>
   </body>
 </html>

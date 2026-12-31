@@ -37,7 +37,7 @@
           </svg>
         </a>
         <ul>
-          <li><a class="t-label" href="https://dznd.studio/studio">Studio</a></li>
+          <li><a class="t-label" href="studio.html">Studio</a></li>
           <li><a class="t-label" href="index.html#services">Services</a></li>
           <li><a class="t-label" href="labs.html">Labs</a></li>
           <li><a class="t-label" href="https://dznd.studio/objects">Objects</a></li>
@@ -80,6 +80,7 @@
           <p class="t-lede">DZND was built to deliver that version. Every time.</p>
         </div>
       </section>
+
       <section class="ab-how">
         <header>
           <h2 class="t-room">How it’s handled</h2>
@@ -88,30 +89,38 @@
             delivery.
           </p>
         </header>
-        <ol class="walk" style="--s1: #e8112d; --s2: #1fb7a6; --s3: #f2a51f; --s4: #2b4367">
-          <li>
-            <h3>First conversation</h3>
-            <p>Bring the problem, not a finished brief.</p>
-          </li>
-          <li>
-            <h3>Scope</h3>
-            <p>
-              Tell us what has to change and what is already decided. We shape the rest with you.
-            </p>
-          </li>
-          <li>
-            <h3>Design</h3>
-            <p>Every part of it, by one team: the look, the words, the screens, the object.</p>
-          </li>
-          <li>
-            <h3>Build</h3>
-            <p>The same team makes it: the site, the app, the print, the garment.</p>
-          </li>
-          <li>
-            <h3>Delivery</h3>
-            <p>Finished, handed over and ready to use.</p>
-          </li>
-        </ol>
+        <div class="walkway" style="--s1: #e8112d; --s2: #1fb7a6; --s3: #f2a51f; --s4: #2b4367">
+          <svg class="road" aria-hidden="true" fill="none">
+            <path d="M21 -4L21 5" stroke="#e8112d" stroke-width="14.6" pathLength="1" />
+            <path d="M7 -4L7 5" stroke="#1fb7a6" stroke-width="14.6" pathLength="1" />
+            <path d="M-7 -4L-7 5" stroke="#f2a51f" stroke-width="14.6" pathLength="1" />
+            <path d="M-21 -4L-21 5" stroke="#2b4367" stroke-width="14.6" pathLength="1" />
+          </svg>
+          <ol class="walk">
+            <li data-side="l">
+              <h3>First conversation</h3>
+              <p>Bring the problem, not a finished brief.</p>
+            </li>
+            <li data-side="r">
+              <h3>Scope</h3>
+              <p>
+                Tell us what has to change and what is already decided. We shape the rest with you.
+              </p>
+            </li>
+            <li data-side="l">
+              <h3>Design</h3>
+              <p>Every part of it, by one team: the look, the words, the screens, the object.</p>
+            </li>
+            <li data-side="r">
+              <h3>Build</h3>
+              <p>The same team makes it: the site, the app, the print, the garment.</p>
+            </li>
+            <li data-side="l">
+              <h3>Delivery</h3>
+              <p>Finished, handed over and ready to use.</p>
+            </li>
+          </ol>
+        </div>
         <p class="more">
           <a class="btn line" href="index.html#clients"
             >See it done for five clients
@@ -189,7 +198,7 @@
         </ul>
       </section>
       <section class="ab-rooms">
-        <a href="https://dznd.studio/studio"
+        <a href="studio.html"
           ><img src="img/xt-board.webp" alt="" loading="lazy" decoding="async" />
           <h3 class="t-room">Studio</h3>
           <p>Where DZND meets the client at their point of need.</p></a
@@ -234,7 +243,7 @@
       </div>
       <div class="foot-row">
         <ul>
-          <li><a class="t-label" href="https://dznd.studio/studio">Studio</a></li>
+          <li><a class="t-label" href="studio.html">Studio</a></li>
           <li><a class="t-label" href="index.html#services">Services</a></li>
           <li><a class="t-label" href="labs.html">Labs</a></li>
           <li><a class="t-label" href="https://dznd.studio/objects">Objects</a></li>
@@ -320,6 +329,7 @@
           <path d="M0 5H26M21 1l5 4-5 4" /></svg
       ></a>
     </dialog>
+    <script src="road.js" defer></script>
     <script src="site.js" defer></script>
   </body>
 </html>
