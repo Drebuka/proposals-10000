@@ -1395,9 +1395,15 @@ dialog::backdrop {
     opacity: 1;
   }
 }
+/* drawn above the picture, which would cover an outline */
 .door:focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: -8px;
+  outline: none;
+}
+.door:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 3px solid currentcolor;
 }
 /* the lights come on once, as you reach it */
 .door :is(.day, svg) {
