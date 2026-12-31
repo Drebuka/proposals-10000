@@ -2224,7 +2224,10 @@ dialog::backdrop {
     height: 84vw;
   }
   .a .obj {
-    display: none;
+    left: auto;
+    right: -4%;
+    bottom: 22%;
+    width: 64%;
   }
   .a .bg {
     left: -30%;
