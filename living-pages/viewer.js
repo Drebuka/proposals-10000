@@ -160,7 +160,8 @@ export class Viewer {
       }
       this.h = h;
       this.seenAt = now;
-      this.there = Math.min(1, this.there + since / RISE_MS);
+      if (this.parts.film.readyState >= 2)
+        this.there = Math.min(1, this.there + since / RISE_MS);
       if (!this.inView) {
         this.inView = true;
         this.on.seen();

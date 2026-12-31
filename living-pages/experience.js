@@ -29,6 +29,7 @@ export function LivingPageExperience({ page, cover, inside }) {
   const camera = useRef(null);
   const film = useRef(null);
   const viewer = useRef(null);
+  const wanted = useRef(false);
   const play = useCallback(() => {
     film.current?.play().then(
       () => setNeedsTap(false),
@@ -39,6 +40,7 @@ export function LivingPageExperience({ page, cover, inside }) {
     if (!canvas.current || !camera.current || !film.current) return;
     const el = film.current;
     const stop = (to) => () => {
+      wanted.current = false;
       el.pause();
       setPhase(to);
     };
@@ -47,6 +49,7 @@ export function LivingPageExperience({ page, cover, inside }) {
       { canvas: canvas.current, camera: camera.current, film: el },
       {
         seen: () => {
+          wanted.current = true;
           setPhase("playing");
           play();
         },
@@ -58,6 +61,7 @@ export function LivingPageExperience({ page, cover, inside }) {
     viewer.current = v;
     v.load();
     const away = () => {
+      wanted.current = false;
       el.pause();
       if (document.hidden) return;
       v.look();
@@ -86,14 +90,13 @@ export function LivingPageExperience({ page, cover, inside }) {
       return setPhase("unsupported");
     setPhase("starting");
     const el = film.current;
-    if (el)
-      el.play().then(
-        () => {
-          el.pause();
-          el.currentTime = 0;
-        },
-        () => {},
-      );
+    el?.play().then(
+      () => {
+        if (!wanted.current) el.pause();
+        el.currentTime = 0;
+      },
+      () => {},
+    );
     try {
       await viewer.current?.open();
       setPhase((p) => (p === "starting" ? "looking" : p));
@@ -111,6 +114,7 @@ export function LivingPageExperience({ page, cover, inside }) {
   };
   const close = () => {
     viewer.current?.close();
+    wanted.current = false;
     film.current?.pause();
     setNeedsTap(false);
     setPhase("intro");
