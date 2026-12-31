@@ -64,10 +64,19 @@ if (opening) {
     clearInterval(timer);
     if (seen && !still) timer = setInterval(next, 4500);
   });
-  // the bar settles onto paper once the opening is behind it
-  onView(opening, (seen) => $(".bar").classList.toggle("over", seen), {
-    rootMargin: "-64px 0px 0px",
-  });
+  // the bar settles onto paper as the headline reaches it, before white letters pass under white letters
+  const bar = $(".bar");
+  const line = $("h1", opening);
+  // on a phone the bar stays at the top of the opening and scrolls away with it
+  const stays = matchMedia("(max-width: 48rem)");
+  const settle = () =>
+    bar.classList.toggle(
+      "over",
+      stays.matches || line.getBoundingClientRect().top > bar.offsetHeight,
+    );
+  addEventListener("scroll", settle, { passive: true });
+  addEventListener("resize", settle);
+  settle();
 }
 
 /* ── everything that moves with the scroll ── */

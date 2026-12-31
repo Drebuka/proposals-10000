@@ -642,14 +642,18 @@ button:hover > .arw {
   color: var(--quiet);
   text-wrap: pretty;
 }
-.scene li {
+/* a picture rises into place whole, so the road never shows through it */
+.scene .pic,
+.scene .cap {
   transition:
     opacity 0.7s var(--out),
     transform 0.9s var(--house);
 }
-.js .scene li:not(.in) {
+.js .scene li:not(.in) :is(.pic, .cap) {
+  transform: translateY(36px);
+}
+.js .scene li:not(.in) .cap {
   opacity: 0;
-  transform: translateY(28px);
 }
 .end {
   display: grid;
@@ -2037,7 +2041,7 @@ dialog::backdrop {
     padding-bottom: 6rem;
   }
   .console {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     gap: 2.25rem;
   }
@@ -2055,7 +2059,7 @@ dialog::backdrop {
   .cards {
     order: 1;
     align-self: auto;
-    width: 100vw;
+    width: calc(100% + var(--gutter) * 2);
     justify-content: center;
     margin: 0;
     padding: 0 1.5rem;
@@ -2238,11 +2242,17 @@ dialog::backdrop {
   .loud {
     width: 100%;
   }
+  .living .loud {
+    gap: 1rem;
+    padding-inline: 1.25rem;
+    font-size: min(2.125rem, 6.6vw);
+    white-space: nowrap;
+  }
   .ways > a {
     font-size: 0.875rem;
   }
   .about {
-    padding: 5rem var(--gutter) 0;
+    padding: 5rem var(--gutter) 1.5rem;
     min-height: 0;
   }
   .float {
@@ -2363,7 +2373,7 @@ dialog::backdrop {
   html {
     scroll-behavior: auto;
   }
-  .js .scene li:not(.in) {
+  .js .scene li:not(.in) :is(.pic, .cap) {
     opacity: 1;
     transform: none;
   }
