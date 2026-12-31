@@ -1,0 +1,640 @@
+const $ = (q, el = document) => el.querySelector(q);
+const $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.documentElement.classList.add("js");
+
+/** Calls `fn(visible)` as an element comes and goes, so nothing runs off screen. */
+const onView = (el, fn, options) => {
+  const io = new IntersectionObserver((es) => es.forEach((e) => fn(e.isIntersecting)), options);
+  io.observe(el);
+};
+
+/* ── normal / invert ── */
+$$("[data-mode]").forEach((b) =>
+  b.addEventListener("click", () => {
+    const on = b.dataset.mode === "invert";
+    document.documentElement.classList.toggle("invert", on);
+    $$("[data-mode]").forEach((x) =>
+      x.setAttribute("aria-pressed", String((x.dataset.mode === "invert") === on)),
+    );
+  }),
+);
+
+/* ── the opening: one piece at a time dissolves into the next ── */
+const opening = $(".opening");
+if (opening) {
+  const names = [
+    ["", "", ""],
+    ["Studio", "Lotus ’26, set branding", "/studio/lotus-26"],
+    ["Labs", "eventOS, identity", "/studio/eventos-identity-system"],
+    ["Objects", "Eximius ’25, yearbook", "/objects"],
+    ["Studio", "XcroTrust, escrow payments", "/studio/xcrotrust"],
+    ["Labs", "Living Pages, augmented reality publishing", "/labs/living-pages"],
+    ["Studio", "Fayawood, packaging", "/studio/fayawood"],
+    ["Studio", "Same House Records, label identity", "/studio/same-house-records"],
+    ["Studio", "Kiro, NutriFlux’s mascot", "/studio/nutriflux"],
+    ["Studio", "Vytagrid, healthcare branding", "/studio/vytagrid"],
+  ];
+  const pics = $$(".wall img", opening);
+  const now = $("#now");
+  const load = (i) => {
+    const p = pics[i % pics.length];
+    if (!p.getAttribute("src")) p.src = p.dataset.src;
+    return p;
+  };
+  let at = 0;
+  let timer;
+  const next = () => {
+    const to = (at + 1) % pics.length;
+    const p = load(to);
+    if (document.hidden || !p.complete || !p.naturalWidth) return;
+    pics[at].classList.remove("on");
+    p.classList.add("on");
+    at = to;
+    load(to + 1);
+    setTimeout(() => {
+      const [room, what, href] = names[to];
+      $("b", now).textContent = room;
+      $("span", now).textContent = what;
+      if (href) now.href = `https://dznd.studio${href}`;
+    }, 900);
+  };
+  load(1);
+  onView(opening, (seen) => {
+    clearInterval(timer);
+    if (seen && !still) timer = setInterval(next, 4500);
+  });
+  // the bar settles onto paper once the opening is behind it
+  onView(opening, (seen) => $(".bar").classList.toggle("over", seen), {
+    rootMargin: "-64px 0px 0px",
+  });
+}
+
+/* ── everything that moves with the scroll ── */
+const roads = $$(".scene").map((s) => ({ el: s, road: $(".road", s) }));
+const floats = $$(".float img");
+const walk = $(".walk");
+const onScroll = () => {
+  const h = innerHeight;
+  for (const { el, road } of roads) {
+    const r = el.getBoundingClientRect();
+    if (r.bottom < -200 || r.top > h + 200) continue;
+    const p = still ? 1 : Math.min(1, Math.max(0, (h * 0.92 - r.top) / (r.height * 0.98)));
+    road.style.setProperty("--p", p.toFixed(4));
+  }
+  if (!still)
+    for (const f of floats) {
+      const r = f.parentElement.parentElement.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < h)
+        f.style.setProperty("--t", `${(r.top * Number(f.dataset.k)).toFixed(1)}px`);
+    }
+  if (walk) {
+    const r = walk.getBoundingClientRect();
+    walk.style.setProperty(
+      "--p",
+      still ? 1 : Math.min(1, Math.max(0, (h * 0.9 - r.top) / (h * 0.55))).toFixed(3),
+    );
+  }
+};
+let queued = false;
+addEventListener(
+  "scroll",
+  () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      onScroll();
+    });
+  },
+  { passive: true },
+);
+addEventListener("resize", onScroll);
+onScroll();
+// a stage has no height of its own on a laptop (its parts are placed on the road), so its words are watched
+$$(".scene li").forEach((li) => {
+  const io = new IntersectionObserver(
+    (es) =>
+      es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        li.classList.add("in");
+        io.disconnect();
+      }),
+    { rootMargin: "0px 0px -6% 0px" },
+  );
+  $$(".pic, .cap", li).forEach((x) => io.observe(x));
+});
+
+/* ── start a project ── */
+const startBox = $("#start");
+const goLink = $("#start-go");
+const brief = () => {
+  const picked = $$("input:checked", startBox).map((i) => i.value);
+  goLink.href = `mailto:hello@dznd.studio?subject=${encodeURIComponent("Start a project")}${picked.length ? `&body=${encodeURIComponent(`I need this handled: ${picked.join(", ")}.\n\n`)}` : ""}`;
+};
+startBox.addEventListener("change", brief);
+$$("[data-start]").forEach((b) =>
+  b.addEventListener("click", () => {
+    $$("input", startBox).forEach((i) => (i.checked = i.dataset.id === b.dataset.start));
+    brief();
+    startBox.showModal();
+  }),
+);
+$$("dialog").forEach((d) => d.addEventListener("click", (e) => e.target === d && d.close()));
+
+/* ── services: a card plays through its works, a tap opens them ── */
+$$(".svc").forEach((card) => {
+  const win = $(".win", card);
+  const items = $$("img, em", win);
+  let at = 0;
+  let timer;
+  const show = (i) => {
+    items[at].classList.remove("on");
+    at = i;
+    items[at].classList.add("on");
+    if (items[at].dataset.n) win.dataset.now = items[at].dataset.n;
+  };
+  items[0].classList.add("on");
+  const play = () => {
+    items.forEach((i) => i.dataset.src && !i.getAttribute("src") && (i.src = i.dataset.src));
+    if (items.length < 2) return;
+    win.classList.add("moving");
+    if (items[0].dataset.n) win.dataset.now = items[at].dataset.n;
+    clearInterval(timer);
+    timer = setInterval(() => {
+      const next = (at + 1) % items.length;
+      if (items[next].tagName !== "IMG" || items[next].complete) show(next);
+    }, 780);
+  };
+  const rest = () => {
+    clearInterval(timer);
+    win.classList.remove("moving");
+    show(0);
+  };
+  card.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && play());
+  card.addEventListener("pointerleave", (e) => e.pointerType === "mouse" && rest());
+  card.addEventListener("focus", () => card.matches(":focus-visible") && play());
+  card.addEventListener("blur", rest);
+  // with no mouse, the cards in the middle of the screen play by themselves
+  if (matchMedia("(hover: none)").matches && !still)
+    onView(card, (seen) => (seen ? play() : rest()), { rootMargin: "-30% 0px -30% 0px" });
+  card.addEventListener("click", () => open(card.dataset.s));
+});
+function open(id) {
+  const box = $(`#svc-${id}`);
+  if (!box || box.open) return;
+  box.showModal();
+  box.scrollTop = 0;
+  history.replaceState(null, "", `#svc-${id}`);
+}
+$$(".full").forEach((d) =>
+  d.addEventListener("close", () =>
+    history.replaceState(null, "", location.pathname + location.search),
+  ),
+);
+if (location.hash.startsWith("#svc-")) {
+  $("#services")?.scrollIntoView();
+  open(location.hash.slice(5));
+}
+
+/* ── PLAY's characters ── */
+const { directors, letters } = window.PIXELS ?? { directors: {}, letters: {} };
+const cast = [
+  "ada",
+  "olopa",
+  "pepe",
+  "rookie",
+  "omog",
+  "agbede",
+  "yaji",
+  "obtainer",
+  "studio",
+  "labs",
+  "house",
+];
+
+function sprite(ctx, id, frame, x, y, px) {
+  const { c, f } = directors[id];
+  f[frame].forEach((row, j) => {
+    for (let i = 0; i < row.length; i++) {
+      const n = Number(row[i]);
+      if (!n) continue;
+      ctx.fillStyle = c[n - 1];
+      ctx.fillRect(x + i * px, y + j * px, px, px);
+    }
+  });
+}
+
+function pixelText(ctx, text, x, y, px, colour) {
+  ctx.fillStyle = colour;
+  for (const ch of text) {
+    const g = letters[ch];
+    if (g)
+      [...g].forEach((row, j) => {
+        const bits = Number(row);
+        for (let i = 0; i < 3; i++)
+          if (bits & (4 >> i)) ctx.fillRect(x + i * px, y + j * px, px, px);
+      });
+    x += 4 * px;
+  }
+}
+const textWidth = (text, px) => (text.length * 4 - 1) * px;
+
+/* they walk along the top of PLAY */
+const walkers = $("#walkers");
+if (walkers) {
+  const ctx = walkers.getContext("2d");
+  const px = 4;
+  const H = 80;
+  let w = 0;
+  const size = () => {
+    w = walkers.clientWidth;
+    walkers.width = w;
+    walkers.height = H;
+  };
+  size();
+  addEventListener("resize", size);
+  const people = cast.map((id, i) => ({
+    id,
+    x: 90 + i * 150,
+    v: 22 + ((i * 7) % 5) * 5,
+    jump: 0,
+  }));
+  const draw = (t) => {
+    ctx.clearRect(0, 0, w, H);
+    const span = Math.max(w + 128, people.length * 150);
+    for (const p of people) {
+      const x = Math.round((p.x % span) - 64);
+      const lift = p.jump ? Math.round(Math.sin(p.jump * Math.PI) * 16) : 0;
+      sprite(ctx, p.id, still ? 0 : 2 + (Math.floor(t / 190 + p.v) % 2), x, H - 64 - lift, px);
+    }
+  };
+  let raf;
+  let last = 0;
+  const tick = (t) => {
+    const dt = Math.min(0.05, (t - last) / 1000);
+    last = t;
+    for (const p of people) {
+      p.x += p.v * dt;
+      if (p.jump) p.jump = p.jump + dt * 2.6 >= 1 ? 0 : p.jump + dt * 2.6;
+    }
+    draw(t);
+    raf = requestAnimationFrame(tick);
+  };
+  if (still) draw(0);
+  else {
+    onView(walkers, (seen) => {
+      cancelAnimationFrame(raf);
+      if (seen) raf = requestAnimationFrame(tick);
+    });
+    walkers.addEventListener("pointermove", (e) => {
+      const at = e.clientX - walkers.getBoundingClientRect().left;
+      const span = Math.max(w + 128, people.length * 150);
+      for (const p of people) {
+        const x = (p.x % span) - 64;
+        if (at > x && at < x + 64 && !p.jump) p.jump = 0.01;
+      }
+    });
+  }
+}
+
+/* ── The Drop, small enough to try here ── */
+const drop = $("#drop");
+if (drop) {
+  const canvas = $("canvas", drop);
+  const ctx = canvas.getContext("2d");
+  const W = 200;
+  const H = 270;
+  const S = 3;
+  canvas.width = W * S;
+  canvas.height = H * S;
+  ctx.setTransform(S, 0, 0, S, 0, 0);
+  const inks = getComputedStyle(document.documentElement);
+  const bg = inks.getPropertyValue("--lcd-bg").trim() || "oklch(0.82 0.075 110)";
+  const mid = "oklch(0.6 0.065 115)";
+  const ink = "oklch(0.25 0.03 125)";
+  const BOX = 16;
+  const FLOOR = H - 22;
+  let mode = "ready";
+  let stack, move, falls, score, best, view, note;
+  best = 0;
+  const reset = () => {
+    stack = [{ x: 60, w: 80 }];
+    move = { x: 0, w: 80, dir: 1, y: 0, falling: false };
+    falls = [];
+    score = 0;
+    view = 0;
+    note = 0;
+  };
+  reset();
+
+  const crate = (x, y, w, tone = ink) => {
+    ctx.fillStyle = tone;
+    ctx.fillRect(x, y, w, BOX);
+    ctx.fillStyle = bg;
+    for (let i = 0; i < w - 3; i += BOX) {
+      const cw = Math.min(BOX, w - i) - 3;
+      if (cw < 2) break;
+      ctx.fillRect(x + i + 2, y + 2, cw - 1, BOX - 4);
+      ctx.fillStyle = tone;
+      for (let k = 0; k < BOX - 4; k++) {
+        const at = Math.round((k / (BOX - 5)) * (cw - 3));
+        ctx.fillRect(x + i + 2 + at, y + 2 + k, 2, 1);
+        ctx.fillRect(x + i + cw - 1 - at, y + 2 + k, 2, 1);
+      }
+      ctx.fillStyle = bg;
+    }
+  };
+  const top = () => FLOOR - stack.length * BOX + view;
+
+  const place = () => {
+    const under = stack[stack.length - 1];
+    let left = Math.max(move.x, under.x);
+    let right = Math.min(move.x + move.w, under.x + under.w);
+    if (right - left < 3) {
+      falls.push({ x: move.x, y: top() - BOX, w: move.w, v: 40 });
+      mode = "over";
+      best = Math.max(best, score);
+      return;
+    }
+    if (Math.abs(move.x - under.x) <= 3) {
+      left = under.x;
+      right = under.x + under.w;
+      note = 1;
+      score += 200;
+    } else {
+      const cut =
+        move.x < under.x
+          ? { x: move.x, w: left - move.x }
+          : { x: right, w: move.x + move.w - right };
+      falls.push({ ...cut, y: top() - BOX, v: 0 });
+      score += 100;
+    }
+    stack.push({ x: left, w: right - left });
+    move = {
+      x: move.dir > 0 ? W - (right - left) : 0,
+      w: right - left,
+      dir: -move.dir,
+      y: 0,
+      falling: false,
+    };
+  };
+
+  const draw = () => {
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+    // the venue, faint, behind
+    ctx.fillStyle = mid;
+    [18, 34, 26, 48, 30, 40, 22, 36, 28, 44].forEach((h, i) =>
+      ctx.fillRect(i * 20 + 2, FLOOR - h + view * 0.4, 16, h),
+    );
+    ctx.fillStyle = ink;
+    ctx.fillRect(0, FLOOR + view, W, 2);
+    stack.forEach((b, i) =>
+      crate(Math.round(b.x), Math.round(FLOOR - (i + 1) * BOX + view), Math.round(b.w)),
+    );
+    falls.forEach((b) => crate(Math.round(b.x), Math.round(b.y), Math.max(4, Math.round(b.w))));
+    if (mode !== "over") {
+      const y = move.falling ? move.y : 46;
+      crate(Math.round(move.x), Math.round(y), Math.round(move.w));
+    }
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, 34);
+    pixelText(ctx, "SCORE", 10, 10, 1, ink);
+    pixelText(ctx, String(score).padStart(6, "0"), 10, 18, 2, ink);
+    pixelText(ctx, "HIGH", W - 10 - textWidth("000000", 2), 10, 1, ink);
+    pixelText(ctx, String(best).padStart(6, "0"), W - 10 - textWidth("000000", 2), 18, 2, ink);
+    const say =
+      mode === "ready" ? "TAP TO BEGIN" : mode === "over" ? "ONE MORE" : note > 0 ? "PERFECT" : "";
+    if (say) {
+      const tw = textWidth(say, 3);
+      ctx.fillStyle = bg;
+      ctx.fillRect((W - tw) / 2 - 8, 92, tw + 16, 31);
+      pixelText(ctx, say, Math.round((W - tw) / 2), 100, 3, ink);
+    }
+  };
+
+  let raf;
+  let last = 0;
+  const tick = (t) => {
+    const dt = Math.min(0.04, (t - last) / 1000);
+    last = t;
+    const speed = 70 + stack.length * 5;
+    if (mode !== "over") {
+      if (move.falling) {
+        move.y += 620 * dt;
+        if (move.y >= top() - BOX) place();
+      } else {
+        move.x += move.dir * speed * dt;
+        if (move.x <= 0 || move.x + move.w >= W) {
+          move.dir *= -1;
+          move.x = Math.max(0, Math.min(W - move.w, move.x));
+        }
+      }
+    }
+    falls.forEach((b) => {
+      b.v += 500 * dt;
+      b.y += b.v * dt;
+    });
+    falls = falls.filter((b) => b.y < H + 20);
+    view += (Math.max(0, (stack.length - 6) * BOX) - view) * Math.min(1, dt * 5);
+    note = Math.max(0, note - dt * 1.3);
+    draw();
+    raf = requestAnimationFrame(tick);
+  };
+  const press = () => {
+    if (mode === "over") {
+      reset();
+      mode = "play";
+    } else if (mode === "ready") mode = "play";
+    else if (!move.falling) {
+      move.falling = true;
+      move.y = 46;
+    }
+  };
+  drop.addEventListener("pointerdown", (e) => e.button === 0 && press());
+  drop.addEventListener("keydown", (e) => {
+    if ((e.key === " " || e.key === "Enter") && !e.repeat) {
+      e.preventDefault();
+      press();
+    }
+  });
+  onView(drop, (seen) => {
+    cancelAnimationFrame(raf);
+    if (seen) raf = requestAnimationFrame(tick);
+  });
+  draw();
+}
+
+/* ── DZND PLAY: the shelf changes what is on the screen ── */
+const shelf = $$(".shelf button");
+shelf.forEach((b) =>
+  b.addEventListener("click", () => {
+    shelf.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    $$(".tell [data-g], .screen [data-g]").forEach((x) => (x.hidden = x.dataset.g !== b.dataset.g));
+  }),
+);
+
+/* ── Living Pages: the phone goes where the pointer goes, and sees the page move ── */
+const spread = $("#spread");
+if (spread) {
+  const lens = $("#lens");
+  const film = $("video", lens);
+  let x = 0;
+  let y = 0;
+  let tx = 0;
+  let ty = 0;
+  let raf;
+  let touched = false;
+  const home = () => {
+    const w = spread.clientWidth;
+    tx = w * 0.75 - lens.offsetWidth / 2;
+    ty = spread.clientHeight * 0.5 - lens.offsetHeight / 2;
+  };
+  const step = (t) => {
+    if (!touched && !still) {
+      home();
+      tx += Math.sin(t / 1700) * spread.clientWidth * 0.05;
+      ty += Math.cos(t / 2300) * spread.clientHeight * 0.04;
+    }
+    x += (tx - x) * 0.16;
+    y += (ty - y) * 0.16;
+    spread.style.setProperty("--lx", `${x.toFixed(1)}px`);
+    spread.style.setProperty("--ly", `${y.toFixed(1)}px`);
+    raf = requestAnimationFrame(step);
+  };
+  spread.addEventListener("pointermove", (e) => {
+    touched = true;
+    const r = spread.getBoundingClientRect();
+    tx = e.clientX - r.left - lens.offsetWidth / 2;
+    ty = e.clientY - r.top - lens.offsetHeight / 2;
+  });
+  spread.addEventListener("pointerleave", () => (touched = false));
+  onView(spread, (seen) => {
+    cancelAnimationFrame(raf);
+    if (!seen) return film.pause();
+    home();
+    if (!x) [x, y] = [tx, ty];
+    raf = requestAnimationFrame(step);
+    film.play().catch(() => {});
+  });
+}
+
+/* ── eventOS: four tickets come to the door ── */
+const scan = $("#scan");
+if (scan) {
+  const box = $("#scanner");
+  const shots = $$("img", box);
+  let at = 0;
+  scan.addEventListener("click", () => {
+    box.classList.remove("run");
+    void box.offsetWidth;
+    box.classList.add("run");
+    setTimeout(
+      () => {
+        shots[at].hidden = true;
+        at = (at + 1) % shots.length;
+        shots[at].hidden = false;
+        box.classList.remove("run");
+      },
+      still ? 0 : 640,
+    );
+  });
+}
+
+/* ── Labs: PLAY's people, close up, in the middle panel ── */
+const crowd = $("#crowd");
+if (crowd) {
+  const ctx = crowd.getContext("2d");
+  let n = 0;
+  const draw = () => {
+    const w = (crowd.width = crowd.clientWidth);
+    const h = (crowd.height = crowd.clientHeight);
+    ctx.imageSmoothingEnabled = false;
+    // night over the city, in whole pixels
+    const u = Math.max(4, Math.round(Math.min(w, h) / 150));
+    for (let i = 0; i < 90; i++) {
+      ctx.fillStyle = i % 7 ? "#4a4a66" : "#ffd21f";
+      ctx.fillRect(
+        ((i * 7919) % w) | 0,
+        (((i * 5303) % (h * 0.6)) | 0) + ((n + i) % 40 === 0 ? u : 0),
+        u,
+        u,
+      );
+    }
+    const phone = w < 700;
+    const cx = w / 2;
+    const big = Math.floor((phone ? w * 0.5 : Math.min(w * 0.24, h * 0.46)) / 16);
+    const base = phone ? h * 0.62 : h * 0.66;
+    const beat = (k) => (Math.floor(n / 3 + k) % 2 ? 0 : -u);
+    const small = Math.max(3, Math.floor(big * 0.62));
+    const at = (id, x, y, px, k) =>
+      sprite(
+        ctx,
+        id,
+        (n + k * 5) % 17 === 16 ? 1 : 0,
+        Math.round(x - px * 8),
+        Math.round(y - px * 16 + beat(k)),
+        px,
+      );
+    const off = phone ? 0.27 : 0.1;
+    at("olopa", cx - w * off + (phone ? 0 : h * 0.02), base - big * 3, small, 1);
+    at("pepe", cx + w * off + (phone ? 0 : h * 0.03), base - big * 3, small, 2);
+    at("obtainer", cx - w * off * 0.55, base - big * 7.5, small, 4);
+    at("omog", cx + w * off * 0.6, base - big * 7.5, small, 3);
+    at("ada", cx, base, big, 0);
+  };
+  let timer;
+  onView(crowd, (seen) => {
+    clearInterval(timer);
+    draw();
+    if (seen && !still) timer = setInterval(() => (n++, draw()), 150);
+  });
+  new ResizeObserver(draw).observe(crowd);
+  // the panel under the pointer opens a little
+  const tri = $(".tri");
+  if (matchMedia("(hover: hover)").matches)
+    $$(".t3", tri).forEach((p, i) => {
+      const [m1, m2] = [
+        ["39%", "69%"],
+        ["30%", "70%"],
+        ["31%", "61%"],
+      ][i];
+      p.addEventListener("pointerenter", () => {
+        tri.style.setProperty("--m1", m1);
+        tri.style.setProperty("--m2", m2);
+      });
+      tri.addEventListener("pointerleave", () => {
+        tri.style.removeProperty("--m1");
+        tri.style.removeProperty("--m2");
+      });
+    });
+}
+
+/* ── Labs, laid out like Studio: the held picture changes hands as each sheet reaches the middle ── */
+const plane = $("#plane");
+if (plane) {
+  const sheets = $$("#sheets > li");
+  let shown = -1;
+  const show = (i) => {
+    if (i === shown) return;
+    const li = sheets[i];
+    const el = document.createElement("div");
+    el.className = shown < 0 || still ? "plane" : "plane enter";
+    el.style.setProperty("--tint", li.style.getPropertyValue("--tint"));
+    const pic = new Image();
+    pic.src = li.dataset.img;
+    pic.alt = "";
+    el.append(pic, document.createElement("i"));
+    plane.append(el);
+    while (plane.children.length > 2) plane.firstElementChild.remove();
+    $("#plane-name").textContent = `( ${li.dataset.name} )`;
+    shown = i;
+  };
+  show(0);
+  const io = new IntersectionObserver(
+    (es) => es.forEach((e) => e.isIntersecting && show(sheets.indexOf(e.target))),
+    { rootMargin: "-50% 0px -50% 0px" },
+  );
+  sheets.forEach((s) => io.observe(s));
+}
