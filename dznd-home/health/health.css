@@ -1,0 +1,365 @@
+/* National Health Records, the working model. Uses the site's type and colours; every class starts with sys- */
+.sys {
+  --s-ink: #0d1512;
+  --s-quiet: #4d5954;
+  --s-rule: rgb(13 21 18 / 0.16);
+  --s-good: #00804a;
+  --s-bad: #d3261a;
+  position: relative;
+  max-width: 100rem;
+  margin-inline: auto;
+  color: var(--s-ink);
+  font-variant-numeric: tabular-nums;
+}
+.sys p,
+.sys ul,
+.sys h3,
+.sys h4 {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sys h3,
+.sys h4,
+.sys-tag b,
+.sys-parts b,
+.sys-clock b {
+  font-variation-settings: "wdth" 78;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+.sys-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.sys-top {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 33%;
+  pointer-events: none;
+}
+.sys h3 {
+  font-size: clamp(2rem, 3.7vw, 3.75rem);
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+}
+.sys-say {
+  margin-top: 1rem !important;
+  min-height: 2.6em;
+  font-size: clamp(1.0625rem, 1.45vw, 1.375rem);
+  line-height: 1.3;
+  color: var(--s-quiet);
+  text-wrap: balance;
+}
+.sys .is-bad,
+.sys .is-bad b {
+  color: var(--s-bad);
+}
+.sys .is-good b {
+  color: var(--s-good);
+}
+.sys-clock {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 36%;
+  font-size: 1.125rem;
+  color: var(--s-quiet);
+  pointer-events: none;
+}
+.sys-clock b {
+  font-size: clamp(2rem, 3.7vw, 3.75rem);
+  line-height: 0.94;
+  color: var(--s-ink);
+}
+.sys-clock small {
+  display: block;
+  min-height: 1.4em;
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+}
+.sys-stage {
+  position: relative;
+  aspect-ratio: 55 / 31;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.sys.is-ready .sys-stage {
+  opacity: 1;
+}
+.sys-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: manipulation;
+}
+.sys-tag,
+.sys-parts li {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+.sys-tag span,
+.sys-parts span {
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.3;
+  color: var(--s-quiet);
+}
+.sys-tag b {
+  display: block;
+  font-size: clamp(1.25rem, 1.75vw, 1.75rem);
+  line-height: 1;
+}
+.sys-tag b,
+.sys-tag span {
+  transform: translate(calc(-100% - 0.9rem), -1.9rem);
+  width: max-content;
+}
+.sys-tag {
+  width: 0;
+}
+.sys-tag b,
+.sys-tag span {
+  position: relative;
+}
+.sys-tag b,
+.sys-tag span {
+  margin-left: 0;
+}
+.sys-tag[data-tag="clinic"] b,
+.sys-tag[data-tag="clinic"] span {
+  transform: translate(0, 0.25rem);
+}
+.sys-parts li {
+  width: 10.5rem;
+  padding: calc(var(--drop, 3rem) + 0.4rem) 0 0;
+}
+.sys-parts li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: var(--drop, 3rem);
+  border-left: 1px solid rgb(13 21 18 / 0.35);
+}
+.sys-parts li:last-child {
+  width: 13rem;
+}
+.sys-parts b {
+  display: block;
+  font-size: 1.1875rem;
+  line-height: 1.2;
+}
+.sys-parts li:not(.is-now) span {
+  visibility: hidden;
+}
+.sys-parts .is-now b {
+  color: var(--s-good);
+}
+.sys-parts .is-now::before {
+  border-color: var(--s-good);
+}
+.sys-base {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1.25fr;
+  gap: clamp(1.5rem, 3.2vw, 3.5rem);
+  margin-top: 2rem;
+}
+.sys-base > div {
+  min-width: 0;
+  border-top: 2px solid var(--s-ink);
+  padding-top: 0.75rem;
+}
+.sys h4 {
+  margin-bottom: 0.75rem;
+  font-size: 1.375rem;
+  line-height: 1.1;
+}
+.sys h4 span {
+  margin-left: 0.4rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  font-variation-settings: "wdth" 100;
+  letter-spacing: 0;
+  color: var(--s-quiet);
+}
+.sys-cuts button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.sys-cuts li button {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--s-rule);
+  text-align: left;
+}
+.sys-cuts li b {
+  font-weight: 600;
+}
+.sys-cuts li span {
+  font-size: 0.875rem;
+  color: var(--s-quiet);
+}
+.sys-cuts li i {
+  margin-left: auto;
+  font-style: normal;
+  font-weight: 600;
+  color: var(--s-bad);
+}
+.sys-cuts [aria-pressed="true"] b {
+  color: var(--s-bad);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+.sys-cuts li [aria-pressed="true"] i {
+  color: var(--s-good);
+}
+.sys-cuts button:hover i,
+.sys-acts button:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+.sys-cuts button:focus-visible {
+  outline: 2px solid var(--s-ink);
+  outline-offset: 3px;
+}
+.sys-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+  padding-top: 0.5rem !important;
+}
+.sys-acts button {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  min-height: 2.75rem;
+  padding: 0;
+  font-weight: 600 !important;
+}
+.sys svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.sys svg text {
+  font-size: 14px;
+  font-weight: 600;
+  fill: var(--s-ink);
+}
+.sys svg .q {
+  font-size: 12px;
+  font-weight: 500;
+  fill: var(--s-quiet);
+}
+.sys svg .g {
+  fill: var(--s-good);
+}
+.sys svg .r {
+  fill: var(--s-bad);
+}
+.sys-foot {
+  margin-top: 1.5rem !important;
+  font-size: 0.8125rem;
+  color: var(--s-quiet);
+}
+@media (max-width: 1000px) {
+  .sys-base {
+    grid-template-columns: 1fr 1fr;
+  }
+  .sys-cuts {
+    grid-column: 1 / -1;
+  }
+  .sys-parts span,
+  .sys-tag span {
+    display: none;
+  }
+  .sys-parts b {
+    font-size: 0.9375rem;
+  }
+}
+@media (max-width: 700px) {
+  .sys-top,
+  .sys-clock {
+    position: static;
+    width: auto;
+  }
+  .sys-top {
+    padding-right: 6.5rem;
+  }
+  .sys-say {
+    min-height: 2.7em;
+    margin-right: -6.5rem !important;
+  }
+  .sys-clock {
+    position: absolute;
+    left: auto;
+    right: 0;
+    text-align: right;
+    font-size: 0.875rem;
+  }
+  .sys-clock b {
+    display: block;
+  }
+  .sys-clock small {
+    display: none;
+  }
+  .sys-stage {
+    aspect-ratio: auto;
+    height: 19rem;
+    height: min(19.5rem, 50svh);
+    mask-image: linear-gradient(transparent, #000 2.5rem, #000 calc(100% - 1.5rem), transparent);
+    margin-inline: calc(-1 * var(--gutter, 1rem));
+    overflow: hidden;
+  }
+  .sys-tag span {
+    display: none;
+  }
+  .sys-tag b {
+    font-size: 1rem;
+    text-shadow:
+      0 0 3px #fff,
+      0 0 3px #fff,
+      0 0 2px #fff,
+      0 0 2px #fff;
+    transform: translate(calc(-100% - 0.35rem), -1.1rem);
+  }
+  .sys-tag[data-tag="clinic"] {
+    display: none;
+  }
+  .sys-parts li {
+    --drop: 1.25rem;
+  }
+  .sys-parts span {
+    display: block;
+  }
+  .sys h4 span {
+    display: block;
+    margin: 0.3rem 0 0;
+  }
+  .sys-base {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 1rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sys-stage {
+    transition: none;
+  }
+}
