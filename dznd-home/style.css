@@ -1260,6 +1260,7 @@ button:hover > .arw {
   left: 50%;
   top: 0;
   height: 100%;
+  transform: translateZ(1.5px);
   transform-style: preserve-3d;
   pointer-events: none;
 }
