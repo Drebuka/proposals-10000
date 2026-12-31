@@ -1643,19 +1643,20 @@ dialog::backdrop {
 .a .bg {
   width: auto;
   max-width: none;
-  height: 100%;
-  left: -9%;
+  height: 124%;
+  top: -14%;
+  left: -14%;
   object-fit: cover;
-  opacity: 0.9;
+  opacity: 0.55;
 }
 .a i {
   background: linear-gradient(200deg, #2b46eb00 20%, #2b46ebcc 62%, #2b46eb 85%);
 }
 .a .obj {
   position: absolute;
-  left: 3%;
+  left: 0;
   bottom: 25%;
-  width: 25%;
+  width: min(30%, 60vh);
 }
 .c .art i {
   background: radial-gradient(circle at 78% 38%, #a5dc4a 0, transparent 46%);
@@ -1663,8 +1664,8 @@ dialog::backdrop {
 .c .obj {
   position: absolute;
   right: 0.5%;
-  bottom: 20%;
-  width: min(33%, 62vh);
+  bottom: 24%;
+  width: min(31%, 58vh);
   transition: transform 0.7s var(--house);
 }
 .c:hover .obj {
@@ -1715,9 +1716,8 @@ dialog::backdrop {
   filter: brightness(0) invert(1);
 }
 .c .mark {
-  width: 84%;
+  width: 78%;
   mix-blend-mode: normal;
-  filter: brightness(0) invert(1);
 }
 .ttl .play-btn {
   margin-top: 0.6rem;
