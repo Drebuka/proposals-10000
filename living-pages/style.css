@@ -1,0 +1,332 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+button {
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+img,
+video,
+canvas {
+  display: block;
+}
+figure {
+  margin: 0;
+}
+img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:root {
+  --ink: #121212;
+  --gutter: clamp(1rem, 2.6vw, 2.5rem);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-house: cubic-bezier(0.19, 1, 0.22, 1);
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+/*
+ * Living Pages, the viewer (components/living-pages/experience.tsx; DESIGN.md, "Living Pages: on white, with the
+ * book"). White, the house sans, everything on one centre line: the name, the book in the visitor's hand, one press.
+ * Then the camera, filling the screen.
+ */
+.living-page {
+  min-height: 100svh;
+  background: #fff;
+  color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+.living-page button {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+/* while the camera is on, the page under it never scrolls or rubber-bands */
+html:has(.living-page:is([data-phase="looking"], [data-phase="playing"])) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.living-paper {
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  align-items: center;
+  padding: max(1.25rem, env(safe-area-inset-top)) var(--gutter)
+    max(1.25rem, env(safe-area-inset-bottom));
+  text-align: center;
+  overflow: hidden;
+}
+.living-mark {
+  padding: 0.5rem;
+}
+.living-mark svg {
+  display: block;
+  width: auto;
+  height: 1.05rem;
+}
+.living-page h1 {
+  margin-top: clamp(0.75rem, 2.4svh, 2rem);
+  font-variation-settings: "wdth" 75;
+  font-weight: 700;
+  font-size: min(19.5vw, 13svh, 9rem);
+  line-height: 0.84;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* the book: the page inside lies flat, the cover is hinged on its spine and lifts as it is opened */
+.living-book {
+  --h: min(46svh, 104vw, 34rem);
+  position: relative;
+  width: calc(var(--h) * 2480 / 3509);
+  height: var(--h);
+  margin: auto;
+  perspective: 1500px;
+  perspective-origin: 60% 40%;
+}
+.living-book figure {
+  height: 100%;
+}
+.living-inside,
+.living-cover {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.living-inside {
+  background: #fff;
+  box-shadow:
+    1px 1px 0 #fff,
+    2px 2px 0 #c9ced6,
+    3px 3px 0 #fff,
+    4px 4px 0 #c9ced6,
+    0 0 0 1px rgb(18 18 18 / 0.08),
+    0 2.5rem 3.5rem -1.5rem rgb(20 34 60 / 0.42);
+}
+/* the cover's shade, falling across the page it is lifted from */
+.living-inside::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgb(14 24 44 / 0.5),
+    rgb(14 24 44 / 0.16) 70%,
+    transparent
+  );
+  transition: opacity 0.9s var(--ease-house);
+}
+.living-cover {
+  transform: rotateY(-24deg);
+  transform-origin: 0 50%;
+  transition:
+    transform 0.9s var(--ease-house),
+    opacity 0.35s linear 0.45s;
+}
+.living-page[data-phase="starting"] .living-cover {
+  opacity: 0;
+  transform: rotateY(-128deg);
+}
+.living-page[data-phase="starting"] .living-inside::after {
+  opacity: 0;
+}
+
+.living-words {
+  display: flex;
+  width: 100%;
+  max-width: 24rem;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 1.75rem;
+}
+.living-words p {
+  max-width: 19rem;
+  font-size: 1.0625rem;
+  line-height: 1.36;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.living-words h2 {
+  margin-bottom: 0.5rem;
+  font-variation-settings: "wdth" 75;
+  font-weight: 700;
+  font-size: 1.875rem;
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.living-begin {
+  width: 100%;
+  min-height: 4.25rem;
+  margin-top: 1.125rem;
+  background: var(--ink);
+  color: #fff;
+  font-variation-settings: "wdth" 75;
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  transition:
+    transform 0.16s var(--ease-out),
+    opacity 0.3s var(--ease-out);
+}
+.living-begin:active {
+  transform: scale(0.98);
+}
+.living-begin:disabled {
+  opacity: 0.35;
+}
+.living-text {
+  min-height: 2.75rem;
+  margin-top: 0.375rem;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+.living-words small {
+  margin-top: 0.125rem;
+  color: #5c5a57;
+  font-size: 0.8125rem;
+}
+
+/* the film alone, in the book's place */
+.living-film {
+  position: relative;
+  width: 100%;
+  max-width: 40rem;
+  margin: auto;
+  overflow: hidden;
+  background: var(--ink);
+}
+.living-film > video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-width: none;
+  height: auto;
+}
+.living-film > div {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: space-between;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.5), transparent);
+}
+
+/* when there is more than one printed page: choose the one in your hand */
+.living-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2.5rem 2rem;
+  margin: 2.5rem auto;
+}
+.living-list a {
+  display: grid;
+  width: min(60vw, 20rem);
+  gap: 1rem;
+  font-weight: 500;
+}
+
+/* the camera. The canvas shows it with the film on it; until the photograph is seen, the camera alone is there */
+.living-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+.living-page:is([data-phase="looking"], [data-phase="playing"]) .living-stage {
+  opacity: 1;
+  pointer-events: auto;
+}
+.living-stage > :is(video, canvas) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.living-stage > canvas {
+  visibility: hidden;
+}
+.living-page[data-phase="playing"] .living-stage > canvas {
+  visibility: visible;
+}
+.living-tap {
+  position: absolute;
+  inset: 0;
+}
+.living-top {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  padding: max(0.5rem, env(safe-area-inset-top)) 0.5rem 2.5rem;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 0.45), transparent);
+}
+.living-top button,
+.living-film button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+.living-says {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 5rem 1.5rem max(2.25rem, env(safe-area-inset-bottom));
+  background: linear-gradient(to top, rgb(0 0 0 / 0.6), transparent);
+  font-variation-settings: "wdth" 75;
+  font-weight: 700;
+  font-size: 1.75rem;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-out);
+}
+.living-says[data-on] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .living-paper .living-cover {
+    animation: living-lift 1.3s var(--ease-house) 0.35s backwards;
+  }
+}
+@keyframes living-lift {
+  from {
+    transform: rotateY(0);
+  }
+}
