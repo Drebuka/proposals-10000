@@ -92,7 +92,7 @@ if (opening) {
 }
 
 /* ── everything that moves with the scroll ── */
-const roads = $$(".scene, .walkway").map((el) => {
+const roads = $$(".scene").map((el) => {
   const svg = $(".road", el);
   return {
     el,
@@ -103,7 +103,6 @@ const roads = $$(".scene, .walkway").map((el) => {
   };
 });
 const floats = $$(".float img");
-const walk = $(".walk");
 const narrow = matchMedia("(max-width: 54rem)");
 
 /* on a narrow screen the road is laid again through the pictures as they stand there */
@@ -127,29 +126,21 @@ const lay = (r, i) => {
   const edge = parseFloat(getComputedStyle(r.host).paddingLeft) + STRIPE * 2 + 1;
   const lanes = { l: edge, r: W - edge };
   const items = $$("li", r.host);
-  const across = r.el.matches(".walkway");
-  const zones = across
-    ? // between one step and the next
-      items.slice(1).map((li, k) => ({
-        top: topIn(items[k], r.host) + items[k].offsetHeight,
-        bottom: topIn(li, r.host),
-        side: li.dataset.side,
-      }))
-    : items.flatMap((li) => {
-        const pics = $(".pics", li);
-        if (!pics) return [];
-        const top = topIn(pics, r.host);
-        return [{ top, bottom: top + pics.offsetHeight, side: li.dataset.side }];
-      });
-  const first = across || i === 0;
-  const last = across || !roads[i + 1]?.el.matches(".scene");
+  const zones = items.flatMap((li) => {
+    const pics = $(".pics", li);
+    if (!pics) return [];
+    const top = topIn(pics, r.host);
+    return [{ top, bottom: top + pics.offsetHeight, side: li.dataset.side }];
+  });
+  const first = i === 0;
+  const last = i === roads.length - 1;
   const { pts, marks } = weave({
     W,
     H,
     L: lanes.l,
     R: lanes.r,
     from: first ? W / 2 : lanes[$$("li", roads[i - 1].host).at(-1).dataset.side],
-    side: ($("header", r.host) ?? items[0]).dataset.side,
+    side: $("header", r.host).dataset.side,
     zones,
     end: last ? W / 2 : undefined,
     bend: BEND,
@@ -159,6 +150,59 @@ const lay = (r, i) => {
   const stripes = [...r.svg.querySelectorAll("path")].map((x) => x.getAttribute("stroke"));
   r.svg.innerHTML = road(pts, stripes, STRIPE, 24);
 };
+
+/* ── how it's handled: one stripe sets out, the rest join it on the way, and the whole road arrives ── */
+const walkway = $("#walkway");
+const way = walkway && JSON.parse(walkway.dataset.way);
+let stripes = [];
+let ways = [];
+let unit = 1;
+const layWay = () => {
+  const svg = $(".road", walkway);
+  let plan = way;
+  unit = svg.clientWidth / 1440;
+  let [W, H] = [1440, way.path.at(-1)[1]];
+  if (narrow.matches) {
+    unit = 1;
+    [W, H] = [walkway.clientWidth, walkway.clientHeight];
+    const items = $$("li", walkway);
+    const edge = parseFloat(getComputedStyle(walkway).paddingLeft) + STRIPE * 2 + 1;
+    const lanes = { l: edge, r: W - edge, m: W / 2 };
+    const path = [[W / 2, 0]];
+    items.forEach((li, i) => {
+      const before = i ? topIn(items[i - 1], walkway) + items[i - 1].offsetHeight : 0;
+      const y = (before + topIn(li, walkway)) / 2;
+      path.push([path.at(-1)[0], y], [lanes[li.dataset.side], y]);
+    });
+    path.push([W / 2, topIn(items.at(-1), walkway) - 14]);
+    plan = { ...way, path, w: STRIPE, R: 24, width: W, slack: 60 };
+  }
+  const { svg: lines, marks } = gather(plan);
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = lines;
+  stripes = $$("path", svg);
+  ways = marks;
+};
+const walkOn = (h) => {
+  if (!ways.length || still) return;
+  const r = walkway.getBoundingClientRect();
+  if (r.bottom < -200 || r.top > h + 200) return;
+  const down = (h * 0.72 - r.top) / unit;
+  stripes.forEach((s, i) => s.style.setProperty("--p", drawnAt(ways[i], down).toFixed(4)));
+};
+if (walkway) {
+  $$("li", walkway).forEach((li) => {
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        li.classList.add("in");
+        io.disconnect();
+      },
+      { rootMargin: "0px 0px -27% 0px" },
+    );
+    io.observe(li);
+  });
+}
 
 const onScroll = () => {
   const h = innerHeight;
@@ -178,13 +222,7 @@ const onScroll = () => {
       if (r.bottom > 0 && r.top < h)
         f.style.setProperty("--t", `${(r.top * Number(f.dataset.k)).toFixed(1)}px`);
     }
-  if (walk) {
-    const r = walk.getBoundingClientRect();
-    walk.style.setProperty(
-      "--p",
-      still ? 1 : Math.min(1, Math.max(0, (h * 0.9 - r.top) / (h * 0.55))).toFixed(3),
-    );
-  }
+  walkOn(h);
 };
 let queued = false;
 addEventListener(
@@ -202,11 +240,14 @@ addEventListener(
 addEventListener("resize", onScroll);
 const relay = new ResizeObserver(() => {
   roads.forEach(lay);
+  if (walkway) layWay();
   onScroll();
 });
 roads.forEach((r) => relay.observe(r.host));
+if (walkway) relay.observe(walkway);
 narrow.addEventListener("change", () => {
   roads.forEach(lay);
+  if (walkway) layWay();
   onScroll();
 });
 onScroll();
@@ -260,28 +301,48 @@ if (kit) {
       f.classList.toggle("on", f.dataset.class === id);
     });
     sets.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.class === id)));
+    kit.dispatchEvent(new Event("wear"));
+    swap();
+  };
+  /* a class with two hoodies shows one, then the other */
+  let swapping;
+  const swap = () => {
+    clearInterval(swapping);
+    const two = $("figure.on img + img", kit)?.closest("figure");
+    $$("figure.over", kit).forEach((f) => f.classList.remove("over"));
+    if (two && !still) swapping = setInterval(() => two.classList.toggle("over"), 6000);
   };
   const turn = () => {
     const at = sets.findIndex((b) => b.getAttribute("aria-pressed") === "true");
     wear(sets[(at + 1) % sets.length].dataset.class);
+    wait();
+  };
+  /* Lotus stays until its book has gone round */
+  const wait = () => {
+    const lotus = $(".sets [aria-pressed='true']", kit).dataset.class === "lotus";
+    timer = setTimeout(turn, lotus ? 12000 : 3800);
+  };
+  const choose = () => {
+    chosen = true;
+    clearTimeout(timer);
   };
   let chosen = still;
   onView(
     $(".kit-pics", kit),
     (seen) => {
-      clearInterval(timer);
+      clearTimeout(timer);
       if (seen) $$("img", kit).forEach((i) => (i.loading = "eager"));
-      if (seen && !chosen) timer = setInterval(turn, 3800);
+      if (seen && !chosen) wait();
     },
     { threshold: 0.35 },
   );
   sets.forEach((b) =>
     b.addEventListener("click", () => {
-      chosen = true;
-      clearInterval(timer);
+      choose();
       wear(b.dataset.class);
     }),
   );
+  $("#tome", kit)?.addEventListener("pointerdown", choose);
 }
 
 /* ── services: a card plays through its works, a tap opens them ── */

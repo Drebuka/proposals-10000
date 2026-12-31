@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="architectures.css" />
     <script src="architectures.js" defer></script>
+    <script src="yearbook.js" defer></script>
   </head>
   <body data-page="home">
     <header class="bar over">
@@ -1421,14 +1422,16 @@
                 />
               </figure>
               <figure data-class="lotus" style="--ground: #f6c945">
-                <img
-                  src="img/lotus-black.webp"
-                  alt="The Lotus ’26 hoodie in black"
-                  width="874"
-                  height="1280"
-                  loading="lazy"
-                  decoding="async"
-                />
+                <div class="tome" id="tome" role="img" aria-label="The Lotus ’26 yearbook, turning">
+                  <img
+                    src="img/yb-still.webp"
+                    alt=""
+                    width="509"
+                    height="824"
+                    loading="lazy"
+                    decoding="async"
+                  /><canvas aria-hidden="true"></canvas>
+                </div>
               </figure>
             </div>
             <div>
@@ -1457,6 +1460,13 @@
                   src="img/lotus-maroon.webp"
                   alt="The Lotus ’26 hoodie in maroon"
                   width="875"
+                  height="1280"
+                  loading="lazy"
+                  decoding="async"
+                /><img
+                  src="img/lotus-black.webp"
+                  alt="The Lotus ’26 hoodie in black"
+                  width="874"
                   height="1280"
                   loading="lazy"
                   decoding="async"

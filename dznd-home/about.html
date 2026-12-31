@@ -73,11 +73,7 @@
           DZND is a multidisciplinary design and technology company in Abuja, Nigeria.
         </h2>
         <div>
-          <p>
-            We design and engineer, and the same team does both. Our work has brought Elmina Castle
-            into people’s rooms in augmented reality. A robotic craft that finds and clears waste
-            from the sea is in development.
-          </p>
+          <p class="t-title">We design and engineer.</p>
           <p>
             We run a concierge model. We come in and handle it, from start to finish, so you can
             focus on what is more worthwhile to you. It can be one thing or the whole thing.
@@ -108,33 +104,57 @@
             delivery.
           </p>
         </header>
-        <div class="walkway" style="--s1: #e8112d; --s2: #1fb7a6; --s3: #f2a51f; --s4: #2b4367">
-          <svg class="road" aria-hidden="true" fill="none">
-            <path d="M21 -4L21 5" stroke="#e8112d" stroke-width="14.6" pathLength="1" />
-            <path d="M7 -4L7 5" stroke="#1fb7a6" stroke-width="14.6" pathLength="1" />
-            <path d="M-7 -4L-7 5" stroke="#f2a51f" stroke-width="14.6" pathLength="1" />
-            <path d="M-21 -4L-21 5" stroke="#2b4367" stroke-width="14.6" pathLength="1" />
+        <div
+          class="walkway"
+          id="walkway"
+          data-way='{"path":[[720,0],[720,150],[230,150],[230,620],[1210,620],[1210,1090],[230,1090],[230,1560],[1210,1560],[1210,2000],[720,2000],[720,2190]],"order":[1,2,0,3],"w":18,"R":64,"width":1440,"slack":190,"stripes":["#e8112d","#1fb7a6","#f2a51f","#2b4367"]}'
+        >
+          <svg class="road" aria-hidden="true" viewBox="0 0 1440 2190" fill="none">
+            <path
+              d="M729,0L729 86A73 73 0 0 1 656 159L294 159A55 55 0 0 0 239 214L239 556A55 55 0 0 0 294 611L1146 611A73 73 0 0 1 1219 684L1219 1026A73 73 0 0 1 1146 1099L294 1099A55 55 0 0 0 239 1154L239 1496A55 55 0 0 0 294 1551L1146 1551A73 73 0 0 1 1219 1624L1219 1936A73 73 0 0 1 1146 2009L784 2009A55 55 0 0 0 729 2064L729,2190"
+              stroke="#1fb7a6"
+              stroke-width="18.6"
+              pathLength="1"
+            />
+            <path
+              d="M-1440,629L1146 629A55 55 0 0 1 1201 684L1201 1026A55 55 0 0 1 1146 1081L294 1081A73 73 0 0 0 221 1154L221 1496A73 73 0 0 0 294 1569L1146 1569A55 55 0 0 1 1201 1624L1201 1936A55 55 0 0 1 1146 1991L784 1991A73 73 0 0 0 711 2064L711,2190"
+              stroke="#f2a51f"
+              stroke-width="18.6"
+              pathLength="1"
+            />
+            <path
+              d="M2880,1117L294 1117A37 37 0 0 0 257 1154L257 1496A37 37 0 0 0 294 1533L1146 1533A91 91 0 0 1 1237 1624L1237 1936A91 91 0 0 1 1146 2027L784 2027A37 37 0 0 0 747 2064L747,2190"
+              stroke="#e8112d"
+              stroke-width="18.6"
+              pathLength="1"
+            />
+            <path
+              d="M-1440,1587L1146 1587A37 37 0 0 1 1183 1624L1183 1936A37 37 0 0 1 1146 1973L784 1973A91 91 0 0 0 693 2064L693,2190"
+              stroke="#2b4367"
+              stroke-width="18.6"
+              pathLength="1"
+            />
           </svg>
           <ol class="walk">
-            <li data-side="l">
+            <li data-side="l" style="--y: 242">
               <h3>First conversation</h3>
               <p>Bring the problem, not a finished brief.</p>
             </li>
-            <li data-side="r">
+            <li data-side="r" style="--y: 712">
               <h3>Scope</h3>
               <p>
                 Tell us what has to change and what is already decided. We shape the rest with you.
               </p>
             </li>
-            <li data-side="l">
+            <li data-side="l" style="--y: 1182">
               <h3>Design</h3>
               <p>Every part of it, by one team: the look, the words, the screens, the object.</p>
             </li>
-            <li data-side="r">
+            <li data-side="r" style="--y: 1652">
               <h3>Build</h3>
               <p>The same team makes it: the site, the app, the print, the garment.</p>
             </li>
-            <li data-side="l">
+            <li data-side="m">
               <h3>Delivery</h3>
               <p>Finished, handed over and ready to use.</p>
             </li>
@@ -142,7 +162,7 @@
         </div>
         <p class="more">
           <a class="btn line" href="index.html#clients"
-            >See it done for five clients
+            >See how we’ve done it for clients
             <svg
               class="arw"
               aria-hidden="true"
