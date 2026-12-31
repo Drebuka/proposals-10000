@@ -232,7 +232,7 @@ button:hover > .arw {
   inset: 0 0 auto;
   z-index: 50;
   height: var(--nav-h);
-  background: rgb(255 255 255 / 0.92);
+  background: #fff;
   color: var(--ink);
   border-bottom: 1px solid var(--rule);
   transition:
@@ -507,6 +507,9 @@ button:hover > .arw {
 }
 
 /* clients, end to end */
+.clients {
+  container-type: inline-size;
+}
 .lead {
   display: grid;
   justify-items: center;
@@ -518,13 +521,13 @@ button:hover > .arw {
   margin: 2.25rem 0 3rem;
 }
 .lead-road {
-  width: calc(min(100vw, 110rem) / 1440 * 80);
+  width: calc(min(100cqw, 110rem) / 1440 * 80);
 }
 .lead-road path {
   stroke-dasharray: none;
 }
 .scene {
-  --u: calc(min(100vw, 110rem) / 1440);
+  --u: calc(min(100cqw, 110rem) / 1440);
   overflow: hidden;
 }
 .scene.black {
@@ -1184,6 +1187,9 @@ dialog::backdrop {
   gap: 0.6rem;
   font-size: 1rem;
 }
+.set > span {
+  line-height: 1.5rem;
+}
 .set output {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -1231,8 +1237,8 @@ dialog::backdrop {
 #steps li::before {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
+  left: -1px;
+  right: -1px;
   top: calc(var(--r) / 2 - 14px);
   height: 28px;
   background: linear-gradient(#e8112d 25%, #1fb7a6 25% 50%, #f2a51f 50% 75%, #2b4367 75%);
@@ -1341,7 +1347,7 @@ dialog::backdrop {
 .talk {
   display: grid;
   gap: 0.6rem;
-  align-content: end;
+  align-content: start;
   max-width: 44rem;
   height: 21rem;
   overflow-y: auto;
