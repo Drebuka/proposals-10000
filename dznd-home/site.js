@@ -229,6 +229,12 @@ $$("[data-start]").forEach((b) =>
 );
 $$("dialog").forEach((d) => d.addEventListener("click", (e) => e.target === d && d.close()));
 
+/* ── the room at the end: the lights come on as you reach it ── */
+$$(".door").forEach((door) => {
+  if (still) return door.classList.add("lit");
+  onView(door, (here) => here && door.classList.add("lit"), { rootMargin: "0px 0px -45% 0px" });
+});
+
 /* ── services: a card plays through its works, a tap opens them ── */
 $$(".svc").forEach((card) => {
   const win = $(".win", card);

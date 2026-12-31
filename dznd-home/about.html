@@ -223,10 +223,13 @@
       </section>
     </main>
     <button type="button" class="door" data-start="">
-      <img src="img/ator-evening.webp" alt="" loading="lazy" decoding="async" /><span
-        class="t-display"
-        >Start a project</span
-      >
+      <picture class="evening"
+        ><source media="(max-width: 48rem)" srcset="img/room-evening-tall.webp" />
+        <img src="img/room-evening.webp" alt="" loading="lazy" decoding="async" /></picture
+      ><picture class="day"
+        ><source media="(max-width: 48rem)" srcset="img/room-day-tall.webp" />
+        <img src="img/room-day.webp" alt="" loading="lazy" decoding="async" /></picture
+      ><span class="t-display">Start a project</span>
     </button>
     <footer class="foot dark">
       <div class="foot-top">
