@@ -139,6 +139,7 @@ export function LivingPageExperience({ page, cover, inside }) {
           _jsx("video", {
             ref: film,
             src: page.film.src,
+            crossOrigin: "anonymous",
             muted: true,
             loop: true,
             playsInline: true,

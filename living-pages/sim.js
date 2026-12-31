@@ -97,6 +97,7 @@
     return mul([(2 * F) / W, 0, 0, 0, (-2 * F) / H, 0, 0, 0, 1], mul(B, A));
   };
   const img = new Image();
+  img.crossOrigin = "anonymous";
   const ready = new Promise((ok) => (img.onload = ok));
   img.src = "spread.jpg";
   const t0 = performance.now();
