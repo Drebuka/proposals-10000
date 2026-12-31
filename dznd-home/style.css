@@ -1332,7 +1332,7 @@ dialog::backdrop {
   object-fit: cover;
 }
 
-/* the way in: our room, and an empty plinth for what comes next. The whole picture is the button */
+/* the way in: our room, and a closed box for what comes next. The whole picture is the button */
 .door {
   position: relative;
   display: block;
@@ -1340,6 +1340,7 @@ dialog::backdrop {
   height: min(88svh, 56.25vw);
   min-height: 20rem;
   overflow: hidden;
+  container-type: size;
   background: #e9eaec;
   color: var(--ink);
 }
@@ -1357,24 +1358,55 @@ dialog::backdrop {
 .door:is(:hover, :focus-visible) img {
   transform: scale(1.025);
 }
-.door span {
+/* the words and the two V's share the wall above the box: --lid is where its lid is, however the picture is cropped */
+.door .ask {
+  --lid: calc(78cqh - 15.75cqw);
   position: absolute;
-  inset: 17% 0 auto;
-  font-size: clamp(2.5rem, 8vw, 9rem);
-  text-align: center;
+  inset: 0 0 auto;
+  height: var(--lid);
+  padding-top: calc(var(--lid) * 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  font-size: min(8cqw, calc(var(--lid) * 0.36));
+}
+.door .t-display {
+  font-size: 1em;
+}
+.door svg {
+  width: max(0.72em, 3.25rem);
+  height: auto;
+}
+.door path {
+  animation: lead 3.2s ease-in-out infinite;
+}
+.door path + path {
+  animation-delay: 0.45s;
+}
+@keyframes lead {
+  0%,
+  70%,
+  100% {
+    opacity: 0.22;
+  }
+  20%,
+  42% {
+    opacity: 1;
+  }
 }
 .door:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: -8px;
 }
 /* the lights come on once, as you reach it */
-.door .day {
+.door :is(.day, svg) {
   transition: opacity 1.1s ease-out;
 }
-.door span {
+.door .ask {
   transition: color 0.8s ease-out;
 }
-.js .door:not(.lit) .day {
+.js .door:not(.lit) :is(.day, svg) {
   opacity: 0;
 }
 .js .door:not(.lit) {
@@ -2209,9 +2241,9 @@ dialog::backdrop {
   .door img {
     object-position: 50% 100%;
   }
-  .door span {
-    inset: 12% 0 auto;
-    font-size: 13vw;
+  .door .ask {
+    --lid: 54.5cqh;
+    font-size: 13cqw;
   }
   .bar {
     position: absolute;
