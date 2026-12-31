@@ -1828,40 +1828,20 @@ dialog::backdrop {
 }
 .ab-people {
   display: grid;
-  gap: clamp(5rem, 9vw, 9rem);
-  padding: 2rem var(--gutter) 9rem;
-}
-.person {
-  display: grid;
-  grid-template-columns: auto minmax(0, 32rem);
+  grid-template-columns: repeat(2, minmax(0, 24rem));
   justify-content: center;
-  align-items: center;
-  gap: clamp(3rem, 7vw, 7rem);
+  gap: 3.5rem clamp(3rem, 7vw, 7rem);
+  padding: 0 var(--gutter) 8rem;
+  text-align: center;
 }
-.person img {
-  width: min(66svh, 44vw);
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
+.ab-people .t-meta {
+  margin-top: 0.5rem;
+  color: var(--quiet);
 }
-.person:nth-child(even) {
-  grid-template-columns: minmax(0, 32rem) auto;
-}
-.person:nth-child(even) img {
-  order: 1;
-}
-.person h2 {
-  font-variation-settings: "wdth" 75;
-  font-weight: 600;
-  font-size: clamp(3.25rem, 6.4vw, 6.5rem);
-  line-height: 0.88;
-  letter-spacing: -0.035em;
-}
-.person .t-meta {
+.ab-people .t-lede {
   margin-top: 1.25rem;
-}
-.person .t-lede {
-  margin-top: 1.75rem;
   color: #38363a;
+  text-wrap: balance;
 }
 .ab-how {
   background: #f1f3f7;
@@ -2407,16 +2387,9 @@ dialog::backdrop {
   .ab-next {
     padding-block: 5rem;
   }
-  .person,
-  .person:nth-child(even) {
+  .ab-people {
     grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-  .person:nth-child(even) img {
-    order: 0;
-  }
-  .person img {
-    width: 100%;
+    padding-bottom: 5rem;
   }
   .ab-rooms {
     grid-template-columns: 1fr;
