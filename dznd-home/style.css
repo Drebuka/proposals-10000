@@ -1291,7 +1291,7 @@ dialog::backdrop {
 #steps button:hover i {
   transform: scale(1.06);
 }
-#steps .now i {
+#steps .busy i {
   background: #111;
 }
 #steps .did i {

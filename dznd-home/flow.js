@@ -64,7 +64,7 @@
   };
 
   const mark = (i, state) => {
-    steps[i].classList.remove("now", "did", "wait");
+    steps[i].classList.remove("busy", "did", "wait");
     if (state) steps[i].classList.add(state);
   };
   const label = (i) => {
@@ -82,7 +82,7 @@
       await change();
       if (id !== run) return;
     }
-    mark(i, "now");
+    mark(i, "busy");
     say("agent", "It’s back. Carrying on from here.");
     await wait(700);
   };
@@ -142,7 +142,7 @@
       );
       if (id !== run) return;
       if (a) return "Sorry, we can’t take this order today. Nothing was charged.";
-      mark(2, "now");
+      mark(2, "busy");
     },
     async (o, id) => {
       if (cut.has(3))
@@ -205,7 +205,7 @@
       if (id !== run) return;
       o.at = i;
       parcel.style.setProperty("--at", i);
-      mark(i, "now");
+      mark(i, "busy");
       await wait(800);
       while (stopped && id === run) await change();
       if (id !== run) return;
