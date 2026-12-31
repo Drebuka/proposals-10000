@@ -1386,17 +1386,23 @@ dialog::backdrop {
 .talk .customer {
   justify-self: start;
 }
-.talk .agent {
+.talk .agent,
+.talk .reply {
   justify-self: end;
   background: #111;
   color: #fff;
 }
-.talk .agent > b {
+.talk .agent > b,
+.talk .reply > b {
   color: #b9b9bd;
 }
 .talk .owner {
   justify-self: end;
   background: #ffe9b8;
+}
+.talk .reply button {
+  background: #fff;
+  color: #111;
 }
 .talk .owner > b {
   color: #6b5200;

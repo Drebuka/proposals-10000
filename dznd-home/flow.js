@@ -34,7 +34,12 @@
   const say = (who, text, choices) => {
     const el = document.createElement("div");
     el.className = who;
-    const names = { customer: "Customer", agent: "Agent", owner: "To you" };
+    const names = {
+      customer: "Customer",
+      agent: "Agent",
+      owner: "To you",
+      reply: "To the customer",
+    };
     if (names[who]) {
       const b = document.createElement("b");
       b.textContent = names[who];
@@ -111,7 +116,7 @@
       }
       if (o.qty > STOCK) {
         const a = await say(
-          "customer",
+          "reply",
           `The shop has ${STOCK} today. Take ${STOCK} on Friday and the other ${o.qty - STOCK} next week?`,
           ["Yes, that works", "No, leave it"],
         );
@@ -167,7 +172,7 @@
         await wait(900);
       }
       say(
-        "customer",
+        "reply",
         o.split
           ? `Paid, thank you. ${STOCK} vases arrive on Friday and the rest next week.`
           : `Paid, thank you. Your ${o.qty === 1 ? "vase arrives" : "vases arrive"} on Friday.`,
@@ -215,16 +220,13 @@
         mark(i, "wait");
         await wait(500);
         if (id !== run) return;
-        say("customer", no);
+        say("reply", no);
         return finish("The order is closed, and written down with the reason.");
       }
       mark(i, "did");
     }
     await wait(600);
-    if (id === run)
-      finish(
-        cut.size ? "Done, even with something broken." : "Done, end to end. You didn’t touch it.",
-      );
+    if (id === run) finish(cut.size ? "Done, even with something broken." : "Done, end to end.");
   };
 
   go.addEventListener("click", start);
