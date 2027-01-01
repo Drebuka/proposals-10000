@@ -1586,7 +1586,7 @@ dialog::backdrop {
   break-inside: avoid;
   margin-bottom: 2rem;
 }
-.works.wall {
+.works.hung {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1rem 1.25rem;
@@ -3018,7 +3018,7 @@ dialog::backdrop {
   .works {
     columns: 2;
   }
-  .works.wall {
+  .works.hung {
     grid-template-columns: 1fr 1fr;
   }
   .trusted ul {
@@ -3427,7 +3427,7 @@ dialog::backdrop {
     columns: 1;
     margin: 3rem 0;
   }
-  .works.wall {
+  .works.hung {
     grid-template-columns: 1fr;
   }
   .offers {
