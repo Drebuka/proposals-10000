@@ -35,8 +35,10 @@
     return d;
   };
   const lives = async (name) => {
-    const all = await Promise.all([dns(name, "A"), dns(name, "AAAA")]);
-    return all.some((d) => d.Answer?.some((a) => a.type === 1 || a.type === 28));
+    const all = await Promise.allSettled([dns(name, "A"), dns(name, "AAAA")]);
+    if (all.some((d) => d.value?.Answer?.some((a) => a.type === 1 || a.type === 28))) return true;
+    if (all.some((d) => d.reason)) throw new Error("names");
+    return false;
   };
   /** How long the site took to answer over a secure connection, or null when the browser was refused. */
   const opens = async (host) => {
@@ -51,7 +53,8 @@
   /** The domain you pay for: shop.name.com belongs to name.com. An address that points elsewhere is asked about by its parent. */
   const owner = async (host) => {
     for (let name = host; name.includes("."); name = name.slice(name.indexOf(".") + 1)) {
-      const d = await dns(name, "SOA");
+      const d = await dns(name, "SOA").catch(() => null);
+      if (!d) return name;
       const points = d.Answer?.some((a) => a.type === 5);
       const zone = (points ? [] : [...(d.Answer ?? []), ...(d.Authority ?? [])]).find(
         (a) => a.type === 6,
@@ -76,7 +79,9 @@
       .find(([ends]) => ends.includes(ending))?.[1]
       .find((u) => u.startsWith("https:"));
     if (!base) throw new Error("no register");
-    return (await ask(`${base.replace(/\/?$/, "/")}domain/${encodeURIComponent(name)}`)).json();
+    const page = `${base.replace(/\/?$/, "/")}domain/${encodeURIComponent(name)}`;
+    // a busy register often answers the second time
+    return (await ask(page).catch(() => ask(page))).json();
   };
   const day = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
@@ -197,9 +202,9 @@
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const host = read(input.value.trim());
-    if (!host) return tell("Type a website, like yourbusiness.com.", true);
     const mine = ++run;
     clear();
+    if (!host) return tell("Type a website, like yourbusiness.com.", true);
     tell(`Listening to ${host}…`);
     box.classList.add("busy");
     button.disabled = true;
