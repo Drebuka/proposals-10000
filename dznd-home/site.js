@@ -282,9 +282,13 @@ const label = () => {
   const tag = {
     name: text("projectName"),
     what: said("disciplineIds"),
-    when: [said("timeline"), said("budget"), f.express.checked ? "Urgent" : ""]
+    when: [
+      said("scale"),
+      [said("timeline"), said("budget")].filter(Boolean).join(", "),
+      f.express.checked ? "Urgent" : "",
+    ]
       .filter(Boolean)
-      .join(". "),
+      .join("\n"),
     who: [text("name"), text("phone")].filter(Boolean).join(", "),
   };
   Object.entries(tag).forEach(([k, v]) => ($(`[data-tag="${k}"]`).textContent = v));

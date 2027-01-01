@@ -1708,17 +1708,17 @@ dialog::backdrop {
 .asks.two {
   grid-template-columns: 1fr 1fr;
 }
-.field span {
+#brief .field span {
   display: block;
   margin-bottom: 0.4rem;
   font-weight: 500;
 }
-.field i {
+#brief .field i {
   font-style: normal;
   font-weight: 400;
   color: var(--quiet);
 }
-.field :is(input, textarea) {
+#brief .field :is(input, textarea) {
   display: block;
   width: 100%;
   min-height: 3.25rem;
@@ -1732,10 +1732,10 @@ dialog::backdrop {
   resize: none;
   field-sizing: content;
 }
-.field :is(input, textarea):focus {
+#brief .field :is(input, textarea):focus {
   outline: 2px solid var(--navy);
 }
-.field [aria-invalid="true"] {
+#brief .field [aria-invalid="true"] {
   outline: 2px solid #c1121f;
 }
 .trap {
@@ -1815,10 +1815,10 @@ dialog::backdrop {
 #brief > section > .tick {
   margin-top: 0.5rem;
 }
-.more {
+.extra {
   margin-top: 1.25rem;
 }
-.more summary {
+.extra summary {
   width: fit-content;
   padding: 0.5rem 0;
   font-weight: 500;
@@ -1827,7 +1827,7 @@ dialog::backdrop {
   cursor: pointer;
   list-style: none;
 }
-.more summary::-webkit-details-marker {
+.extra summary::-webkit-details-marker {
   display: none;
 }
 .small {
@@ -1863,20 +1863,29 @@ dialog::backdrop {
 .crate img {
   width: 100%;
 }
+.crate .query {
+  position: absolute;
+  left: 40%;
+  top: 38.28%;
+  width: 20.71%;
+}
+.query:has(+ .tag.on) {
+  opacity: 0;
+}
 .tag {
   position: absolute;
   left: 23.5%;
-  top: 33.5%;
+  top: 34%;
   display: grid;
   grid-template-rows: auto auto 1fr auto;
   gap: 1.6cqw;
   width: 53%;
-  height: 45%;
+  height: 43.5%;
   padding: 3.6cqw;
   overflow: hidden;
   background: #fff;
   color: #111;
-  font-size: 2.9cqw;
+  font-size: 3.3cqw;
   line-height: 1.25;
   opacity: 0;
   transform: rotate(-5deg) scale(1.25);
@@ -1895,7 +1904,7 @@ dialog::backdrop {
   -webkit-line-clamp: 2;
   font-variation-settings: "wdth" 75;
   font-weight: 600;
-  font-size: 7.6cqw;
+  font-size: 8.6cqw;
   line-height: 0.95;
   letter-spacing: -0.025em;
   overflow-wrap: anywhere;
@@ -1911,6 +1920,7 @@ dialog::backdrop {
 }
 .tag [data-tag="when"] {
   align-self: end;
+  white-space: pre-line;
 }
 .tag :empty {
   display: none;
@@ -1950,7 +1960,7 @@ dialog::backdrop {
   margin-top: 1.5rem;
   overflow-wrap: anywhere;
 }
-.ways {
+.sent-ways {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
@@ -2152,7 +2162,7 @@ dialog::backdrop {
 .selling img {
   width: 100%;
 }
-.selling .own {
+.selling .home {
   left: 6%;
   top: 14%;
   width: 46%;
@@ -3474,7 +3484,7 @@ dialog::backdrop {
   .selling {
     aspect-ratio: 4 / 5;
   }
-  .selling .own {
+  .selling .home {
     left: 6%;
     top: 8%;
     width: 78%;
