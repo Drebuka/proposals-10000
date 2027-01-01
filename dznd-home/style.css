@@ -2177,9 +2177,9 @@ dialog::backdrop {
   width: 38%;
 }
 .selling .gate {
-  right: 6%;
-  top: 10%;
-  width: 17%;
+  right: 5%;
+  top: 19%;
+  width: 20%;
 }
 .js .selling :is(.ticket, .gate) {
   opacity: 0;
@@ -2196,8 +2196,8 @@ dialog::backdrop {
 /* the press on the site's own Tickets button */
 .press {
   position: absolute;
-  left: 86.1%;
-  top: 5.6%;
+  left: 85.1%;
+  top: 7.4%;
   width: 9%;
   aspect-ratio: 1;
   border: 3px solid #fff;
