@@ -261,8 +261,7 @@
         }),
       ),
     );
-    closeup.showModal();
-    closeup.scrollTo(0, 0);
+    window.over.open(closeup);
   });
 
   one.addEventListener("change", () => {

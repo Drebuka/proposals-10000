@@ -9,6 +9,83 @@ const onView = (el, fn, options) => {
   io.observe(el);
 };
 
+/* ── what opens over a page (a service, a page of the book, Start a project) is a step in the browser's history ──
+ * Back, on the page, in the browser or on the phone, goes one step and lands exactly where you were. Close goes all
+ * the way out. state.over holds what is open, lowest first: its id, and n, how many steps back it began. */
+const over = {
+  get stack() {
+    return history.state?.over ?? [];
+  },
+  url(stack) {
+    const named = stack.find((l) => l.id.startsWith("svc-"));
+    return location.pathname + location.search + (named ? `#${named.id}` : "");
+  },
+  /** Opens a dialog over the page. `more` is kept with the step, and comes back to `draw`. */
+  open(box, more = {}) {
+    if (box.open) return;
+    const stack = [...over.stack, { id: box.id, n: 1 }];
+    history.pushState({ ...more, over: stack }, "", over.url(stack));
+    over.show(box);
+  },
+  /** One more step inside the top dialog. */
+  on(more) {
+    const stack = over.stack.map((l, i, all) => (i === all.length - 1 ? { ...l, n: l.n + 1 } : l));
+    history.pushState({ ...more, over: stack, inside: true }, "", over.url(stack));
+  },
+  show(box) {
+    box.showModal();
+    if (box.matches(".full, .closeup")) box.scrollTop = 0;
+  },
+  /** Close: this dialog and anything over it, and every step they took. */
+  leave(box) {
+    const stack = over.stack;
+    const at = stack.findIndex((l) => l.id === box.id);
+    if (at < 0) return box.close();
+    const gone = stack.slice(at).reverse();
+    const steps = gone.reduce((n, l) => n + l.n, 0);
+    gone.forEach((l) => document.getElementById(l.id)?.close());
+    if (steps) history.go(-steps);
+    else history.replaceState(null, "", over.url([]));
+  },
+  /** Back: one step. Something opened straight from another page goes back to that page. */
+  back(box) {
+    const top = over.stack.at(-1);
+    const here = document.referrer.startsWith(location.origin + "/") && history.length > 1;
+    if (top?.n || (top && here)) history.back();
+    else over.leave(box);
+  },
+  /** Makes what is open match the step the browser is on. */
+  sync(state) {
+    const ids = (state?.over ?? []).map((l) => l.id);
+    $$("dialog[open]")
+      .reverse()
+      .forEach((d) => ids.includes(d.id) || d.close());
+    ids.forEach((id) => {
+      const box = document.getElementById(id);
+      if (box && !box.open) over.show(box);
+    });
+    if (ids.at(-1) === "start") over.draw?.(state);
+  },
+};
+window.over = over;
+addEventListener("popstate", (e) => over.sync(e.state));
+$$("dialog").forEach((d) => {
+  let esc = false;
+  d.addEventListener("keydown", (e) => (esc = e.key === "Escape"));
+  /* Esc closes. A phone's back gesture arrives here too, and goes one step */
+  d.addEventListener("cancel", (e) => {
+    if (e.target !== d) return;
+    e.preventDefault();
+    over[esc ? "leave" : "back"](d);
+    esc = false;
+  });
+  d.addEventListener("click", (e) => {
+    const out = e.target.closest("[data-out]")?.dataset.out;
+    if (out === "back") over.back(d);
+    else if (out || e.target === d) over.leave(d);
+  });
+});
+
 /* ── a link to a section: the page stays on it while the type and pictures above settle, until you move ── */
 const goal = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
 if (goal && !goal.matches("dialog")) {
@@ -330,7 +407,7 @@ const go = (to) => {
   const at = steps[to].dataset.step;
   steps.forEach((s, i) => (s.hidden = i !== to));
   startBox.classList.toggle("sent", at === "sent");
-  $("#start-back").hidden = !to || at === "sent";
+  $("#start-back").hidden = at === "sent";
   $("#start-next").textContent = at === "reach" ? "Send to DZND" : "Continue";
   const h = $("h2", steps[to]);
   h.id ||= `start-${at}`;
@@ -400,11 +477,22 @@ briefForm.addEventListener("submit", (e) => {
   }
   /* the preview has nowhere to send to: the live page posts these same answers to /api/inquiries/submit here */
   if (steps[step].dataset.step === "reach") $("#sent-to").textContent = text("phone");
+  over.on({ step: step + 1 });
   go(step + 1);
 });
-$("#start-back").addEventListener("click", () => go(step - 1));
-$("#start-close").addEventListener("click", () => startBox.close());
-$("#start-done").addEventListener("click", () => startBox.close());
+/* Back: the question before, then wherever the box was opened from */
+$("#start-back").addEventListener("click", () => {
+  if (!step || history.state?.inside) return over.back(startBox);
+  history.replaceState({ ...history.state, step: step - 1 }, "");
+  go(step - 1);
+});
+over.draw = ({ step: to = 0 }) => {
+  /* what was sent isn't asked again */
+  if (startBox.matches(".sent")) over.leave(startBox);
+  else if (to !== step) go(to);
+};
+$("#start-close").addEventListener("click", () => over.leave(startBox));
+$("#start-done").addEventListener("click", () => over.leave(startBox));
 $("#start-copy").addEventListener("click", async (e) => {
   const b = e.currentTarget;
   try {
@@ -438,12 +526,11 @@ $$("[data-start]").forEach((b) =>
         i.checked = i.value === b.dataset.start || keeps;
       });
     label();
-    startBox.showModal();
-    go(b.dataset.start ? 0 : step);
+    const from = b.dataset.start ? 0 : step;
+    over.open(startBox, { step: from });
+    go(from);
   }),
 );
-$$("dialog").forEach((d) => d.addEventListener("click", (e) => e.target === d && d.close()));
-
 /* ── the room at the end: the lights come on as you reach it ── */
 $$(".door").forEach((door) => {
   if (still) return door.classList.add("lit");
@@ -510,29 +597,42 @@ if (kit) {
 /* ── services: a card plays through its works, a tap opens them ── */
 $$(".svc").forEach((card) => {
   const win = $(".win", card);
-  const items = $$("img, em", win);
+  const items = $$("img, em, video", win);
   let at = 0;
   let timer;
   const show = (i) => {
     items[at].classList.remove("on");
+    items[at].pause?.();
     at = i;
     items[at].classList.add("on");
     if (items[at].dataset.n) win.dataset.now = items[at].dataset.n;
   };
   items[0].classList.add("on");
+  /* a clip gets longer than a picture, so you see it move */
+  const wait = () => {
+    const stay = items[at].matches("video") ? 2600 : 780;
+    timer = setTimeout(() => {
+      const next = (at + 1) % items.length;
+      if (items[next].tagName !== "IMG" || items[next].complete) {
+        show(next);
+        if (!still) items[next].play?.().catch(() => {});
+      }
+      wait();
+    }, stay);
+  };
   const play = () => {
-    items.forEach((i) => i.dataset.src && !i.getAttribute("src") && (i.src = i.dataset.src));
+    items.forEach((i) => {
+      if (i.dataset.src && !i.getAttribute("src")) i.src = i.dataset.src;
+      if (i.dataset.film && !i.src) [i.poster, i.src] = [i.dataset.poster, i.dataset.film];
+    });
     if (items.length < 2) return;
     win.classList.add("moving");
     if (items[0].dataset.n) win.dataset.now = items[at].dataset.n;
-    clearInterval(timer);
-    timer = setInterval(() => {
-      const next = (at + 1) % items.length;
-      if (items[next].tagName !== "IMG" || items[next].complete) show(next);
-    }, 780);
+    clearTimeout(timer);
+    wait();
   };
   const rest = () => {
-    clearInterval(timer);
+    clearTimeout(timer);
     win.classList.remove("moving");
     show(0);
   };
@@ -546,20 +646,21 @@ $$(".svc").forEach((card) => {
   card.addEventListener("click", () => open(card.dataset.s));
 });
 function open(id) {
-  const box = $(`#svc-${id}`);
-  if (!box || box.open) return;
-  box.showModal();
-  box.scrollTop = 0;
-  history.replaceState(null, "", `#svc-${id}`);
+  over.open($(`#svc-${id}`));
 }
-$$(".full").forEach((d) =>
-  d.addEventListener("close", () =>
-    history.replaceState(null, "", location.pathname + location.search),
-  ),
+/* a clip plays only while you can see it, and stays on its first frame where motion is turned down */
+$$(".works .film").forEach((v) =>
+  onView(v, (seen) => {
+    if (!seen || still) return v.pause();
+    v.src ||= v.dataset.film;
+    v.play().catch(() => {});
+  }),
 );
-if (location.hash.startsWith("#svc-")) {
-  $("#services")?.scrollIntoView();
-  open(location.hash.slice(5));
+if (history.state?.over) over.sync(history.state);
+else if (location.hash.startsWith("#svc-") && $(location.hash)?.matches("dialog")) {
+  $("#services").scrollIntoView();
+  history.replaceState({ over: [{ id: location.hash.slice(1), n: 0 }] }, "");
+  over.sync(history.state);
 }
 
 /* ── PLAY's characters ── */
