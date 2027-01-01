@@ -1644,6 +1644,7 @@ dialog::backdrop {
 }
 #brief h2 {
   max-width: 14ch;
+  text-wrap: balance;
   outline: 0;
 }
 #brief h2 + .t-lede {
@@ -1760,11 +1761,8 @@ dialog::backdrop {
   position: relative;
   display: inline-flex;
   align-items: center;
-  margin: 0 0.5rem 0 -0.75rem;
+  margin: 0 0.5rem 0.5rem 0;
   cursor: pointer;
-}
-.choices label + label {
-  margin-left: 0;
 }
 .choices input {
   position: absolute;
@@ -1782,6 +1780,7 @@ dialog::backdrop {
   line-height: 1;
   letter-spacing: -0.015em;
   white-space: nowrap;
+  background: #eef1f6;
   transition:
     background-color 0.18s,
     color 0.18s;
@@ -1796,14 +1795,14 @@ dialog::backdrop {
 }
 @media (hover: hover) {
   .choices label:hover :not(:checked) + span {
-    background: #eef1f6;
+    background: #dfe5ee;
   }
 }
 .choices.scale label {
   display: flex;
   width: fit-content;
   gap: 0.75rem;
-  margin: 0 0 0.35rem -0.75rem;
+  margin: 0 0 0.5rem;
 }
 .choices.scale span {
   font-size: clamp(1.75rem, 3vw, 2.5rem);
@@ -1875,17 +1874,17 @@ dialog::backdrop {
 .tag {
   position: absolute;
   left: 23.5%;
-  top: 34%;
+  top: 31.5%;
   display: grid;
   grid-template-rows: auto auto 1fr auto;
   gap: 1.6cqw;
   width: 53%;
-  height: 43.5%;
+  height: 50%;
   padding: 3.6cqw;
   overflow: hidden;
   background: #fff;
   color: #111;
-  font-size: 3.3cqw;
+  font-size: 3.1cqw;
   line-height: 1.25;
   opacity: 0;
   transform: rotate(-5deg) scale(1.25);
@@ -1904,8 +1903,8 @@ dialog::backdrop {
   -webkit-line-clamp: 2;
   font-variation-settings: "wdth" 75;
   font-weight: 600;
-  font-size: 8.6cqw;
-  line-height: 0.95;
+  font-size: 7.4cqw;
+  line-height: 1;
   letter-spacing: -0.025em;
   overflow-wrap: anywhere;
 }
@@ -1916,11 +1915,16 @@ dialog::backdrop {
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 4;
+  -webkit-line-clamp: 2;
 }
 .tag [data-tag="when"] {
   align-self: end;
-  white-space: pre-line;
+  white-space: pre;
+}
+.tag [data-tag="who"] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .tag :empty {
   display: none;

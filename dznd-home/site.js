@@ -283,10 +283,10 @@ const label = () => {
     name: text("projectName"),
     what: said("disciplineIds"),
     when: [
-      said("scale"),
-      [said("timeline"), said("budget")].filter(Boolean).join(", "),
-      f.express.checked ? "Urgent" : "",
+      [said("scale"), f.express.checked ? "urgent" : ""],
+      [said("timeline"), said("budget")],
     ]
+      .map((l) => l.filter(Boolean).join(", "))
       .filter(Boolean)
       .join("\n"),
     who: [text("name"), text("phone")].filter(Boolean).join(", "),
