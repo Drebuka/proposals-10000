@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="health/health.css" />
     <script src="health/health.js" defer></script>
     <script src="yearbook.js" defer></script>
+    <script src="vitals.js" defer></script>
   </head>
   <body data-page="home">
     <header class="bar over">
@@ -70,59 +71,113 @@
             class="on"
             fetchpriority="high"
           /><img
-            src=""
+            data-src="img/hero-yearbook.webp"
+            data-tall="img/hero-yearbook-tall.webp"
+            alt=""
+            style="object-position: 70% 30%"
+            data-drift="1"
+            data-room="Objects"
+            data-what="Lotus ’26, yearbook"
+            data-href="index.html#campaigns"
+          /><img
+            data-src="img/hero-posters.webp"
+            data-tall="img/hero-posters-tall.webp"
+            alt=""
+            style="object-position: 50% 0%"
+            data-drift="2"
+            data-room="Studio"
+            data-what="Posters for Kilogbede Records, Kilo’s Kubicle and XcroTrust"
+            data-href="index.html#svc-content"
+          /><img
+            data-src="img/hero-ator.webp"
+            data-tall="img/hero-ator-tall.webp"
+            alt=""
+            style="object-position: 60% 30%"
+            data-drift="3"
+            data-room="Studio"
+            data-what="Ator, a house in the evening"
+            data-href="index.html#svc-motion"
+          /><img
+            data-src="img/hero-wick.webp"
+            data-tall="img/hero-wick-tall.webp"
+            alt=""
+            style="object-position: 80% 20%"
+            data-drift="0"
+            data-room="Studio"
+            data-what="Wick, a character"
+            data-href="index.html#svc-characters"
+          /><img
             data-src="img/hero-lotus.webp"
             alt=""
             style="object-position: 50% 72%"
             data-drift="1"
+            data-room="Studio"
+            data-what="Lotus ’26, set branding"
+            data-href="https://dznd.studio/studio/lotus-26"
           /><img
-            src=""
             data-src="img/hero-eventos.webp"
             alt=""
             style="object-position: 50% 40%"
             data-drift="2"
+            data-room="Labs"
+            data-what="eventOS, identity"
+            data-href="https://dznd.studio/studio/eventos-identity-system"
           /><img
-            src=""
             data-src="img/hero-eximius.webp"
             alt=""
             style="object-position: 50% 45%"
             data-drift="3"
+            data-room="Objects"
+            data-what="Eximius ’25, yearbook"
+            data-href="https://dznd.studio/objects"
           /><img
-            src=""
             data-src="img/hero-xcrotrust.webp"
             alt=""
             style="object-position: 55% 52%"
             data-drift="0"
+            data-room="Studio"
+            data-what="XcroTrust, escrow payments"
+            data-href="https://dznd.studio/studio/xcrotrust"
           /><img
-            src=""
             data-src="img/hero-living.webp"
             alt=""
             style="object-position: 60% 70%"
             data-drift="1"
+            data-room="Labs"
+            data-what="Living Pages, augmented reality publishing"
+            data-href="https://dznd.studio/labs/living-pages"
           /><img
-            src=""
             data-src="img/hero-fayawood.webp"
             alt=""
             style="object-position: 50% 40%"
             data-drift="2"
+            data-room="Studio"
+            data-what="Fayawood, packaging"
+            data-href="https://dznd.studio/studio/fayawood"
           /><img
-            src=""
             data-src="img/hero-same-house.webp"
             alt=""
             style="object-position: 50% 50%"
             data-drift="3"
+            data-room="Studio"
+            data-what="Same House Records, label identity"
+            data-href="https://dznd.studio/studio/same-house-records"
           /><img
-            src=""
             data-src="img/hero-kiro.webp"
             alt=""
             style="object-position: 50% 40%"
             data-drift="0"
+            data-room="Studio"
+            data-what="Kiro, NutriFlux’s mascot"
+            data-href="https://dznd.studio/studio/nutriflux"
           /><img
-            src=""
             data-src="img/hero-vytagrid.webp"
             alt=""
             style="object-position: 50% 45%"
             data-drift="1"
+            data-room="Studio"
+            data-what="Vytagrid, healthcare branding"
+            data-href="https://dznd.studio/studio/vytagrid"
           /><i class="light"></i><i class="veil"></i>
         </div>
         <div class="front">
@@ -3276,6 +3331,119 @@
 
       <section class="tools" id="free-tools">
         <h2 class="t-room">Free tools</h2>
+        <div class="vitals" id="vitals">
+          <h3 class="t-room">Site Health</h3>
+          <p class="t-lede">
+            Is the padlock good? When does your domain run out? Could someone fake your email? Type
+            your website and see.
+          </p>
+          <form novalidate>
+            <label class="sr" for="vitals-url">Your website</label>
+            <div class="field">
+              <input
+                id="vitals-url"
+                type="text"
+                inputmode="url"
+                autocomplete="url"
+                autocapitalize="none"
+                spellcheck="false"
+                placeholder="yourbusiness.com"
+                aria-describedby="vitals-msg"
+              /><button class="btn">Check its health</button>
+            </div>
+          </form>
+          <div class="monitor">
+            <p class="t-title" id="vitals-msg" role="status"></p>
+            <ol>
+              <li data-beat="padlock" style="--i: 0">
+                <svg viewBox="0 0 240 120" preserveAspectRatio="none" aria-hidden="true">
+                  <path
+                    class="pulse"
+                    pathLength="1"
+                    d="M0 72H62q10-16 20 0h12l7 10 14-74 15 102 10-38h16q14-26 28 0H240"
+                  />
+                  <path class="flat" pathLength="1" d="M0 72H240" />
+                </svg>
+                <h4 class="t-label">Padlock</h4>
+                <b></b><small></small>
+              </li>
+              <li data-beat="www" style="--i: 1">
+                <svg viewBox="0 0 240 120" preserveAspectRatio="none" aria-hidden="true">
+                  <path
+                    class="pulse"
+                    pathLength="1"
+                    d="M0 72H62q10-16 20 0h12l7 10 14-74 15 102 10-38h16q14-26 28 0H240"
+                  />
+                  <path class="flat" pathLength="1" d="M0 72H240" />
+                </svg>
+                <h4 class="t-label">With www</h4>
+                <b></b><small></small>
+              </li>
+              <li data-beat="domain" style="--i: 2">
+                <svg viewBox="0 0 240 120" preserveAspectRatio="none" aria-hidden="true">
+                  <path
+                    class="pulse"
+                    pathLength="1"
+                    d="M0 72H62q10-16 20 0h12l7 10 14-74 15 102 10-38h16q14-26 28 0H240"
+                  />
+                  <path class="flat" pathLength="1" d="M0 72H240" />
+                </svg>
+                <h4 class="t-label">Domain</h4>
+                <b></b><small></small>
+              </li>
+              <li data-beat="email" style="--i: 3">
+                <svg viewBox="0 0 240 120" preserveAspectRatio="none" aria-hidden="true">
+                  <path
+                    class="pulse"
+                    pathLength="1"
+                    d="M0 72H62q10-16 20 0h12l7 10 14-74 15 102 10-38h16q14-26 28 0H240"
+                  />
+                  <path class="flat" pathLength="1" d="M0 72H240" />
+                </svg>
+                <h4 class="t-label">Email</h4>
+                <b></b><small></small>
+              </li>
+              <li data-beat="safety" style="--i: 4">
+                <svg viewBox="0 0 240 120" preserveAspectRatio="none" aria-hidden="true">
+                  <path
+                    class="pulse"
+                    pathLength="1"
+                    d="M0 72H62q10-16 20 0h12l7 10 14-74 15 102 10-38h16q14-26 28 0H240"
+                  />
+                  <path class="flat" pathLength="1" d="M0 72H240" />
+                </svg>
+                <h4 class="t-label">Safety</h4>
+                <b></b><small></small>
+              </li>
+            </ol>
+          </div>
+          <div class="after" hidden>
+            <button type="button" class="btn" data-start="digital">
+              Have DZND fix it
+              <svg
+                class="arw"
+                aria-hidden="true"
+                viewBox="0 0 28 10"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.2"
+              >
+                <path d="M0 5H26M21 1l5 4-5 4" />
+              </svg></button
+            ><a class="btn line" href="check.html"
+              >Now check how it looks
+              <svg
+                class="arw"
+                aria-hidden="true"
+                viewBox="0 0 28 10"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.2"
+              >
+                <path d="M0 5H26M21 1l5 4-5 4" /></svg
+            ></a>
+          </div>
+        </div>
         <div class="bench">
           <article>
             <div class="demo looking" aria-hidden="true">

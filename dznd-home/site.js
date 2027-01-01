@@ -112,23 +112,12 @@ $$("[data-mode]").forEach((b) =>
 /* ── the opening: one piece at a time dissolves into the next ── */
 const opening = $(".opening");
 if (opening) {
-  const names = [
-    ["", "", ""],
-    ["Studio", "Lotus ’26, set branding", "/studio/lotus-26"],
-    ["Labs", "eventOS, identity", "/studio/eventos-identity-system"],
-    ["Objects", "Eximius ’25, yearbook", "/objects"],
-    ["Studio", "XcroTrust, escrow payments", "/studio/xcrotrust"],
-    ["Labs", "Living Pages, augmented reality publishing", "/labs/living-pages"],
-    ["Studio", "Fayawood, packaging", "/studio/fayawood"],
-    ["Studio", "Same House Records, label identity", "/studio/same-house-records"],
-    ["Studio", "Kiro, NutriFlux’s mascot", "/studio/nutriflux"],
-    ["Studio", "Vytagrid, healthcare branding", "/studio/vytagrid"],
-  ];
   const pics = $$(".wall img", opening);
   const now = $("#now");
+  const upright = matchMedia("(max-aspect-ratio: 4 / 5)");
   const load = (i) => {
     const p = pics[i % pics.length];
-    if (!p.getAttribute("src")) p.src = p.dataset.src;
+    if (!p.getAttribute("src")) p.src = (upright.matches && p.dataset.tall) || p.dataset.src;
     return p;
   };
   let at = 0;
@@ -142,10 +131,10 @@ if (opening) {
     at = to;
     load(to + 1);
     setTimeout(() => {
-      const [room, what, href] = names[to];
+      const { room = "", what = "", href } = p.dataset;
       $("b", now).textContent = room;
       $("span", now).textContent = what;
-      if (href) now.href = `https://dznd.studio${href}`;
+      if (href) now.href = href;
     }, 900);
   };
   load(1);
@@ -648,6 +637,13 @@ $$(".svc").forEach((card) => {
 function open(id) {
   over.open($(`#svc-${id}`));
 }
+/* the opening's caption can lead to a service on this same page */
+$("#now")?.addEventListener("click", (e) => {
+  const id = e.currentTarget.hash.match(/^#svc-(.+)/)?.[1];
+  if (!id) return;
+  e.preventDefault();
+  open(id);
+});
 /* a clip plays only while you can see it, and stays on its first frame where motion is turned down */
 $$(".works .film").forEach((v) =>
   onView(v, (seen) => {
