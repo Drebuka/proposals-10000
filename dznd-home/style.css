@@ -3443,11 +3443,10 @@ dialog::backdrop {
     columns: 1;
   }
   .choices.scale label {
-    flex-wrap: wrap;
-    gap: 0 0.75rem;
-  }
-  .choices.scale small {
-    padding-left: 0.75rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+    margin-bottom: 1rem;
   }
   .go {
     flex-wrap: wrap;
