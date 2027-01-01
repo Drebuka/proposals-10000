@@ -55,6 +55,20 @@
     const name = at?.name.replace(/\.$/, "").toLowerCase() ?? "";
     return name.includes(".") && (host === name || host.endsWith("." + name)) ? name : host;
   };
+  /** The register that holds a name, from the public list of registers, and what it says about it. */
+  let registers;
+  const register = async (name) => {
+    registers ??= ask("https://data.iana.org/rdap/dns.json", { cache: "default" }).then((r) =>
+      r.json(),
+    );
+    registers.catch(() => (registers = undefined));
+    const ending = name.split(".").pop();
+    const base = (await registers).services
+      .find(([ends]) => ends.includes(ending))?.[1]
+      .find((u) => u.startsWith("https:"));
+    if (!base) throw new Error("no register");
+    return (await ask(`${base.replace(/\/?$/, "/")}domain/${encodeURIComponent(name)}`)).json();
+  };
   const day = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
   /* ── the five beats: each gives [state, what we found, what to do] ── */
@@ -82,8 +96,7 @@
       : good("Both ways in work.", `${bare}, with www and without.`);
   };
   const domain = async ({ domain: name }) => {
-    const r = await ask(`https://rdap.org/domain/${encodeURIComponent(name)}`);
-    const d = await r.json();
+    const d = await register(name);
     const end = new Date(d.events?.find((e) => e.eventAction === "expiration")?.eventDate ?? NaN);
     if (Number.isNaN(+end)) throw new Error("no date");
     const left = (end - Date.now()) / 864e5;

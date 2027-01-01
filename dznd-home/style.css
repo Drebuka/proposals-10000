@@ -377,6 +377,13 @@ button:hover > .arw {
 .wall img:first-child {
   filter: none;
 }
+/* posters are never cut: they keep the screen's width, and their own ground runs on below */
+.wall img.whole {
+  bottom: auto;
+  height: auto;
+  transform: scale(1);
+  box-shadow: 0 60vh #d5dae3;
+}
 .light {
   position: absolute;
   width: 90vmax;
