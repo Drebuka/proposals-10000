@@ -1588,7 +1588,7 @@ dialog::backdrop {
 }
 .works.wall {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 1rem 1.25rem;
 }
 .works :is(img, video) {
@@ -3018,6 +3018,9 @@ dialog::backdrop {
   .works {
     columns: 2;
   }
+  .works.wall {
+    grid-template-columns: 1fr 1fr;
+  }
   .trusted ul {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -3423,6 +3426,9 @@ dialog::backdrop {
   .works {
     columns: 1;
     margin: 3rem 0;
+  }
+  .works.wall {
+    grid-template-columns: 1fr;
   }
   .offers {
     flex-direction: column;
