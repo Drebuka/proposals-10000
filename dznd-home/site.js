@@ -265,19 +265,174 @@ $$(".scene li").forEach((li) => {
   $$(".pic, .cap", li).forEach((x) => io.observe(x));
 });
 
-/* ── start a project ── */
+/* ── start a project: one question at a time, and the box's label fills in with the answers ── */
 const startBox = $("#start");
-const goLink = $("#start-go");
-const brief = () => {
-  const picked = $$("input:checked", startBox).map((i) => i.value);
-  goLink.href = `mailto:hello@dznd.studio?subject=${encodeURIComponent("Start a project")}${picked.length ? `&body=${encodeURIComponent(`I need this handled: ${picked.join(", ")}.\n\n`)}` : ""}`;
+const briefForm = $("#brief");
+const steps = $$("[data-step]", briefForm);
+const KEEP = "dznd:start";
+const f = briefForm.elements;
+const all = (name) => $$(`[name="${name}"]:checked`, briefForm);
+const say = (i) => i.nextElementSibling.textContent;
+const said = (name) => all(name).map(say).join(", ");
+const text = (name) => f[name].value.trim();
+let step = 0;
+let touched = false;
+
+const label = () => {
+  const tag = {
+    name: text("projectName"),
+    what: said("disciplineIds"),
+    when: [said("timeline"), said("budget"), f.express.checked ? "Urgent" : ""]
+      .filter(Boolean)
+      .join(". "),
+    who: [text("name"), text("phone")].filter(Boolean).join(", "),
+  };
+  Object.entries(tag).forEach(([k, v]) => ($(`[data-tag="${k}"]`).textContent = v));
+  $(".tag").classList.toggle("on", Object.values(tag).some(Boolean));
+  /* only the pieces of what was picked */
+  const picked = all("disciplineIds").map((i) => i.value);
+  const lists = $$("#pieces fieldset");
+  lists.forEach((l) => {
+    l.hidden = !picked.includes(l.dataset.for);
+    if (l.hidden) $$("input", l).forEach((i) => (i.checked = false));
+  });
+  $("#pieces").hidden = lists.every((l) => l.hidden);
 };
-startBox.addEventListener("change", brief);
+
+/* what stops a step, and the field to fix */
+const missing = {
+  what: () =>
+    !all("disciplineIds").length && ["Pick at least one, or Not sure yet.", "disciplineIds"],
+  project: () =>
+    (!text("projectName") && ["Give the project or your company a name.", "projectName"]) ||
+    (!text("goal") && ["Say what it should do for you. One line is enough.", "goal"]),
+  size: () => !all("scale").length && ["Pick the closest size.", "scale"],
+  when: () =>
+    (!all("timeline").length && ["Pick when you need it.", "timeline"]) ||
+    (!all("budget").length && ["Pick a range, or Let’s talk about it.", "budget"]),
+  reach: () =>
+    (!text("name") && ["Add your name.", "name"]) ||
+    (!/^[+()\d\s-]{7,}$/.test(text("phone")) && ["Add a phone number we can call.", "phone"]) ||
+    (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text("email")) && ["Check the email address.", "email"]),
+};
+const clear = () => {
+  $("#start-err").textContent = "";
+  $$("[aria-invalid]", briefForm).forEach((i) => i.removeAttribute("aria-invalid"));
+};
+const go = (to) => {
+  clear();
+  briefForm.classList.toggle("back", to < step);
+  step = to;
+  const at = steps[to].dataset.step;
+  steps.forEach((s, i) => (s.hidden = i !== to));
+  startBox.classList.toggle("sent", at === "sent");
+  $("#start-back").hidden = !to || at === "sent";
+  $("#start-next").textContent = at === "reach" ? "Send to DZND" : "Continue";
+  const h = $("h2", steps[to]);
+  h.id ||= `start-${at}`;
+  startBox.setAttribute("aria-labelledby", h.id);
+  steps[to].scrollTop = 0;
+  h.focus({ preventScroll: true });
+};
+const keep = () => {
+  try {
+    sessionStorage.setItem(KEEP, JSON.stringify([...new FormData(briefForm)]));
+  } catch {
+    /* kept only while this page is open */
+  }
+};
+const restart = () => {
+  briefForm.reset();
+  touched = false;
+  label();
+  keep();
+  go(0);
+};
+const written = () =>
+  [
+    ["Project", text("projectName")],
+    ["What it should do", text("goal")],
+    ["Anything else", text("details")],
+    ["Needs", said("disciplineIds")],
+    [
+      "Pieces",
+      all("services")
+        .map((i) => `${i.dataset.group}: ${i.value}`)
+        .join(", "),
+    ],
+    ["Size", said("scale")],
+    ["Around it", said("capabilities")],
+    ["When", said("timeline") + (f.express.checked ? ", urgent" : "")],
+    ["Budget", said("budget")],
+    ["Name", text("name")],
+    ["Company", text("company")],
+    ["Phone", text("phone")],
+    ["Email", text("email")],
+  ]
+    .filter(([, v]) => v)
+    .map((l) => l.join(": "))
+    .join("\n");
+
+briefForm.addEventListener("input", (e) => {
+  touched = true;
+  const { name, value, checked } = e.target;
+  /* "Not sure yet" stands alone */
+  if (name === "disciplineIds" && checked)
+    all(name).forEach((i) => {
+      if ((i.value === "multiple-not-sure") !== (value === "multiple-not-sure")) i.checked = false;
+    });
+  clear();
+  label();
+  keep();
+});
+briefForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const stop = missing[steps[step].dataset.step]?.();
+  if (stop) {
+    const field = $(`[name="${stop[1]}"]`, briefForm);
+    $("#start-err").textContent = stop[0];
+    field.setAttribute("aria-invalid", "true");
+    return field.focus();
+  }
+  /* the preview has nowhere to send to: the live page posts these same answers to /api/inquiries/submit here */
+  if (steps[step].dataset.step === "reach") $("#sent-to").textContent = text("phone");
+  go(step + 1);
+});
+$("#start-back").addEventListener("click", () => go(step - 1));
+$("#start-close").addEventListener("click", () => startBox.close());
+$("#start-done").addEventListener("click", () => startBox.close());
+$("#start-copy").addEventListener("click", async (e) => {
+  const b = e.currentTarget;
+  try {
+    await navigator.clipboard.writeText(written());
+    b.textContent = "Copied";
+  } catch {
+    b.textContent = "Your browser blocked the copy";
+  }
+  setTimeout(() => (b.textContent = "Copy your brief"), 2000);
+});
+startBox.addEventListener("close", () => startBox.matches(".sent") && restart());
+try {
+  JSON.parse(sessionStorage.getItem(KEEP) ?? "[]").forEach(([name, value]) => {
+    touched = true;
+    const i = $$(`[name="${name}"]`, briefForm);
+    const box = i.find((x) => x.value === value && x.type !== "text");
+    if (box && /radio|checkbox/.test(box.type)) box.checked = true;
+    else if (i[0] && !/radio|checkbox/.test(i[0].type)) i[0].value = value;
+  });
+} catch {
+  /* a fresh start */
+}
+label();
 $$("[data-start]").forEach((b) =>
   b.addEventListener("click", () => {
-    $$("input", startBox).forEach((i) => (i.checked = i.dataset.id === b.dataset.start));
-    brief();
+    const pick = $$("[name=disciplineIds]", briefForm);
+    /* from a card: that service is already ticked, and anything you have answered stays */
+    if (!touched) pick.forEach((i) => (i.checked = i.value === b.dataset.start));
+    else pick.filter((i) => i.value === b.dataset.start).forEach((i) => (i.checked = true));
+    label();
     startBox.showModal();
+    go(b.dataset.start ? 0 : step);
   }),
 );
 $$("dialog").forEach((d) => d.addEventListener("click", (e) => e.target === d && d.close()));
@@ -893,6 +1048,22 @@ if (paste) {
       clearTimeout(timer);
       if (seen) step();
     });
+}
+
+/* ── Free tools: a ticket is pressed on your own site, sold, and let in at the door ── */
+const selling = $(".selling");
+if (selling) {
+  const acts = ["pressed", "sold", "in"];
+  if (still) selling.classList.add(...acts);
+  else
+    onView(
+      selling,
+      (seen) => {
+        if (!seen || selling.matches(".pressed")) return;
+        acts.forEach((a, i) => setTimeout(() => selling.classList.add(a), 500 + i * 700));
+      },
+      { threshold: 0.5 },
+    );
 }
 
 /* ── DZND Check's first screen: it isn't open yet, so it says so and sends nothing ── */

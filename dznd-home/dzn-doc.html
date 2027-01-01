@@ -223,68 +223,1132 @@
         />
       </svg>
     </footer>
-    <dialog id="start" aria-labelledby="start-h">
-      <form method="dialog"><button class="close t-label" value="x">Close</button></form>
-      <h2 id="start-h" class="t-head">What do you need handled?</h2>
-      <div class="picks">
-        <label
-          ><input type="checkbox" value="Brand &amp; Identity" data-id="brand" /><span
-            >Brand &amp; Identity</span
-          ></label
-        ><label
-          ><input type="checkbox" value="Digital Products" data-id="digital" /><span
-            >Digital Products</span
-          ></label
-        ><label
-          ><input type="checkbox" value="Motion &amp; Visual" data-id="motion" /><span
-            >Motion &amp; Visual</span
-          ></label
-        ><label
-          ><input type="checkbox" value="Content &amp; Comms" data-id="content" /><span
-            >Content &amp; Comms</span
-          ></label
-        ><label
-          ><input type="checkbox" value="Characters &amp; Mascots" data-id="characters" /><span
-            >Characters &amp; Mascots</span
-          ></label
-        ><label
-          ><input type="checkbox" value="Production &amp; Print" data-id="production" /><span
-            >Production &amp; Print</span
-          ></label
-        ><label
-          ><input type="checkbox" value="Apparel &amp; Merchandise" data-id="apparel" /><span
-            >Apparel &amp; Merchandise</span
-          ></label
-        ><label
-          ><input type="checkbox" value="Advanced Services" data-id="premium" /><span
-            >Advanced Services</span
-          ></label
-        ><label
-          ><input type="checkbox" value="Campaigns &amp; Art Direction" data-id="campaigns" /><span
-            >Campaigns &amp; Art Direction</span
-          ></label
-        ><label
-          ><input type="checkbox" value="Scaling &amp; Strategy" data-id="scaling" /><span
-            >Scaling &amp; Strategy</span
-          ></label
-        ><label
-          ><input type="checkbox" value="Agents and automated workflows" data-id="agents" /><span
-            >Agents and automated workflows</span
-          ></label
-        >
+    <dialog id="start" aria-labelledby="start-what">
+      <form id="brief" novalidate>
+        <div class="bar-in">
+          <button type="button" class="t-label" id="start-back" hidden>Back</button
+          ><button type="button" class="t-label" id="start-close">Close</button>
+        </div>
+        <section data-step="what">
+          <h2 class="t-head" id="start-what" tabindex="-1">What do you need handled?</h2>
+          <div class="picks">
+            <label
+              ><input type="checkbox" name="disciplineIds" value="brand" /><span
+                >Brand &amp; Identity</span
+              ></label
+            ><label
+              ><input type="checkbox" name="disciplineIds" value="digital" /><span
+                >Digital Products</span
+              ></label
+            ><label
+              ><input type="checkbox" name="disciplineIds" value="motion" /><span
+                >Motion &amp; Visual</span
+              ></label
+            ><label
+              ><input type="checkbox" name="disciplineIds" value="content" /><span
+                >Content &amp; Comms</span
+              ></label
+            ><label
+              ><input type="checkbox" name="disciplineIds" value="characters" /><span
+                >Characters &amp; Mascots</span
+              ></label
+            ><label
+              ><input type="checkbox" name="disciplineIds" value="production" /><span
+                >Production &amp; Print</span
+              ></label
+            ><label
+              ><input type="checkbox" name="disciplineIds" value="apparel" /><span
+                >Apparel &amp; Merchandise</span
+              ></label
+            ><label
+              ><input type="checkbox" name="disciplineIds" value="premium" /><span
+                >Advanced Services</span
+              ></label
+            ><label
+              ><input type="checkbox" name="disciplineIds" value="campaigns" /><span
+                >Campaigns &amp; Art Direction</span
+              ></label
+            ><label
+              ><input type="checkbox" name="disciplineIds" value="scaling" /><span
+                >Scaling &amp; Strategy</span
+              ></label
+            ><label
+              ><input type="checkbox" name="disciplineIds" value="agents" /><span
+                >Agents and automated workflows</span
+              ></label
+            ><label
+              ><input type="checkbox" name="disciplineIds" value="multiple-not-sure" /><span
+                >Not sure yet</span
+              ></label
+            >
+          </div>
+        </section>
+        <section data-step="project" hidden>
+          <h2 class="t-head" tabindex="-1">Tell us about it.</h2>
+          <p class="t-lede">Bring the problem, not a finished brief.</p>
+          <div class="asks">
+            <label class="field"
+              ><span>Project or company name</span><input name="projectName" autocomplete="off"
+            /></label>
+            <label class="field"
+              ><span>What should it do for you?</span><textarea name="goal" rows="2"></textarea>
+            </label>
+            <label class="field"
+              ><span>Anything else we should know? <i>Optional</i></span
+              ><textarea name="details" rows="2"></textarea>
+            </label>
+          </div>
+        </section>
+        <section data-step="size" hidden>
+          <h2 class="t-head" tabindex="-1">How big is it?</h2>
+          <fieldset class="choices scale">
+            <legend class="t-label">Size</legend>
+            <label
+              ><input type="radio" name="scale" value="focused" /><span>One thing</span
+              ><small>One outcome, done properly</small></label
+            ><label
+              ><input type="radio" name="scale" value="multi" /><span>Several things</span
+              ><small>Connected pieces, one project</small></label
+            ><label
+              ><input type="radio" name="scale" value="system" /><span>The whole system</span
+              ><small>A full brand, product or campaign</small></label
+            >
+          </fieldset>
+          <details class="more" id="pieces">
+            <summary>Name the pieces</summary>
+            <div class="small">
+              <fieldset data-for="brand">
+                <legend>Brand &amp; Identity</legend>
+                <label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Brand identity"
+                    data-group="Brand &amp; Identity"
+                  /><span>Brand identity</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Brand strategy &amp; positioning"
+                    data-group="Brand &amp; Identity"
+                  /><span>Brand strategy &amp; positioning</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Naming &amp; verbal identity"
+                    data-group="Brand &amp; Identity"
+                  /><span>Naming &amp; verbal identity</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Logo design &amp; logo systems"
+                    data-group="Brand &amp; Identity"
+                  /><span>Logo design &amp; logo systems</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Visual identity system"
+                    data-group="Brand &amp; Identity"
+                  /><span>Visual identity system</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Typography &amp; colour system"
+                    data-group="Brand &amp; Identity"
+                  /><span>Typography &amp; colour system</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Brand guidelines"
+                    data-group="Brand &amp; Identity"
+                  /><span>Brand guidelines</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Brand collateral"
+                    data-group="Brand &amp; Identity"
+                  /><span>Brand collateral</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Packaging identity"
+                    data-group="Brand &amp; Identity"
+                  /><span>Packaging identity</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Brand refresh / rebrand"
+                    data-group="Brand &amp; Identity"
+                  /><span>Brand refresh / rebrand</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Launch identity rollout"
+                    data-group="Brand &amp; Identity"
+                  /><span>Launch identity rollout</span></label
+                >
+              </fieldset>
+              <fieldset data-for="digital">
+                <legend>Digital Products</legend>
+                <label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Web design"
+                    data-group="Digital Products"
+                  /><span>Web design</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Web development"
+                    data-group="Digital Products"
+                  /><span>Web development</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="UI &amp; UX design"
+                    data-group="Digital Products"
+                  /><span>UI &amp; UX design</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Product design"
+                    data-group="Digital Products"
+                  /><span>Product design</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="E-commerce development"
+                    data-group="Digital Products"
+                  /><span>E-commerce development</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Website strategy &amp; information architecture"
+                    data-group="Digital Products"
+                  /><span>Website strategy &amp; information architecture</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Mobile app design"
+                    data-group="Digital Products"
+                  /><span>Mobile app design</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Mobile / web app development"
+                    data-group="Digital Products"
+                  /><span>Mobile / web app development</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Portals &amp; dashboards"
+                    data-group="Digital Products"
+                  /><span>Portals &amp; dashboards</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Digital design systems"
+                    data-group="Digital Products"
+                  /><span>Digital design systems</span></label
+                >
+              </fieldset>
+              <fieldset data-for="motion">
+                <legend>Motion &amp; Visual</legend>
+                <label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Creative direction"
+                    data-group="Motion &amp; Visual"
+                  /><span>Creative direction</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Motion graphics"
+                    data-group="Motion &amp; Visual"
+                  /><span>Motion graphics</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="2D animation"
+                    data-group="Motion &amp; Visual"
+                  /><span>2D animation</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="3D animation"
+                    data-group="Motion &amp; Visual"
+                  /><span>3D animation</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Explainer videos"
+                    data-group="Motion &amp; Visual"
+                  /><span>Explainer videos</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Title sequences"
+                    data-group="Motion &amp; Visual"
+                  /><span>Title sequences</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Social motion assets"
+                    data-group="Motion &amp; Visual"
+                  /><span>Social motion assets</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Product animation"
+                    data-group="Motion &amp; Visual"
+                  /><span>Product animation</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Video editing &amp; post-production"
+                    data-group="Motion &amp; Visual"
+                  /><span>Video editing &amp; post-production</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Campaign motion toolkit"
+                    data-group="Motion &amp; Visual"
+                  /><span>Campaign motion toolkit</span></label
+                >
+              </fieldset>
+              <fieldset data-for="content">
+                <legend>Content &amp; Comms</legend>
+                <label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Content strategy"
+                    data-group="Content &amp; Comms"
+                  /><span>Content strategy</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Copywriting &amp; messaging"
+                    data-group="Content &amp; Comms"
+                  /><span>Copywriting &amp; messaging</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Photography"
+                    data-group="Content &amp; Comms"
+                  /><span>Photography</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Videography"
+                    data-group="Content &amp; Comms"
+                  /><span>Videography</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Social content systems"
+                    data-group="Content &amp; Comms"
+                  /><span>Social content systems</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Editorial design"
+                    data-group="Content &amp; Comms"
+                  /><span>Editorial design</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Art direction"
+                    data-group="Content &amp; Comms"
+                  /><span>Art direction</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Campaign content"
+                    data-group="Content &amp; Comms"
+                  /><span>Campaign content</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Brand storytelling"
+                    data-group="Content &amp; Comms"
+                  /><span>Brand storytelling</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Content templates &amp; toolkits"
+                    data-group="Content &amp; Comms"
+                  /><span>Content templates &amp; toolkits</span></label
+                >
+              </fieldset>
+              <fieldset data-for="characters">
+                <legend>Characters &amp; Mascots</legend>
+                <label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Mascot design"
+                    data-group="Characters &amp; Mascots"
+                  /><span>Mascot design</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Character systems"
+                    data-group="Characters &amp; Mascots"
+                  /><span>Character systems</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Pixel art"
+                    data-group="Characters &amp; Mascots"
+                  /><span>Pixel art</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="3D rendering"
+                    data-group="Characters &amp; Mascots"
+                  /><span>3D rendering</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Card design"
+                    data-group="Characters &amp; Mascots"
+                  /><span>Card design</span></label
+                >
+              </fieldset>
+              <fieldset data-for="production">
+                <legend>Production &amp; Print</legend>
+                <label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Packaging design &amp; production"
+                    data-group="Production &amp; Print"
+                  /><span>Packaging design &amp; production</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Print collateral"
+                    data-group="Production &amp; Print"
+                  /><span>Print collateral</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Editorial / publication production"
+                    data-group="Production &amp; Print"
+                  /><span>Editorial / publication production</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Signage &amp; wayfinding"
+                    data-group="Production &amp; Print"
+                  /><span>Signage &amp; wayfinding</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Environmental graphics"
+                    data-group="Production &amp; Print"
+                  /><span>Environmental graphics</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Large-format print"
+                    data-group="Production &amp; Print"
+                  /><span>Large-format print</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Event / exhibition graphics"
+                    data-group="Production &amp; Print"
+                  /><span>Event / exhibition graphics</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Promotional materials"
+                    data-group="Production &amp; Print"
+                  /><span>Promotional materials</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Production artwork &amp; prepress"
+                    data-group="Production &amp; Print"
+                  /><span>Production artwork &amp; prepress</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Vendor / print coordination"
+                    data-group="Production &amp; Print"
+                  /><span>Vendor / print coordination</span></label
+                >
+              </fieldset>
+              <fieldset data-for="apparel">
+                <legend>Apparel &amp; Merchandise</legend>
+                <label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Apparel &amp; merchandise"
+                    data-group="Apparel &amp; Merchandise"
+                  /><span>Apparel &amp; merchandise</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Apparel graphics"
+                    data-group="Apparel &amp; Merchandise"
+                  /><span>Apparel graphics</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Garment design direction"
+                    data-group="Apparel &amp; Merchandise"
+                  /><span>Garment design direction</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Merchandise systems"
+                    data-group="Apparel &amp; Merchandise"
+                  /><span>Merchandise systems</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Capsule / collection design"
+                    data-group="Apparel &amp; Merchandise"
+                  /><span>Capsule / collection design</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Uniforms"
+                    data-group="Apparel &amp; Merchandise"
+                  /><span>Uniforms</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Accessories"
+                    data-group="Apparel &amp; Merchandise"
+                  /><span>Accessories</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Sample development"
+                    data-group="Apparel &amp; Merchandise"
+                  /><span>Sample development</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Production sourcing"
+                    data-group="Apparel &amp; Merchandise"
+                  /><span>Production sourcing</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Lookbook / product presentation"
+                    data-group="Apparel &amp; Merchandise"
+                  /><span>Lookbook / product presentation</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Drop strategy &amp; launch"
+                    data-group="Apparel &amp; Merchandise"
+                  /><span>Drop strategy &amp; launch</span></label
+                >
+              </fieldset>
+              <fieldset data-for="premium">
+                <legend>Advanced Services</legend>
+                <label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Interactive experiences"
+                    data-group="Advanced Services"
+                  /><span>Interactive experiences</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="AI &amp; automation"
+                    data-group="Advanced Services"
+                  /><span>AI &amp; automation</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Augmented reality"
+                    data-group="Advanced Services"
+                  /><span>Augmented reality</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Interactive installations"
+                    data-group="Advanced Services"
+                  /><span>Interactive installations</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="WebGL / immersive web"
+                    data-group="Advanced Services"
+                  /><span>WebGL / immersive web</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="AI-powered experiences"
+                    data-group="Advanced Services"
+                  /><span>AI-powered experiences</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Workflow automation"
+                    data-group="Advanced Services"
+                  /><span>Workflow automation</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Conversational interfaces"
+                    data-group="Advanced Services"
+                  /><span>Conversational interfaces</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Generative content systems"
+                    data-group="Advanced Services"
+                  /><span>Generative content systems</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Experiential prototypes"
+                    data-group="Advanced Services"
+                  /><span>Experiential prototypes</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Spatial / physical-digital experiences"
+                    data-group="Advanced Services"
+                  /><span>Spatial / physical-digital experiences</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Emerging technology R&amp;D"
+                    data-group="Advanced Services"
+                  /><span>Emerging technology R&amp;D</span></label
+                >
+              </fieldset>
+              <fieldset data-for="campaigns">
+                <legend>Campaigns &amp; Art Direction</legend>
+                <label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Campaign design"
+                    data-group="Campaigns &amp; Art Direction"
+                  /><span>Campaign design</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Campaign concept &amp; big idea"
+                    data-group="Campaigns &amp; Art Direction"
+                  /><span>Campaign concept &amp; big idea</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Campaign art direction"
+                    data-group="Campaigns &amp; Art Direction"
+                  /><span>Campaign art direction</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Key visual system"
+                    data-group="Campaigns &amp; Art Direction"
+                  /><span>Key visual system</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Social campaign toolkit"
+                    data-group="Campaigns &amp; Art Direction"
+                  /><span>Social campaign toolkit</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Launch campaign"
+                    data-group="Campaigns &amp; Art Direction"
+                  /><span>Launch campaign</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Product / service campaign"
+                    data-group="Campaigns &amp; Art Direction"
+                  /><span>Product / service campaign</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="OOH &amp; print campaign"
+                    data-group="Campaigns &amp; Art Direction"
+                  /><span>OOH &amp; print campaign</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Digital campaign assets"
+                    data-group="Campaigns &amp; Art Direction"
+                  /><span>Digital campaign assets</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Campaign motion system"
+                    data-group="Campaigns &amp; Art Direction"
+                  /><span>Campaign motion system</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Campaign rollout &amp; adaptation"
+                    data-group="Campaigns &amp; Art Direction"
+                  /><span>Campaign rollout &amp; adaptation</span></label
+                >
+              </fieldset>
+              <fieldset data-for="scaling">
+                <legend>Scaling &amp; Strategy</legend>
+                <label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Design systems"
+                    data-group="Scaling &amp; Strategy"
+                  /><span>Design systems</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Brand architecture"
+                    data-group="Scaling &amp; Strategy"
+                  /><span>Brand architecture</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Product / service strategy"
+                    data-group="Scaling &amp; Strategy"
+                  /><span>Product / service strategy</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Customer journey mapping"
+                    data-group="Scaling &amp; Strategy"
+                  /><span>Customer journey mapping</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Research &amp; insight"
+                    data-group="Scaling &amp; Strategy"
+                  /><span>Research &amp; insight</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Experience audits"
+                    data-group="Scaling &amp; Strategy"
+                  /><span>Experience audits</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Conversion optimisation"
+                    data-group="Scaling &amp; Strategy"
+                  /><span>Conversion optimisation</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Growth experimentation"
+                    data-group="Scaling &amp; Strategy"
+                  /><span>Growth experimentation</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Design operations"
+                    data-group="Scaling &amp; Strategy"
+                  /><span>Design operations</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="services"
+                    value="Governance &amp; documentation"
+                    data-group="Scaling &amp; Strategy"
+                  /><span>Governance &amp; documentation</span></label
+                >
+              </fieldset>
+            </div>
+          </details>
+          <details class="more">
+            <summary>Add what it needs around it</summary>
+            <div class="small">
+              <fieldset>
+                <legend>Strategy &amp; brand</legend>
+                <label class="tick"
+                  ><input type="checkbox" name="capabilities" value="Strategy / discovery" /><span
+                    >Strategy / discovery</span
+                  ></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="capabilities"
+                    value="Research / audience insight"
+                  /><span>Research / audience insight</span></label
+                ><label class="tick"
+                  ><input type="checkbox" name="capabilities" value="Naming / messaging" /><span
+                    >Naming / messaging</span
+                  ></label
+                ><label class="tick"
+                  ><input type="checkbox" name="capabilities" value="Brand architecture" /><span
+                    >Brand architecture</span
+                  ></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="capabilities"
+                    value="Workshops / facilitation"
+                  /><span>Workshops / facilitation</span></label
+                >
+              </fieldset>
+              <fieldset>
+                <legend>Content &amp; communications</legend>
+                <label class="tick"
+                  ><input type="checkbox" name="capabilities" value="Content / copy" /><span
+                    >Content / copy</span
+                  ></label
+                ><label class="tick"
+                  ><input type="checkbox" name="capabilities" value="Photography" /><span
+                    >Photography</span
+                  ></label
+                ><label class="tick"
+                  ><input type="checkbox" name="capabilities" value="Video production" /><span
+                    >Video production</span
+                  ></label
+                ><label class="tick"
+                  ><input type="checkbox" name="capabilities" value="Social content" /><span
+                    >Social content</span
+                  ></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="capabilities"
+                    value="Editorial / campaign content"
+                  /><span>Editorial / campaign content</span></label
+                >
+              </fieldset>
+              <fieldset>
+                <legend>Marketing &amp; growth</legend>
+                <label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="capabilities"
+                    value="Launch / campaign support"
+                  /><span>Launch / campaign support</span></label
+                ><label class="tick"
+                  ><input type="checkbox" name="capabilities" value="Paid media creative" /><span
+                    >Paid media creative</span
+                  ></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="capabilities"
+                    value="CRM / lifecycle communications"
+                  /><span>CRM / lifecycle communications</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="capabilities"
+                    value="SEO / content discovery"
+                  /><span>SEO / content discovery</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="capabilities"
+                    value="Analytics / measurement"
+                  /><span>Analytics / measurement</span></label
+                >
+              </fieldset>
+              <fieldset>
+                <legend>Digital &amp; product</legend>
+                <label class="tick"
+                  ><input type="checkbox" name="capabilities" value="CMS / editable content" /><span
+                    >CMS / editable content</span
+                  ></label
+                ><label class="tick"
+                  ><input type="checkbox" name="capabilities" value="Commerce / checkout" /><span
+                    >Commerce / checkout</span
+                  ></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="capabilities"
+                    value="Accounts / authentication"
+                  /><span>Accounts / authentication</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="capabilities"
+                    value="Third-party integrations"
+                  /><span>Third-party integrations</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="capabilities"
+                    value="Payments / transaction flows"
+                  /><span>Payments / transaction flows</span></label
+                ><label class="tick"
+                  ><input type="checkbox" name="capabilities" value="Data / dashboards" /><span
+                    >Data / dashboards</span
+                  ></label
+                >
+              </fieldset>
+              <fieldset>
+                <legend>Experience &amp; motion</legend>
+                <label class="tick"
+                  ><input type="checkbox" name="capabilities" value="Motion / interaction" /><span
+                    >Motion / interaction</span
+                  ></label
+                ><label class="tick"
+                  ><input type="checkbox" name="capabilities" value="AR / immersive layer" /><span
+                    >AR / immersive layer</span
+                  ></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="capabilities"
+                    value="Prototyping / user testing"
+                  /><span>Prototyping / user testing</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="capabilities"
+                    value="Accessibility / inclusive design"
+                  /><span>Accessibility / inclusive design</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="capabilities"
+                    value="Localisation / multi-region"
+                  /><span>Localisation / multi-region</span></label
+                >
+              </fieldset>
+              <fieldset>
+                <legend>Production &amp; delivery</legend>
+                <label class="tick"
+                  ><input type="checkbox" name="capabilities" value="Physical production" /><span
+                    >Physical production</span
+                  ></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="capabilities"
+                    value="Print / packaging production"
+                  /><span>Print / packaging production</span></label
+                ><label class="tick"
+                  ><input type="checkbox" name="capabilities" value="Merchandise production" /><span
+                    >Merchandise production</span
+                  ></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="capabilities"
+                    value="Vendor / fabrication coordination"
+                  /><span>Vendor / fabrication coordination</span></label
+                ><label class="tick"
+                  ><input
+                    type="checkbox"
+                    name="capabilities"
+                    value="Ongoing support / optimisation"
+                  /><span>Ongoing support / optimisation</span></label
+                >
+              </fieldset>
+            </div>
+          </details>
+        </section>
+        <section data-step="when" hidden>
+          <h2 class="t-head" tabindex="-1">When, and for how much?</h2>
+          <fieldset class="choices timeline">
+            <legend class="t-label">When you need it</legend>
+            <label
+              ><input type="radio" name="timeline" value="under-4" /><span
+                >Under 4 weeks</span
+              ></label
+            ><label
+              ><input type="radio" name="timeline" value="4-8" /><span>4 to 8 weeks</span></label
+            ><label
+              ><input type="radio" name="timeline" value="8-12" /><span>8 to 12 weeks</span></label
+            ><label
+              ><input type="radio" name="timeline" value="flexible" /><span
+                >Over 12 weeks, or flexible</span
+              ></label
+            >
+          </fieldset>
+          <label class="tick"
+            ><input type="checkbox" name="express" value="Yes" /><span
+              >It’s urgent, put it first</span
+            ></label
+          >
+          <fieldset class="choices budget">
+            <legend class="t-label">What you plan to spend</legend>
+            <label><input type="radio" name="budget" value="0-1m" /><span>Up to ₦1M</span></label
+            ><label><input type="radio" name="budget" value="1-5m" /><span>₦1M to ₦5M</span></label
+            ><label
+              ><input type="radio" name="budget" value="5-15m" /><span>₦5M to ₦15M</span></label
+            ><label
+              ><input type="radio" name="budget" value="15-50m" /><span>₦15M to ₦50M</span></label
+            ><label><input type="radio" name="budget" value="50m+" /><span>Over ₦50M</span></label
+            ><label
+              ><input type="radio" name="budget" value="discuss" /><span
+                >Let’s talk about it</span
+              ></label
+            >
+          </fieldset>
+        </section>
+        <section data-step="reach" hidden>
+          <h2 class="t-head" tabindex="-1">How do we reach you?</h2>
+          <div class="asks two">
+            <label class="field"
+              ><span>Your name</span><input name="name" autocomplete="name"
+            /></label>
+            <label class="field"
+              ><span>Company <i>Optional</i></span
+              ><input name="company" autocomplete="organization"
+            /></label>
+            <label class="field"
+              ><span>Phone</span><input name="phone" type="tel" autocomplete="tel"
+            /></label>
+            <label class="field"
+              ><span>Email</span><input name="email" type="email" autocomplete="email"
+            /></label>
+          </div>
+          <label class="trap" aria-hidden="true"
+            >Website<input name="website" tabindex="-1" autocomplete="off"
+          /></label>
+        </section>
+        <section data-step="sent" hidden>
+          <p class="aside">
+            <strong>This is a preview, so nothing was sent.</strong> On the finished site, this page
+            follows once DZND has your project.
+          </p>
+          <h2 class="t-room" tabindex="-1">We have it from here.</h2>
+          <p class="t-lede">
+            DZND will go through it and get back to you on <span id="sent-to"></span>.
+          </p>
+          <div class="ways">
+            <button type="button" class="btn" id="start-done">Back to the site</button
+            ><button type="button" class="btn line" id="start-copy">Copy your brief</button>
+          </div>
+        </section>
+        <div class="go">
+          <p role="alert" id="start-err"></p>
+          <button class="btn" id="start-next">Continue</button>
+        </div>
+      </form>
+      <div class="parcel" aria-hidden="true">
+        <div class="crate">
+          <img
+            src="img/start-box.webp"
+            alt=""
+            width="1120"
+            height="1024"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="tag">
+            <b data-tag="name"></b><span data-tag="what"></span><span data-tag="when"></span
+            ><span data-tag="who"></span>
+          </div>
+          <img
+            src="img/start-lid.webp"
+            alt=""
+            width="1120"
+            height="1024"
+            loading="lazy"
+            decoding="async"
+            class="lid"
+          />
+        </div>
       </div>
-      <a class="btn" id="start-go" href="mailto:hello@dznd.studio"
-        >Write to us
-        <svg
-          class="arw"
-          aria-hidden="true"
-          viewBox="0 0 28 10"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.2"
-        >
-          <path d="M0 5H26M21 1l5 4-5 4" /></svg
-      ></a>
     </dialog>
     <script src="book.js" defer></script>
     <script src="road.js" defer></script>
