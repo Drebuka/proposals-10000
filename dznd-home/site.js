@@ -432,8 +432,11 @@ $$("[data-start]").forEach((b) =>
   b.addEventListener("click", () => {
     const pick = $$("[name=disciplineIds]", briefForm);
     /* from a card: that service is already ticked, and anything you have answered stays */
-    if (!touched) pick.forEach((i) => (i.checked = i.value === b.dataset.start));
-    else pick.filter((i) => i.value === b.dataset.start).forEach((i) => (i.checked = true));
+    if (b.dataset.start || !touched)
+      pick.forEach((i) => {
+        const keeps = touched && i.checked && i.value !== "multiple-not-sure";
+        i.checked = i.value === b.dataset.start || keeps;
+      });
     label();
     startBox.showModal();
     go(b.dataset.start ? 0 : step);
@@ -1066,7 +1069,7 @@ if (selling) {
         if (!seen || selling.matches(".pressed")) return;
         acts.forEach((a, i) => setTimeout(() => selling.classList.add(a), 500 + i * 700));
       },
-      { threshold: 0.5 },
+      { threshold: 0.25 },
     );
 }
 
