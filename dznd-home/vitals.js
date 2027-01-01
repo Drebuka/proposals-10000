@@ -48,13 +48,22 @@
       return null;
     }
   };
-  /** The domain you pay for: shop.name.com belongs to name.com. */
+  /** The domain you pay for: shop.name.com belongs to name.com. An address that points elsewhere is asked about by its parent. */
   const owner = async (host) => {
-    const d = await dns(host, "SOA");
-    const at = d.Answer?.find((a) => a.type === 6) ?? d.Authority?.find((a) => a.type === 6);
-    const name = at?.name.replace(/\.$/, "").toLowerCase() ?? "";
-    return name.includes(".") && (host === name || host.endsWith("." + name)) ? name : host;
+    for (let name = host; name.includes("."); name = name.slice(name.indexOf(".") + 1)) {
+      const d = await dns(name, "SOA");
+      const points = d.Answer?.some((a) => a.type === 5);
+      const zone = (points ? [] : [...(d.Answer ?? []), ...(d.Authority ?? [])]).find(
+        (a) => a.type === 6,
+      );
+      const owns = zone?.name.replace(/\.$/, "").toLowerCase() ?? "";
+      if (owns.includes(".") && (host === owns || host.endsWith("." + owns))) return owns;
+    }
+    return host;
   };
+  /* addresses lent out by a host: the name, its bill and its email belong to them */
+  const LENT =
+    /(?:^|\.)(?:vercel\.app|netlify\.app|pages\.dev|workers\.dev|web\.app|firebaseapp\.com|github\.io|gitlab\.io|herokuapp\.com|onrender\.com|myshopify\.com|wixsite\.com|weebly\.com|wordpress\.com|blogspot\.com|webflow\.io|framer\.(?:app|website|ai)|carrd\.co|squarespace\.com|godaddysites\.com|notion\.site)$/;
   /** The register that holds a name, from the public list of registers, and what it says about it. */
   let registers;
   const register = async (name) => {
@@ -86,7 +95,7 @@
       : good("It works.", `The site answered ${secs(time)}.`);
   const www = async ({ host, domain, time }) => {
     const bare = host.replace(/^www\./, "");
-    if (bare !== domain) return open("Not needed here.", "This address has its own name.");
+    if (bare !== domain) return good("Not needed here.", "This address isn’t typed with www.");
     const twin = host === bare ? `www.${bare}` : bare;
     if (!(await lives(twin)))
       return bad(`${twin} doesn’t open.`, "Anyone who types it gets an error.");
@@ -95,7 +104,8 @@
       ? bad(`${twin} doesn’t open properly.`, `${host} does, so point one at the other.`)
       : good("Both ways in work.", `${bare}, with www and without.`);
   };
-  const domain = async ({ domain: name }) => {
+  const domain = async ({ domain: name, lent }) => {
+    if (lent) return bad("It isn’t yours.", `This address belongs to ${name}. Get your own name.`);
     const d = await register(name);
     const end = new Date(d.events?.find((e) => e.eventAction === "expiration")?.eventDate ?? NaN);
     if (Number.isNaN(+end)) throw new Error("no date");
@@ -105,7 +115,9 @@
       return bad("It runs out soon.", `${name} is paid until ${day.format(end)}. Renew it.`);
     return good("It’s paid for.", `${name} is paid until ${day.format(end)}.`);
   };
-  const email = async ({ domain: name }) => {
+  const email = async ({ domain: name, lent }) => {
+    if (lent)
+      return open("None here.", "You need your own name before you can have your own email.");
     const d = await dns(`_dmarc.${name}`, "TXT");
     const rule = d.Answer?.map((a) => a.data.replace(/"\s*"|"/g, "")).find((t) =>
       /^v=DMARC1\b/i.test(t),
@@ -137,8 +149,8 @@
     padlock: open("We couldn’t tell.", "Try again in a minute."),
     www: open("We couldn’t tell.", "Try again in a minute."),
     domain: open(
-      "The register won’t say.",
-      "Ask whoever you bought the name from when it runs out.",
+      "We couldn’t read it.",
+      "Not every register answers us. Ask whoever sold you the name.",
     ),
     email: open("We couldn’t tell.", "The records didn’t answer. Try again in a minute."),
     safety: open("We couldn’t tell.", "The list didn’t answer. Try again in a minute."),
@@ -199,7 +211,7 @@
         return tell(`There’s no website at ${host}. Check the spelling.`, true);
       }
       const time = await opens(host);
-      const site = { host, domain: name, time };
+      const site = { host, domain: name, time, lent: host !== name && LENT.test(host) };
       const tests = { padlock, www, domain, email, safety };
       const states = await Promise.all(
         Object.entries(tests).map(async ([id, test]) => {

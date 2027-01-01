@@ -2081,8 +2081,7 @@ dialog::backdrop {
   letter-spacing: -0.025em;
 }
 .vitals .field:focus-within {
-  outline: 2px solid var(--navy);
-  outline-offset: 6px;
+  box-shadow: 0 2px var(--navy);
 }
 .vitals input::placeholder {
   color: var(--quiet);
@@ -2170,29 +2169,29 @@ dialog::backdrop {
   display: none;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .monitor .pulse {
-    stroke-dasharray: 1;
-    animation: beat 5s calc(var(--i) * 0.5s) linear infinite;
+  .monitor svg {
+    animation: beat 5s calc(var(--i) * 0.5s) linear infinite backwards;
   }
-  .busy .pulse {
+  .busy svg {
     animation-duration: 2.5s;
     animation-delay: calc(var(--i) * 0.25s);
   }
-  .monitor [data-state="good"] .pulse {
+  .monitor :is([data-state="good"], [data-state="bad"], [data-state="open"]) svg {
     animation: none;
   }
 }
+/* the pen crosses, the line stays a while, then it is wiped for the next beat */
 @keyframes beat {
   0% {
-    stroke-dashoffset: 1;
+    clip-path: inset(-10% 100% -10% 0);
   }
   12%,
-  72% {
-    stroke-dashoffset: 0;
+  76% {
+    clip-path: inset(-10% 0 -10% 0);
   }
-  84%,
+  88%,
   100% {
-    stroke-dashoffset: -1;
+    clip-path: inset(-10% 0 -10% 100%);
   }
 }
 @media (max-width: 54rem) {
