@@ -29,7 +29,9 @@
     return r;
   };
   const dns = async (name, type) => {
-    const r = await ask(`https://dns.google/resolve?name=${encodeURIComponent(name)}&type=${type}`);
+    const r = await ask(
+      `https://dns.google/resolve?name=${encodeURIComponent(name)}&type=${type}&cd=1`,
+    );
     const d = await r.json();
     if (d.Status !== 0 && d.Status !== 3) throw new Error("names");
     return d;
@@ -81,7 +83,8 @@
     if (!base) throw new Error("no register");
     const page = `${base.replace(/\/?$/, "/")}domain/${encodeURIComponent(name)}`;
     // a busy register often answers the second time
-    return (await ask(page).catch(() => ask(page))).json();
+    const read = () => ask(page, { referrerPolicy: "origin" });
+    return (await read().catch(read)).json();
   };
   const day = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
