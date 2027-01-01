@@ -1586,6 +1586,11 @@ dialog::backdrop {
   break-inside: avoid;
   margin-bottom: 2rem;
 }
+.works.wall {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem 1.25rem;
+}
 .works :is(img, video) {
   display: block;
   width: 100%;
